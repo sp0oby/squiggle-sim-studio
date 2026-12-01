@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What If Studio</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face { font-family: Hand; src: url("/file?p=engine/fonts/PatrickHand-Regular.ttf"); }
+@font-face { font-family: Brush; src: url("/file?p=engine/fonts/CaveatBrush-Regular.ttf"); }
+:root { --ink:#151515; --red:#e61e28; --yel:#ffd63c; --paper:#fffdf8; --line:#d9e4f2; --muted:#6b6b6b; --green:#2f9e44; --blue:#4669be; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: Hand, "Comic Sans MS", cursive; color: var(--ink); font-size: 19px;
+  background-color: var(--paper);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px);
+  background-size: 100% 34px;
+}
+body::before { content: ""; position: fixed; left: 54px; top: 0; bottom: 0; width: 2px; background: #f3b3b3; z-index: 0; }
+button, input, select, textarea { font-family: inherit; font-size: 18px; color: var(--ink); }
+a { color: var(--blue); }
+.wrap { position: relative; z-index: 1; max-width: 1500px; margin: 0 auto; padding: 18px 28px 40px 80px; }
+
+/* wobbly hand-drawn borders: an SVG displacement filter whose seed changes 10x a second (the "boil") */
+.sketch { position: relative; background: #fff; padding: 18px 20px; }
+.sketch::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 14px 10px 16px 9px; filter: url(#wobble); pointer-events: none; }
+.sketch.tilt-l { transform: rotate(-0.4deg); } .sketch.tilt-r { transform: rotate(0.35deg); }
+.shadow { box-shadow: 6px 7px 0 rgba(0,0,0,.08); }
+
+header { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-bottom: 18px; }
+.logo { font-family: Brush; font-size: 54px; color: var(--red); line-height: 1; display: flex; align-items: center; gap: 10px; }
+.logo small { font-family: Hand; font-size: 20px; color: var(--ink); display: block; }
+.pills { display: flex; gap: 12px; flex-wrap: wrap; margin-left: auto; align-items: center; }
+.pill { position: relative; padding: 8px 14px; background: #fff; cursor: default; }
+.pill::before { content: ""; position: absolute; inset: 0; border: 2.5px solid var(--ink); border-radius: 22px; filter: url(#wobble); pointer-events: none; }
+.pill.clickable { cursor: pointer; } .pill.clickable:hover { background: var(--yel); }
+.pill b { font-weight: normal; color: var(--red); }
+
+.btn { position: relative; background: #fff; border: 0; padding: 9px 18px; cursor: pointer; }
+.btn::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 12px 9px 13px 8px; filter: url(#wobble); pointer-events: none; }
+.btn:hover { background: var(--yel); }
+.btn.big { font-size: 24px; padding: 12px 24px; }
+.btn.red { background: var(--red); color: #fff; } .btn.red:hover { background: #c4161f; }
+.btn.small { font-size: 16px; padding: 5px 12px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+
+.switch { display: inline-flex; align-items: center; gap: 10px; cursor: pointer; user-select: none; }
+.switch .track { width: 62px; height: 32px; border-radius: 20px; position: relative; background: #eee; border: 3px solid var(--ink); }
+.switch .knob { position: absolute; top: 2px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); transition: left .2s; }
+.switch.on .track { background: var(--yel); } .switch.on .knob { left: 31px; background: var(--red); }
+
+.grid { display: grid; grid-template-columns: 1.05fr 1fr 0.95fr; gap: 26px; align-items: start; }
+.grid2 { display: grid; grid-template-columns: 1.2fr 1.3fr 0.9fr; gap: 26px; margin-top: 26px; align-items: start; }
+@media (max-width: 1200px) { .grid, .grid2 { grid-template-columns: 1fr; } }
+h2 { font-family: Brush; color: var(--red); font-size: 34px; margin: 0 0 8px; font-weight: normal; }
+h2 .hand { font-family: Hand; color: var(--muted); font-size: 18px; margin-left: 8px; }
+.muted { color: var(--muted); }
+
+/* today's pipeline */
+.steps { list-style: none; padding: 0; margin: 10px 0 16px; }
+.steps li { display: flex; align-items: flex-start; gap: 12px; padding: 7px 0; border-bottom: 1.5px dashed #ddd; }
+.box { flex: 0 0 30px; height: 30px; position: relative; margin-top: 2px; }
+.box::before { content: ""; position: absolute; inset: 0; border: 3px solid var(--ink); border-radius: 5px 3px 6px 4px; filter: url(#wobble); pointer-events: none; }
+.box svg { position: absolute; inset: -6px; width: 42px; height: 42px; }
+.steps .name { min-width: 120px; font-size: 21px; }
+.steps .msg { color: var(--muted); font-size: 16px; line-height: 1.25; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.working .name { color: var(--red); }
+.spin { animation: wig .6s infinite alternate; display: inline-block; }
+@keyframes wig { from { transform: rotate(-6deg); } to { transform: rotate(6deg); } }
+
+/* latest video */
+.player { display: flex; gap: 18px; }
+.player video { width: 250px; aspect-ratio: 9/16; background: #f4f4f4; border: 3px solid var(--ink); border-radius: 10px; }
+.player .info { flex: 1; min-width: 0; }
+.vtitle { font-size: 27px; line-height: 1.1; margin: 4px 0 10px; }
+.badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+.badge { display: inline-block; white-space: nowrap; padding: 2px 11px; border: 2.5px solid var(--ink); border-radius: 14px; font-size: 16px; background: #fff; }
+button.badge { font-family: inherit; cursor: pointer; } button.badge:hover { background: var(--yel); }
+td.status { white-space: nowrap; }
+.badge.good { background: #d8f5dd; } .badge.bad { background: #ffd9db; } .badge.wait { background: #fff1bd; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 10px; }
+.note { width: 100%; margin-top: 10px; display: flex; gap: 8px; }
+.note input { flex: 1; padding: 8px 10px; border: 2.5px solid var(--ink); border-radius: 9px; background: #fff; }
+
+/* crew */
+.crew { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.member { display: flex; gap: 12px; align-items: center; padding: 6px 4px; border-bottom: 1.5px dashed #ddd; }
+.member svg { flex: 0 0 52px; }
+.member .who { font-size: 21px; line-height: 1; }
+.member .what { font-size: 15px; color: var(--muted); }
+.member .said { font-size: 15px; color: var(--ink); opacity: .8; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; max-width: 300px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--ink); margin-left: auto; flex: 0 0 12px; }
+.dot.working { background: var(--yel); animation: pulse 0.8s infinite alternate; } .dot.done { background: var(--green); } .dot.fail { background: var(--red); } .dot.idle { background: #fff; }
+@keyframes pulse { to { transform: scale(1.35); } }
+
+/* log */
+.log { height: 330px; overflow-y: auto; font-size: 17px; line-height: 1.35; padding-right: 6px; }
+.log div { padding: 3px 0; }
+.log .ag { font-weight: normal; margin-right: 6px; }
+.log .t { color: var(--muted); font-size: 14px; margin-right: 6px; }
+.log .fail { color: var(--red); }
+
+/* tables */
+table { width: 100%; border-collapse: collapse; font-size: 18px; }
+td, th { text-align: left; padding: 6px 6px; border-bottom: 1.5px dashed #ddd; vertical-align: top; }
+th { font-weight: normal; color: var(--muted); font-size: 15px; }
+tr.click { cursor: pointer; } tr.click:hover td { background: #fff7d1; }
+.ideas { list-style: none; padding: 0; margin: 0 0 12px; max-height: 300px; overflow-y: auto; }
+.ideas li { padding: 5px 0; border-bottom: 1.5px dashed #ddd; font-size: 17px; }
+.ideas .cat { color: var(--red); font-size: 14px; margin-right: 4px; }
+.add { display: flex; gap: 8px; } .add input { flex: 1; padding: 8px 10px; border: 2.5px solid var(--ink); border-radius: 9px; }
+
+/* modal */
+.modal { position: fixed; inset: 0; background: rgba(255,253,248,.85); display: none; align-items: flex-start; justify-content: center; z-index: 50; overflow-y: auto; padding: 40px 20px; }
+.modal.show { display: flex; }
+.modal .sketch { width: min(980px, 100%); }
+.close { position: absolute; top: 10px; right: 14px; font-size: 30px; cursor: pointer; background: none; border: 0; }
+.form { display: grid; grid-template-columns: 220px 1fr; gap: 14px 18px; align-items: center; }
+.form input[type=text], .form input[type=number], .form input[type=time] { padding: 7px 10px; border: 2.5px solid var(--ink); border-radius: 9px; width: 220px; }
+.lines li { margin: 4px 0; }
+.check-ok::before { content: "✓ "; color: var(--green); } .check-bad::before { content: "✗ "; color: var(--red); }
+pre { white-space: pre-wrap; font-family: Hand; font-size: 17px; background: #fffbe8; padding: 12px; border-radius: 8px; }
+.toast { position: fixed; bottom: 24px; right: 24px; z-index: 60; background: var(--yel); padding: 14px 20px; border: 3px solid var(--ink); border-radius: 12px; display: none; max-width: 440px; }
+.cmlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(380px, 1fr)); gap: 16px; }
+.cm { position: relative; padding: 12px 14px; background: #fff; }
+.cm::before { content: ""; position: absolute; inset: 0; border: 2.5px solid var(--ink); border-radius: 12px 9px 13px 8px; filter: url(#wobble); pointer-events: none; }
+.cm.flagged { background: #fff0f0; }
+.cm .who { font-size: 17px; color: var(--muted); }
+.cm .said { font-size: 19px; margin: 4px 0 8px; }
+.cm textarea { width: 100%; min-height: 58px; border: 2px dashed #999; border-radius: 8px; padding: 6px 8px; font-family: inherit; font-size: 17px; resize: vertical; }
+.pin { padding: 8px 0; border-bottom: 1.5px dashed #ddd; }
+.foot { margin-top: 28px; color: var(--muted); font-size: 16px; }
+.decide{border:3px solid #151515;border-radius:12px;padding:14px 16px;margin:14px 0;background:#fff6c9}
+.decide h3{margin-top:0}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="wobble"><feTurbulence id="turb" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
+</svg>
+
+<div class="wrap">
+  <header>
+    <div class="logo">
+      <svg width="70" height="56" viewBox="0 0 70 56"><g fill="#151515" stroke="#151515" stroke-width="3" stroke-linecap="round">
+        <ellipse cx="14" cy="30" rx="12" ry="9"/><ellipse cx="32" cy="30" rx="7" ry="5"/><ellipse cx="48" cy="28" rx="9" ry="8"/>
+        <line x1="26" y1="30" x2="20" y2="46"/><line x1="32" y1="30" x2="32" y2="48"/><line x1="37" y1="30" x2="44" y2="46"/>
+        <line x1="26" y1="30" x2="20" y2="14"/><line x1="32" y1="30" x2="32" y2="12"/><line x1="37" y1="30" x2="44" y2="14"/>
+        <line x1="54" y1="22" x2="62" y2="8"/><line x1="54" y1="22" x2="66" y2="16"/></g>
+        <path d="M44 16 l4 -10 l4 7 l4 -9 l3 12 z" fill="#f5be1e" stroke="#151515" stroke-width="2"/></svg>
+      <div>What If Studio<small id="chan">a new doodle "what if" every day</small></div>
+    </div>
+    <div class="pills">
+      <div class="switch" id="autopilot" title="When on, videos that pass review upload by themselves"><div class="track"><div class="knob"></div></div><span>Autopilot <b id="apword">off</b></span></div>
+      <div class="pill" id="sched">schedule: ...</div>
+      <div class="pill clickable" id="yt" role="button" tabindex="0" onclick="ytClick()">youtube: ...</div>
+      <div class="pill" id="spend">AI: ...</div>
+      <button class="btn" onclick="openSettings()">settings</button>
+    </div>
+  </header>
+
+  <div class="grid">
+    <section class="sketch tilt-l shadow">
+      <h2>today <span class="hand" id="todaySub"></span></h2>
+      <div id="todayTitle" class="vtitle" style="font-size:23px"></div>
+      <ul class="steps" id="steps"></ul>
+      <div class="actions">
+        <button class="btn big red" id="goBtn" onclick="start('daily')">make today's video now</button>
+        <button class="btn" id="stopBtn" onclick="stopRun()" style="display:none">stop</button>
+        <button class="btn small" onclick="start('demo')">demo (free)</button>
+      </div>
+    </section>
+
+    <section class="sketch tilt-r shadow">
+      <h2>latest video</h2>
+      <div id="latest"><p class="muted">No finished video yet. Press "make today's video now", or wait for the daily run.</p></div>
+    </section>
+
+    <section class="sketch tilt-l shadow">
+      <h2>the crew <span class="hand">who's doing what</span></h2>
+      <div class="crew" id="crew"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="sketch tilt-r shadow">
+      <h2>live log <span class="hand" id="runName"></span></h2>
+      <div class="log" id="log"></div>
+    </section>
+    <section class="sketch tilt-l shadow">
+      <h2>episodes <span class="hand" id="weekCount"></span></h2>
+      <table><thead><tr><th>#</th><th>video</th><th>status</th><th>views</th><th>likes</th></tr></thead><tbody id="eps"></tbody></table>
+    </section>
+    <section class="sketch tilt-r shadow">
+      <h2>idea bank <span class="hand" id="ideaCount"></span></h2>
+      <ul class="ideas" id="ideas"></ul>
+      <div class="add"><input id="newIdea" placeholder="What if... (add your own)"><button class="btn small" onclick="addIdea()">add</button></div>
+      <div class="actions"><button class="btn small" onclick="start('pitch')">refill ideas (AI)</button><button class="btn small" onclick="start('thumbs')">thumbnails for old videos (AI)</button><button class="btn small" onclick="start('analyze')">analyze views (AI)</button></div>
+    </section>
+  </div>
+  <section class="sketch tilt-l shadow" style="margin-top:26px">
+    <h2>comments <span class="hand" id="cmCount"></span></h2>
+    <div class="actions" style="margin:0 0 12px"><button class="btn small" onclick="start('comments')">check comments now</button>
+      <span class="muted">YouTube doesn't let apps heart, like or pin comments: use the "heart it" links, one click each in YouTube Studio.</span></div>
+    <div id="pins"></div>
+    <div class="cmlist" id="cmTodo"></div>
+    <details style="margin-top:10px"><summary class="muted" style="cursor:pointer">recently answered</summary><div id="cmDone"></div></details>
+  </section>
+  <p class="foot">Nothing goes to YouTube unless <b>you</b> switch Autopilot on, or you press Publish on a video. Autopilot only uploads videos that passed the Critic and the automated checks, and schedules them a few hours ahead so you can stop them.</p>
+</div>
+
+<div class="modal" id="epModal"><div class="sketch shadow"><button class="close" onclick="hide('epModal')">×</button><div id="epBody"></div></div></div>
+<div class="modal" id="setModal"><div class="sketch shadow"><button class="close" onclick="hide('setModal')">×</button>
+  <h2>settings</h2>
+  <div class="form">
+    <label>Autopilot (upload by itself)</label><div class="switch" id="ap2"><div class="track"><div class="knob"></div></div></div>
+    <label>Auto-reply to comments</label><div class="switch" id="autoreply"><div class="track"><div class="knob"></div></div></div>
+    <label>Max auto-replies a day</label><input type="number" id="rcap" min="0" max="100" step="1">
+    <label>Pause daily runs</label><div class="switch" id="pause"><div class="track"><div class="knob"></div></div></div>
+    <label>Make a video every day at</label><input type="time" id="dailyTime">
+    <label>Daily schedule (Windows)</label><div><button class="btn small" id="schedBtn" onclick="toggleSchedule()">install</button> <span class="muted" id="schedNote"></span></div>
+    <label>Go public after (hours)</label><input type="number" id="hold" min="0" max="48" step="0.5">
+    <label>Daily AI spending cap ($)</label><input type="number" id="cap" min="0.5" max="50" step="0.5">
+    <label>Channel name</label><input type="text" id="cname">
+    <label>Playlist id (optional)</label><input type="text" id="plist">
+  </div>
+  <div class="actions"><button class="btn red" onclick="saveSettings()">save</button></div>
+  <p class="muted">The daily schedule runs even when this page is closed, as long as the computer is on (it will wake it from sleep). The AI cap is a hard stop: runs end when it's reached.</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S = null, seed = 1;
+setInterval(() => { seed = (seed % 50) + 1; document.getElementById("turb").setAttribute("seed", seed); }, 100);
+
+const AGENT_COLOR = {community:"#c2255c", showrunner:"#4669be", scout:"#2f9e44", writer:"#e8590c", fact_checker:"#1971c2", director:"#e61e28", critic:"#862e9c", packager:"#a07800", analyst:"#0b7285", studio:"#151515"};
+const PIPE = [["scout","Idea"],["writer","Script"],["fact_checker","Fact check"],["director","Animate + sound"],["critic","Review"],["packager","Title + tags"],["studio","Upload"]];
+
+// little doodle faces, one prop each
+function face(id, state) {
+  const props = {
+    showrunner: '<path d="M38 18 l12 -6 v16 l-12 -6 z" fill="#ffd63c" stroke="#151515" stroke-width="2.5"/>',
+    scout: '<circle cx="18" cy="22" r="5" fill="none" stroke="#151515" stroke-width="2.5"/><circle cx="30" cy="22" r="5" fill="none" stroke="#151515" stroke-width="2.5"/>',
+    writer: '<line x1="36" y1="36" x2="50" y2="16" stroke="#e8590c" stroke-width="5" stroke-linecap="round"/>',
+    fact_checker: '<circle cx="40" cy="30" r="8" fill="#fff" stroke="#151515" stroke-width="2.5"/><line x1="46" y1="36" x2="52" y2="44" stroke="#151515" stroke-width="3"/>',
+    director: '<path d="M10 12 q14 -12 30 0 l-2 4 q-13 -6 -26 0 z" fill="#e61e28" stroke="#151515" stroke-width="2"/>',
+    critic: '<circle cx="31" cy="22" r="6" fill="none" stroke="#151515" stroke-width="2.5"/><line x1="37" y1="22" x2="44" y2="40" stroke="#151515" stroke-width="1.5"/>',
+    packager: '<rect x="36" y="30" width="16" height="14" fill="#d6a46b" stroke="#151515" stroke-width="2.5"/>',
+    community: '<path d="M36 14 h16 v12 h-8 l-5 5 v-5 h-3 z" fill="#fff" stroke="#151515" stroke-width="2.5"/>',
+    analyst: '<polyline points="36,44 42,36 46,40 52,28" fill="none" stroke="#2f9e44" stroke-width="3"/>',
+    studio: '<path d="M44 44 v-14 m-6 6 l6 -6 l6 6" fill="none" stroke="#e61e28" stroke-width="3" stroke-linecap="round"/>'};
+  const mouth = state === "working" ? '<ellipse cx="24" cy="34" rx="4" ry="5" fill="#151515"/>' : state === "fail" ? '<path d="M17 37 q7 -6 14 0" fill="none" stroke="#151515" stroke-width="2.5"/>' : '<path d="M17 32 q7 6 14 0" fill="none" stroke="#151515" stroke-width="2.5"/>';
+  return `<svg width="52" height="52" viewBox="0 0 56 56" class="${state === "working" ? "spin" : ""}"><circle cx="24" cy="26" r="17" fill="#fff" stroke="#151515" stroke-width="3"/><circle cx="18" cy="23" r="2.4"/><circle cx="30" cy="22" r="2.4"/>${mouth}${props[id] || ""}</svg>`;
+}
+const TICK = '<svg viewBox="0 0 42 42"><path d="M9 22 l8 9 l17 -22" fill="none" stroke="#2f9e44" stroke-width="5" stroke-linecap="round"/></svg>';
+const CROSS = '<svg viewBox="0 0 42 42"><path d="M11 11 l20 20 M31 11 l-20 20" stroke="#e61e28" stroke-width="5" stroke-linecap="round"/></svg>';
+const DOTS = '<svg viewBox="0 0 42 42"><circle cx="13" cy="21" r="3"/><circle cx="21" cy="21" r="3"/><circle cx="29" cy="21" r="3"/></svg>';
+
+function badge(text, cls) { return `<span class="badge ${cls || ""}">${esc(text)}</span>`; }
+function stageBadge(st) {
+  const name = (S && S.stages[st]) || st || "?";
+  const cls = {posted:"good", scheduled:"good", ready:"good", needs_you:"bad", failed:"bad", held:"wait", locked_private:"wait"}[st] || "wait";
+  return badge(name, cls);
+}
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.style.display = "block"; clearTimeout(t._h); t._h = setTimeout(() => t.style.display = "none", 6000); }
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)} : {});
+  return r.json();
+}
+
+function render() {
+  const st = S.settings;
+  $("#chan").textContent = (st.channel_name || "What If") + " · a new doodle \"what if\" every day";
+  $("#autopilot").classList.toggle("on", !!st.autopilot); $("#apword").textContent = st.autopilot ? (st.paused ? "on (paused)" : "on") : "off";
+  const sc = S.schedule;
+  $("#sched").innerHTML = sc.installed ? `daily at <b>${esc(st.daily_time)}</b>${st.paused ? " · paused" : ""}` : `daily run: <b>not installed</b>`;
+  const y = S.youtube || {};
+  $("#yt").innerHTML = y.connected ? `youtube: <b>${esc((y.channel || {}).title || "connected")}</b>` : (y.client_secret === false ? `youtube: <b>key file missing</b>` : `youtube: <b>connect</b>`);
+  $("#yt").title = y.connected ? "Connected. Click to re-check." : "Click to sign in to YouTube and pick the Squiggle Sim channel";
+  $("#spend").innerHTML = `AI <b>$${S.spend.today.toFixed(2)}</b> today · $${S.spend.week.toFixed(2)} week`;
+
+  // today's pipeline from the current run
+  const run = S.run, live = S.running;
+  const crew = Object.fromEntries(S.crew.map(c => [c.id, c]));
+  const isDaily = run && ["daily", "fix", "resume", "demo"].includes(run.job);
+  $("#todaySub").textContent = run ? `${S.jobs[run.job] || run.job} · started ${String(run.started || "").slice(11, 16)}${live ? " · running" : ""}` : "nothing run yet";
+  const ep = run && run.episode ? S.episodes.find(e => e.id === run.episode) : null;
+  $("#todayTitle").textContent = ep ? ep.title : (live ? "picking today's idea..." : "");
+  $("#steps").innerHTML = PIPE.map(([id, label]) => {
+    const c = isDaily ? crew[id] : {state: "idle", msg: ""};
+    const icon = c.state === "done" ? TICK : c.state === "fail" ? CROSS : c.state === "working" ? DOTS : "";
+    return `<li class="${c.state}"><div class="box">${icon}</div><div><div class="name">${label}</div><div class="msg">${esc(c.msg)}</div></div></li>`;
+  }).join("");
+  $("#goBtn").disabled = live; $("#stopBtn").style.display = live ? "" : "none";
+
+  // latest finished video
+  const lv = S.episodes.find(e => e.video);
+  const lvKey = lv ? JSON.stringify([lv.id, lv.stage, lv.review, lv.qa, lv.youtube, lv.title, st.hold_hours, lv.tiktok_posted, lv.thumb, lv.thumbnail_set]) : "";
+  if (lv && lvKey !== render.lastLatest) {   // only rebuild when something changed, so the video keeps playing
+    render.lastLatest = lvKey;
+    const yt = lv.youtube || {};
+    const canPub = !yt.id && ["ready", "needs_you", "held"].includes(lv.stage);
+    $("#latest").innerHTML = `<div class="player"><video src="${lv.video}" controls preload="metadata"></video><div class="info">
+      <div class="vtitle">${esc(lv.title)}</div>
+      <div class="badges">${stageBadge(lv.stage)}${lv.review ? badge("critic: " + lv.review, lv.review === "PASS" ? "good" : "bad") : ""}${lv.qa ? badge("checks: " + lv.qa, lv.qa === "PASS" ? "good" : "bad") : ""}</div>
+      ${yt.url ? `<p><a href="${esc(yt.url)}" target="_blank">open on YouTube</a>${yt.publish_at && lv.stage === "scheduled" ? `<br><span class="muted">goes public ${esc(new Date(yt.publish_at).toLocaleString())}</span>` : ""}${yt.locked_private ? `<br><span class="muted">YouTube locked it to Private (API audit pending): open it in YouTube Studio and set it to Public.</span>` : ""}</p>` : ""}
+      <div class="actions">
+        ${canPub ? `<button class="btn red" onclick="epAction('${lv.id}','publish_now')">publish now</button><button class="btn" onclick="epAction('${lv.id}','schedule')">schedule (+${st.hold_hours}h)</button>` : ""}
+        ${lv.stage === "scheduled" ? `<button class="btn" onclick="epAction('${lv.id}','cancel')">stop it (keep private)</button>` : ""}
+        ${lv.stage === "locked_private" ? `<button class="btn" onclick="epAction('${lv.id}','mark_posted')">I made it public</button>` : ""}
+        <button class="btn small" onclick="openEp('${lv.id}')">details</button>
+      </div>
+      ${tiktokBox(lv)}
+      <div class="actions" style="margin-top:12px;align-items:center"><span>thumbnail:</span>
+        ${lv.thumb ? `<a href="${lv.thumb}" target="_blank"><img src="${lv.thumb}" alt="thumbnail" style="height:110px;border:2.5px solid #151515;border-radius:6px;vertical-align:middle"></a>` : `<span class="muted">none yet</span>`}
+        ${lv.thumbnail_set ? badge("on YouTube", "good") : ""}
+        <button class="btn small" onclick="epAction('${lv.id}','thumbnail')">${lv.thumb ? "remake + set" : "make it"}</button></div>
+      <div class="note"><input id="fixNote" placeholder="what should change? (e.g. faster hook)"><button class="btn small" onclick="fixEp('${lv.id}')">fix it</button></div>
+    </div></div>`;
+  }
+
+  $("#crew").innerHTML = S.crew.map(c => `<div class="member">${face(c.id, c.state)}<div style="min-width:0"><div class="who" style="color:${AGENT_COLOR[c.id]}">${esc(c.name)}</div><div class="what">${esc(c.job)}</div>${c.msg ? `<div class="said" title="${esc(c.msg)}">${esc(c.msg)}</div>` : ""}</div><div class="dot ${c.state}"></div></div>`).join("");
+
+  const L = $("#log"), atBottom = L.scrollTop + L.clientHeight >= L.scrollHeight - 30;
+  $("#runName").textContent = run ? run.id : "";
+  L.innerHTML = S.log.map(e => `<div class="${e.kind === "fail" ? "fail" : ""}"><span class="t">${esc(String(e.t || "").slice(11, 16))}</span><span class="ag" style="color:${AGENT_COLOR[e.agent] || "#151515"}">${esc(e.agent)}:</span>${esc(e.msg)}</div>`).join("") || '<p class="muted">The crew will chat here while they work.</p>';
+  if (atBottom) L.scrollTop = L.scrollHeight;
+
+  $("#weekCount").textContent = `${S.uploaded_this_week} uploaded this week`;
+  $("#eps").innerHTML = S.episodes.map(e => `<tr class="click" onclick="openEp('${e.id}')"><td>${esc((e.id.match(/ep(\d+)/) || [])[1] || "")}</td><td>${esc(e.title)}</td><td class="status">${e.video && e.stage === "needs_you" && !(e.youtube || {}).id ? `<button class="badge bad" title="The crew couldn't get this one fully right. Click to see why and decide." onclick="event.stopPropagation();openEp('${e.id}')">needs you: open</button>` : !e.video && !S.running && !["posted", "scheduled", "locked_private", "ready", "held"].includes(e.stage) ? `<button class="badge bad" title="The crew stopped before the video was made. Click to have them finish it." onclick="event.stopPropagation();start('resume',{episode:'${e.id}'})">unfinished: finish it</button>` : stageBadge(e.stage)}</td><td>${e.stats ? e.stats.viewCount.toLocaleString() : "-"}</td><td>${e.stats ? e.stats.likeCount.toLocaleString() : "-"}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">none yet</td></tr>';
+}
+
+function tiktokBox(e) {
+  if (!e.video) return "";
+  const short = e.seconds && e.seconds < 61;
+  return `<div class="actions" style="margin-top:12px;align-items:center"><span>tiktok:</span>
+    <a class="btn small" href="${e.video}" download="${esc(e.id)}.mp4">download video</a>
+    ${e.tiktok ? `<button class="btn small" onclick="copyTikTok('${e.id}')">copy caption</button>` : ""}
+    ${e.tiktok_posted ? badge("posted on TikTok", "good") : `<button class="btn small" onclick="epAction('${e.id}','tiktok_posted')">I posted it</button>`}
+    ${short ? `<span class="muted">(${e.seconds}s: under 1 minute, so TikTok won't pay for this one)</span>` : ""}</div>`;
+}
+async function copyTikTok(id) {
+  const e = S.episodes.find(x => x.id === id); if (!e || !e.tiktok) return;
+  const txt = e.tiktok.caption + "\n\n" + (e.tiktok.hashtags || []).map(h => h.startsWith("#") ? h : "#" + h).join(" ");
+  try { await navigator.clipboard.writeText(txt); toast("Caption copied. When posting, switch on TikTok's AI-generated label (More options)."); }
+  catch (err) { prompt("Copy this caption:", txt); }
+}
+let CM = null;
+async function loadComments() {
+  CM = await api("/api/comments");
+  $("#cmCount").textContent = CM.todo.length ? `${CM.todo.length} waiting for you` : "all caught up";
+  $("#pins").innerHTML = CM.pins.map(p => `<div class="pin">pin our first comment on <b>${esc(p.title)}</b>: "${esc(p.text)}"
+     ${p.studio ? `<a class="btn small" href="${esc(p.studio)}" target="_blank">open in YouTube Studio</a>` : ""}
+     <button class="btn small" onclick="cmAct('${p.episode}','','pinned')">done</button></div>`).join("");
+  const keep = {}; document.querySelectorAll("#cmTodo textarea").forEach(t => keep[t.dataset.id] = t.value);   // don't wipe what you're typing
+  $("#cmTodo").innerHTML = CM.todo.map(c => `<div class="cm ${c.status}">
+      <div class="who">${esc(c.author)} on <i>${esc(c.title)}</i> ${c.category ? badge(c.category, c.status === "flagged" ? "bad" : "") : badge("new", "wait")}</div>
+      <div class="said">${esc(c.text)}</div>
+      ${c.note ? `<p class="muted" style="margin:0 0 8px">${esc(c.note)}</p>` : ""}
+      <textarea data-id="${c.id}" placeholder="${c.status === "new" ? "the community agent drafts replies on the next comment check" : "write a reply (or skip)"}">${esc(keep[c.id] ?? c.draft ?? "")}</textarea>
+      <div class="actions"><button class="btn small red" onclick="cmSend('${c.episode}','${c.id}')">send reply</button>
+        <button class="btn small" onclick="cmAct('${c.episode}','${c.id}','skip')">skip</button>
+        ${c.studio ? `<a class="btn small" href="${esc(c.studio)}" target="_blank">heart it</a>` : ""}
+        ${c.link ? `<a class="btn small" href="${esc(c.link)}" target="_blank">view</a>` : ""}</div></div>`).join("") || '<p class="muted">No comments waiting. New ones are checked every day before the video run.</p>';
+  $("#cmDone").innerHTML = CM.done.map(c => `<div class="pin"><b>${esc(c.author)}</b>: ${esc(c.text)}<br><span class="muted">${c.status === "sent" ? "we replied: " + esc(c.draft || "(replied on YouTube)") : "skipped"}</span></div>`).join("") || '<p class="muted">nothing yet</p>';
+}
+async function cmSend(ep, id) {
+  const t = document.querySelector(`#cmTodo textarea[data-id="${id}"]`); const text = t ? t.value.trim() : "";
+  if (!text) return toast("Write a reply first.");
+  const r = await api("/api/comments/action", {episode: ep, id, action: "send", text});
+  toast(r.event === "sent" ? "Reply sent." : (r.msg || r.error || "Couldn't send.")); loadComments();
+}
+async function cmAct(ep, id, action) { await api("/api/comments/action", {episode: ep, id, action}); loadComments(); }
+
+async function refresh() { try { S = await api("/api/state"); render(); } catch (e) {} }
+async function loadIdeas() {
+  const r = await api("/api/ideas");
+  $("#ideaCount").textContent = `${r.ready.length} ready`;
+  $("#ideas").innerHTML = r.ready.map(i => { const m = i.match(/^\[([^\]]+)\]\s*(.*)$/); return `<li>${m ? `<span class="cat">${esc(m[1])}</span>${esc(m[2])}` : esc(i)}</li>`; }).join("");
+}
+async function addIdea() { const v = $("#newIdea").value.trim(); if (!v) return; await api("/api/ideas", {idea: v}); $("#newIdea").value = ""; loadIdeas(); toast("Added to the top of the idea bank."); }
+async function start(job, extra) { const r = await api("/api/start", {job, ...(extra || {})}); if (r.error) toast(r.error); else toast("Started: " + (S.jobs[job] || job)); refresh(); }
+async function stopRun() { if (!confirm("Stop the current run?")) return; await api("/api/stop", {}); refresh(); }
+async function fixEp(id) { const note = $("#fixNote").value.trim(); if (!note) return toast("Write what should change first."); start("fix", {episode: id, note}); }
+async function epAction(id, action) {
+  const msgs = {publish_now: "Publish this video to YouTube now?", schedule: "Upload it and schedule it to go public?", cancel: "Stop it from going public (keep it private)?"};
+  if (msgs[action] && !confirm(msgs[action])) return;
+  toast("Working on it..."); const r = await api("/api/episode/action", {id, action});
+  toast(r.event === "error" ? r.msg : r.event === "done" ? `Uploaded: ${r.url}${r.locked_private ? " (locked private until the API audit passes)" : ""}` : "Done."); refresh();
+}
+async function ytClick() {
+  const y = (S && S.youtube) || {};
+  if (y.connected) { toast("Checking YouTube..."); await api("/api/youtube"); return refresh(); }
+  if (y.client_secret === false) return toast("secrets\\youtube_client_secret.json is missing. See docs/YouTube-Connect.md.");
+  connectYT();
+}
+async function connectYT() {
+  const r = await api("/api/youtube", {connect: true});
+  toast("A Google sign-in page is opening in your browser. Pick the Squiggle Sim channel, then come back here.");
+  let n = 0; const t = setInterval(async () => { n++; const st = await api("/api/youtube"); if (st.connected || n > 60) { clearInterval(t); refresh(); if (st.connected) toast("Connected to " + ((st.channel || {}).title || "YouTube") + "."); } }, 5000);
+}
+async function openEp(id) {
+  const r = await api("/api/episode?id=" + encodeURIComponent(id));
+  const e = r.episode || {}, s = r.script || {}, p = r.package || {}, q = r.qa || {};
+  const yt = e.youtube || {};
+  const fails = (q.checks || []).filter(c => !c.ok && c.hard).map(c => `${c.check}: ${c.detail}`);
+  const why = (e.history || []).slice(-1).map(h => h.msg)[0] || "";
+  const decide = ["needs_you", "held", "failed"].includes(e.stage) && !yt.id ? `<div class="decide">
+      <h3>your call</h3>
+      <p>${esc(why)}${fails.length ? "<br>" + fails.map(esc).join("<br>") : ""}${e.review === "FIX" ? "<br>The critic's full list of fixes is further down." : ""}</p>
+      <div class="actions">
+        <button class="btn red" ${S.running ? "disabled" : ""} onclick="hide('epModal');start('fix',{episode:'${id}',note:'Apply every fix in review.md and make every failing check pass, then re-render, re-run qa_check and review again.'})">let the crew fix it</button>
+        ${r.video ? `<button class="btn" onclick="hide('epModal');epAction('${id}','publish_now')">publish anyway</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule anyway (+${S.settings.hold_hours}h)</button>` : ""}
+      </div>
+      <div class="note"><input id="fixNote2" placeholder="or tell the crew something specific"><button class="btn small" ${S.running ? "disabled" : ""} onclick="const n=$('#fixNote2').value.trim(); if(!n) return toast('Write what should change first.'); hide('epModal'); start('fix',{episode:'${id}',note:n})">send</button></div>
+      ${S.running ? `<p class="muted">The crew is busy with another job. Wait for it to finish, then come back here.</p>` : ""}
+    </div>` : "";
+  $("#epBody").innerHTML = `<h2>${esc(p.title || s.question || id)}</h2>
+    <div class="badges">${stageBadge(e.stage)}${e.category ? badge(e.category) : ""}${e.review ? badge("critic: " + e.review, e.review === "PASS" ? "good" : "bad") : ""}</div>
+    ${decide}
+    <div class="player">${r.video ? `<video src="${r.video}" controls preload="metadata"></video>` : ""}<div class="info">
+      <h3>script</h3><ol class="lines">${(s.lines || []).map(l => `<li>${esc(l.text)}</li>`).join("")}</ol>
+      <h3>facts</h3><ul class="lines">${(s.facts || []).map(f => `<li class="${f.status === "verified" ? "check-ok" : "check-bad"}">${esc(f.claim)} ${f.source ? `<a href="${esc(f.source)}" target="_blank">source</a>` : ""}</li>`).join("")}</ul>
+    </div></div>
+    ${q.checks ? `<h3>automated checks: ${esc(q.result)}</h3><ul class="lines">${q.checks.map(c => `<li class="${c.ok ? "check-ok" : "check-bad"}">${esc(c.check)}: <span class="muted">${esc(c.detail)}</span></li>`).join("")}</ul>` : ""}
+    ${r.thumb ? `<h3>thumbnail</h3><img src="${r.thumb}" style="height:320px;border:3px solid #151515;border-radius:8px">` : ""}
+    ${r.sheet ? `<h3>frames the critic looked at</h3><img src="${r.sheet}" style="width:100%;border:3px solid #151515;border-radius:10px">` : ""}
+    ${r.review ? `<h3>critic's review</h3><pre>${esc(r.review)}</pre>` : ""}
+    ${p.tiktok ? `<h3>tiktok caption</h3><pre>${esc(p.tiktok.caption)}\n\n${esc((p.tiktok.hashtags || []).join(" "))}</pre>` : ""}
+    ${p.description ? `<h3>youtube description</h3><pre>${esc(p.description)}\n\n${esc((p.hashtags || []).join(" "))}</pre><p class="muted">tags: ${esc((p.tags || []).join(", "))}</p>` : ""}
+    ${(e.history || []).length ? `<h3>history</h3><ul class="lines">${e.history.map(h => `<li><span class="muted">${esc(h.t)}</span> ${esc(h.msg)}</li>`).join("")}</ul>` : ""}`;
+  $("#epModal").classList.add("show");
+}
+function hide(id) { document.getElementById(id).classList.remove("show"); }
+function openSettings() {
+  const st = S.settings;
+  $("#ap2").classList.toggle("on", !!st.autopilot); $("#pause").classList.toggle("on", !!st.paused);
+  $("#autoreply").classList.toggle("on", !!st.auto_reply); $("#rcap").value = st.reply_cap ?? 15;
+  $("#dailyTime").value = st.daily_time; $("#hold").value = st.hold_hours; $("#cap").value = st.daily_cap;
+  $("#cname").value = st.channel_name || ""; $("#plist").value = st.playlist_id || "";
+  $("#schedBtn").textContent = S.schedule.installed ? "remove" : "install";
+  $("#schedNote").textContent = S.schedule.installed ? `next run: ${S.schedule.next || "?"}` : "not installed: nothing runs by itself yet";
+  $("#setModal").classList.add("show");
+}
+for (const id of ["ap2", "pause", "autoreply"]) document.getElementById(id).onclick = e => e.currentTarget.classList.toggle("on");
+$("#autopilot").onclick = async () => {
+  const on = !S.settings.autopilot;
+  if (on && !confirm("Turn Autopilot on? Videos that pass review will upload to YouTube by themselves, scheduled " + S.settings.hold_hours + " hours ahead so you can stop them.")) return;
+  await api("/api/settings", {autopilot: on}); refresh();
+};
+async function saveSettings() {
+  await api("/api/settings", {autopilot: $("#ap2").classList.contains("on"), paused: $("#pause").classList.contains("on"),
+    auto_reply: $("#autoreply").classList.contains("on"), reply_cap: +$("#rcap").value, daily_time: $("#dailyTime").value,
+    hold_hours: +$("#hold").value, daily_cap: +$("#cap").value, channel_name: $("#cname").value, playlist_id: $("#plist").value});
+  hide("setModal"); toast("Saved."); refresh();
+}
+async function toggleSchedule() { const r = await api("/api/schedule", {on: !S.schedule.installed}); toast(r.installed ? `Daily run installed. Next: ${r.next}` : (r.ok ? "Daily run removed." : "Couldn't change the schedule: " + r.out)); await refresh(); openSettings(); }
+
+refresh(); loadIdeas(); loadComments();
+setInterval(refresh, 2000); setInterval(loadIdeas, 30000); setInterval(loadComments, 20000);
+</script>
+</body>
+</html>

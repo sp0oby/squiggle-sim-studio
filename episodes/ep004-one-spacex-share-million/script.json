@@ -1,0 +1,110 @@
+{
+  "id": "ep004-one-spacex-share-million",
+  "question": "What if every US kid's SpaceX share were worth $1 million?",
+  "header": "what if one share hit $1m?",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "music": "epic",
+  "status": "verified",
+  "lines": [
+    {
+      "key": "hook",
+      "text": "What if the SpaceX share every American kid was promised were worth one million dollars?"
+    },
+    {
+      "key": "news",
+      "text": "This part is real. Elon Musk pledged one SpaceX share to every American kid. One share is worth about a hundred forty dollars.",
+      "say": "This part is real. Eelahn Musk pledged one SpaceX share to every American kid. One share is worth about a hundred forty dollars."
+    },
+    {
+      "key": "big",
+      "text": "At a million dollars, SpaceX is suddenly worth about seven thousand times more."
+    },
+    {
+      "key": "musk",
+      "text": "Elon Musk owns about six point four billion shares. That's six point four quadrillion dollars. More wealth than exists on Earth.",
+      "say": "Eelahn Musk owns about six point four billion shares. That's six point four quadrillion dollars. More wealth than exists on Earth."
+    },
+    {
+      "key": "kevin",
+      "text": "Kevin is thirty-four, so he gets nothing. His son, eight, is now a millionaire. Kevin asks him for allowance."
+    },
+    {
+      "key": "space",
+      "text": "Then space explodes. A rocket launches every hour. There's a city on Mars. Kids vote on which planet to move to."
+    },
+    {
+      "key": "twist",
+      "text": "Then, the twist. Seventy-two million kids sell on the same day, to buy a pony. The price crashes back to Earth."
+    },
+    {
+      "key": "kicker",
+      "text": "Kevin's son never sold. He's the last millionaire, on Mars. Mars has no WiFi.",
+      "say": "Kevin's son never sold. He's the last millionaire, on Mars. Mars has no Wi-Fi."
+    },
+    {
+      "key": "scam",
+      "text": "Reality check: if any link asks you to pay to claim your share, be very careful."
+    },
+    {
+      "key": "cta",
+      "text": "Which ridiculous what-if should we simulate next? Tell us in the comments.",
+      "say": "Which ridiculous what if should we simulate next? Tell us in the comments."
+    }
+  ],
+  "sfx": [
+    {
+      "sfx": "skitter",
+      "line": "twist",
+      "cue": "Seventy",
+      "dur": 2.6
+    },
+    {
+      "sfx": "whoosh",
+      "line": "hook",
+      "cue": "SpaceX"
+    }
+  ],
+  "facts": [
+    {
+      "claim": "Elon Musk pledged (posted on X, October 19, 2026) one SpaceX share to every American child, from his own holdings, 'next year'; a pledge, mechanics unclear",
+      "status": "verified",
+      "source": "https://www.newsweek.com/elon-musk-pledges-spacex-share-for-every-child-in-america-what-theyre-worth-12586874"
+    },
+    {
+      "claim": "One SpaceX share is worth about $140 (about $139 to $144 in mid-November 2026; $143.50 close on Nov 18, 2026)",
+      "status": "verified",
+      "source": "https://www.heygotrade.com/en/news/spacex-spcx-stock-news-november-19-2026/"
+    },
+    {
+      "claim": "$1,000,000 / about $143 = about 7,000, so 'about seven thousand times more' (calculation)",
+      "status": "verified",
+      "source": "https://www.heygotrade.com/en/news/spacex-spcx-stock-news-november-19-2026/ (calculation from this share price)"
+    },
+    {
+      "claim": "Elon Musk owns about 6.4 billion SpaceX shares (just over 6.42 billion: about 850M Class A + about 5.6B Class B, incl. up to 1 billion contingent shares tied to a Mars colony milestone), as of the IPO filings",
+      "status": "verified",
+      "source": "https://techcrunch.com/2026/05/21/who-will-benefit-most-from-spacex-ipo-mostly-elon-and-a-few-from-his-inner-circle/ ; https://www.newsweek.com/elon-musk-pledges-spacex-share-for-every-child-in-america-what-theyre-worth-12586874"
+    },
+    {
+      "claim": "6.4 billion shares x $1 million = $6.4 quadrillion (calculation)",
+      "status": "verified",
+      "source": "https://techcrunch.com/2026/05/21/who-will-benefit-most-from-spacex-ipo-mostly-elon-and-a-few-from-his-inner-circle/ (calculation from this share count)"
+    },
+    {
+      "claim": "$6.4 quadrillion is more wealth than exists on Earth (global household wealth is roughly $500 trillion, so more than 10x)",
+      "status": "verified",
+      "source": "https://www.ubs.com/global/en/media/display-page-ndp/en-20250618-gwr-2025.html"
+    },
+    {
+      "claim": "The US has just over 72 million children under 18 (Census, July 1 2025)",
+      "status": "verified",
+      "source": "https://www.newsweek.com/elon-musk-pledges-spacex-share-for-every-child-in-america-what-theyre-worth-12586874 ; https://www.census.gov/newsroom/press-releases/2026/vintage-2025-pop-estimates.html"
+    },
+    {
+      "claim": "There is no internet or Wi-Fi network on Mars; rovers talk to Earth through relay orbiters",
+      "status": "verified",
+      "source": "https://science.nasa.gov/mission/mars-relay-network/"
+    }
+  ]
+}

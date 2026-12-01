@@ -1,0 +1,11 @@
+claude-agent-sdk>=0.2.180
+starlette>=0.37
+uvicorn>=0.30
+numpy>=1.26
+pillow>=10.0
+soundfile>=0.12
+kokoro-onnx>=0.4      # free offline narrator voice (model downloaded by tools/setup_models.py)
+imageio-ffmpeg>=0.5   # bundled ffmpeg for rendering
+faster-whisper>=1.2   # caption timing + listen check (local speech-to-text, free)
+google-api-python-client>=2.0   # tools/youtube_publish.py
+google-auth-oauthlib>=1.0

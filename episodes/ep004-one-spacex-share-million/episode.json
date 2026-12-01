@@ -1,0 +1,42 @@
+{
+  "id": "ep004-one-spacex-share-million",
+  "number": 4,
+  "question": "What if every US kid's SpaceX share were worth $1 million?",
+  "idea": "Elon Musk is giving every US kid one SpaceX share (real, announced Oct 2026, about $146 each). What if one share were worth $1 million? Real-news rule applies: no drawn likeness, labeled doodle only, verify all facts with sources.",
+  "category": "money",
+  "stage": "posted",
+  "created": "2026-11-29T14:00:00",
+  "history": [
+    {
+      "t": "2026-11-29T13:17:15",
+      "msg": "Not published: review None, QA None, package missing."
+    },
+    {
+      "t": "2026-11-29T15:00:00",
+      "msg": "FIX run: new storyline per owner note, voice name fixed (Eelahn respelling), re-rendered, review PASS, packaged."
+    },
+    {
+      "t": "2026-11-30T11:15:35",
+      "msg": "Uploaded to YouTube (posted): https://www.youtube.com/shorts/EeZ7-lygXjQ"
+    }
+  ],
+  "review": "PASS",
+  "qa": "PASS",
+  "working": false,
+  "updated": "2026-11-29T14:10:11",
+  "runs": [
+    "1129-131155-daily",
+    "1129-135202-fix"
+  ],
+  "title": "What If a SpaceX Share Were Worth $1 Million?",
+  "youtube": {
+    "id": "EeZ7-lygXjQ",
+    "url": "https://www.youtube.com/shorts/EeZ7-lygXjQ",
+    "publish_at": null,
+    "privacy": "public",
+    "locked_private": false,
+    "uploaded": "2026-11-30T11:15:35",
+    "notes": []
+  },
+  "thumbnail_set": "2026-11-30T11:16:10"
+}

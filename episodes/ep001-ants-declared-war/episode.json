@@ -1,0 +1,30 @@
+{
+  "id": "ep001-ants-declared-war",
+  "number": 1,
+  "question": "What if every ant on Earth declared war on humans at the same time?",
+  "title": "What If Every Ant Declared War On Humans?",
+  "category": "animals",
+  "stage": "posted",
+  "review": "PASS",
+  "qa": "PASS",
+  "created": "2026-11-28T19:40:00",
+  "history": [
+    {
+      "t": "2026-11-28T19:40:00",
+      "msg": "Reference episode made with the owner in chat (v3 doodle style)."
+    },
+    {
+      "t": "2026-11-29T02:46:01",
+      "msg": "Uploaded to YouTube (posted): https://www.youtube.com/shorts/imzdx1Oaa4o"
+    }
+  ],
+  "youtube": {
+    "id": "imzdx1Oaa4o",
+    "url": "https://www.youtube.com/shorts/imzdx1Oaa4o",
+    "publish_at": null,
+    "privacy": "public",
+    "locked_private": false,
+    "uploaded": "2026-11-29T02:46:01",
+    "notes": []
+  }
+}

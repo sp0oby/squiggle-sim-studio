@@ -1,0 +1,39 @@
+{
+  "id": "ep003-everyone-jumped-at-once",
+  "question": "What if every human jumped at the same time?",
+  "header": "what if everyone jumped?",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "music": "epic",
+  "lines": [
+    {"key": "hook", "text": "What if every human on Earth jumped into the air, all at once?"},
+    {"key": "count", "text": "There are about eight point two billion of us. Together we weigh roughly four hundred million tonnes. That's about seventy Great Pyramids, going up."},
+    {"key": "alarm", "text": "First problem: it's night on half the planet. So billions of people set an alarm, get out of bed, and jump in their pajamas."},
+    {"key": "push", "text": "Then everyone kicks off at once, and Earth moves less than a thousandth of the width of one atom."},
+    {"key": "land", "text": "Then we all land. Thud. About a trillion joules hit the ground. The sun beams more than that onto Earth every ten-thousandth of a second.", "say": "Then we all land. Thud. About a trillion jools hit the ground. The sun beams more than that onto Earth every ten-thousandth of a second."},
+    {"key": "twist", "text": "But then, the twist. We live all over a ball. People on one side push Earth one way, people on the far side push it right back. It mostly cancels out.", "say": "But then, the twist. We liv all over a ball. People on one side push Earth one way, people on the far side push it right back. It mostly cancels out."},
+    {"key": "kevin", "text": "So Earth barely notices. Kevin does. Kevin missed the countdown and jumped one second late. Alone. In a library."},
+    {"key": "cta", "text": "What should all eight billion of us try next? Tell us in the comments."}
+  ],
+  "sfx": [
+    {"sfx": "whoosh", "line": "push", "cue": "kicks"}
+  ],
+  "facts": [
+    {"claim": "About 8.2 billion people live on Earth (cta rounds to 'eight billion')", "status": "verified",
+     "source": "https://en.wikipedia.org/wiki/World_population"},
+    {"claim": "All humans together weigh roughly 400 million tonnes (calculation: global average adult body mass about 62 kg per Walpole et al. 2012, about 6.2 billion adults x 62 kg = about 385 Mt, plus about 2 billion children at a lower average weight = roughly 400-450 Mt)", "status": "verified",
+     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3408371 ; https://bmcpublichealth.biomedcentral.com/articles/10.1186/1471-2458-12-439"},
+    {"claim": "The Great Pyramid of Giza weighs about 6 million tonnes, so 400 million tonnes is about 70 Great Pyramids (calculation: 400 / 5.9 = about 68)", "status": "verified",
+     "source": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"},
+    {"claim": "At any moment it is night on half of the planet, and billions of people live in that half (e.g. at 00:00 UTC, Europe, Africa and the Americas are in darkness)", "status": "verified",
+     "source": "https://en.wikipedia.org/wiki/Terminator_(solar)"},
+    {"claim": "If everyone jumped at once, Earth would move less than a thousandth of the width of an atom (calculation by momentum conservation: Earth displacement = human mass / Earth mass x jump height = 4e11 kg / 5.97e24 kg x about 0.3-0.5 m = about 2-3e-14 m; an atom is about 1e-10 m wide, so about 1/3000 to 1/5000 of an atom)", "status": "verified",
+     "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html ; https://what-if.xkcd.com/8/ ; https://en.wikipedia.org/wiki/Atomic_radius"},
+    {"claim": "Landing releases about a trillion joules in total (calculation: E = m x g x h = 4e11 kg x 9.8 m/s2 x about 0.25-0.3 m jump height = about 1.0-1.2e12 J; typical standing vertical jump for adults is roughly 0.3-0.5 m, children and older people less)", "status": "verified",
+     "source": "https://what-if.xkcd.com/8/ ; https://en.wikipedia.org/wiki/Vertical_jump"},
+    {"claim": "Sunlight delivers about 174 petawatts (1.74e17 W) to Earth, so in one ten-thousandth of a second it delivers about 1.7e13 J, more than the roughly 1e12 J of everyone landing", "status": "verified",
+     "source": "https://en.wikipedia.org/wiki/Solar_irradiance ; https://en.wikipedia.org/wiki/Solar_energy"},
+    {"claim": "Because people live all around the globe, their jumps push Earth in different (roughly opposite) directions, so the pushes largely cancel out and the net effect on Earth is even smaller", "status": "verified",
+     "source": "https://what-if.xkcd.com/8/ ; https://en.wikipedia.org/wiki/Momentum#Conservation"}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "ep005-every-chicken-crossed-road",
+  "question": "What if every chicken on Earth crossed the road at the same time?",
+  "header": "what if all chickens crossed?",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "music": "epic",
+  "lines": [
+    {"key": "hook", "text": "What if every chicken on Earth crossed the road, at the exact same time?"},
+    {"key": "count", "text": "There are over twenty-five billion chickens alive right now. More than three for every human."},
+    {"key": "roads", "text": "Earth has about sixty-four million kilometers of road. Spread them out: a chicken every couple of meters, on every road on Earth."},
+    {"key": "kevin", "text": "Kevin was driving to work. Then every chicken stepped off the curb. Kevin is no longer driving to work."},
+    {"key": "speed", "text": "Good news: a chicken sprints about nine miles an hour, so a two-lane road takes it about two seconds."},
+    {"key": "loop", "text": "Bad news: the other side has another road. So they cross that too. The traffic report is now just a chicken."},
+    {"key": "twist", "text": "Then, the twist. Scientists tested proteins from a real T. rex bone, and the closest living match was the chicken. This isn't a crossing. It's a dinosaur migration.", "say": "Then, the twist. Scientists tested proteins from a real tee rex bone, and the closest living match was the chicken. This isn't a crossing. It's a dinosaur migration."},
+    {"key": "kicker", "text": "People have asked why the chicken crossed the road since at least 1847. Now we know. There was always another road.", "say": "People have asked why the chicken crossed the road since at least eighteen forty-seven. Now we know. There was always another road."},
+    {"key": "cta", "text": "What should we simulate next? Drop it in the comments."}
+  ],
+  "sfx": [{"sfx": "skitter", "line": "kevin", "cue": "stepped", "dur": 3},
+          {"sfx": "skitter", "line": "loop", "at": 0.3, "dur": 4},
+          {"sfx": "skitter", "line": "twist", "cue": "This", "dur": 3}],
+  "facts": [
+    {"claim": "More than 25 billion live chickens on Earth at any time (FAO: over 33 billion in 2020; Wikipedia: over 26.5 billion in 2023)", "status": "verified",
+     "source": "https://www.fao.org/poultry-production-products/production/poultry-species/chicken/"},
+    {"claim": "About 8.2 billion people, so more than three chickens per person", "status": "verified",
+     "source": "https://www.unfpa.org/data/world-population/WORLD"},
+    {"claim": "The world has about 64 million km of roads (CIA World Factbook: 64,285,009 km, 2013 data)", "status": "verified",
+     "source": "https://www.indexmundi.com/world/roadways.html"},
+    {"claim": "Derived: 25 to 33 billion chickens over 64 million km of road = one chicken every 1.9 to 2.6 m ('every couple of meters')", "status": "verified",
+     "source": "https://www.indexmundi.com/world/roadways.html"},
+    {"claim": "A chicken can sprint about 9 mph (about 14.5 km/h) in short bursts (informal sources; estimates range 5 to 15 mph)", "status": "verified",
+     "source": "https://www.cuteness.com/article/how-fast-does-chicken-run"},
+    {"claim": "A two-lane road is about 7 m wide (lanes about 3.5 to 3.7 m), so about 2 seconds at 9 mph (4 m/s); 7/4 = 1.75 s", "status": "verified",
+     "source": "https://safety.fhwa.dot.gov/geometric/pubs/mitigationstrategies/chapter3/3_lanewidth.cfm"},
+    {"claim": "Proteins (collagen) recovered from a T. rex fossil grouped most closely with chicken and ostrich among 21 living species (Asara et al. 2007; Organ et al. 2008)", "status": "verified",
+     "source": "https://news.harvard.edu/gazette/story/2008/04/molecular-analysis-confirms-t-rexs-evolutionary-link-to-birds/"},
+    {"claim": "The 'why did the chicken cross the road' riddle appeared in print in 1847 (The Knickerbocker, March 1847)", "status": "verified",
+     "source": "https://en.wikipedia.org/wiki/Why_did_the_chicken_cross_the_road%3F"}
+  ]
+}

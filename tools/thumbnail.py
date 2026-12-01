@@ -1,0 +1,140 @@
+"""Make the episode's thumbnail in the channel's look (yellow burst, huge marker headline, the most dramatic moment,
+Kevin panicking in the corner).
+
+    .venv\\Scripts\\python.exe tools/thumbnail.py episodes/<id>      -> renders/thumbnail.jpg + qa/thumbnail_small.png
+
+What goes in it comes from package.json "thumbnail":
+    {"headline": "72 MILLION KID MILLIONAIRES?", "stamp": "WE DID THE MATH", "frame": 23.5}
+- headline: 2 to 5 words, the curiosity hook. Shown huge, so short wins.
+- stamp: optional red circled words at the bottom (3 words max).
+- frame: optional second of the video to use as the picture. Ignored if scenes.py has a thumbnail(c) function,
+  which draws a special still for the thumbnail (best: one huge, simple, dramatic image, no text).
+qa/thumbnail_small.png shows it at phone size: if the headline isn't readable there, it's too long.
+"""
+import json
+import math
+import subprocess
+import sys
+from pathlib import Path
+
+from PIL import Image, ImageDraw
+
+ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT))
+from engine import doodle as D  # noqa: E402
+from engine.doodle import (INK, RED, WHITE, YEL, BRUSH, HAND, F, wline, wblob, speedlines, blob_pts, text,  # noqa: E402
+                           STAGE_W, STAGE_H)
+from engine.video import ffmpeg_exe, STAGE_Y, Episode  # noqa: E402
+
+W, H = 1080, 1920
+
+
+def kevin_head(d, cx, cy, r, w):
+    wblob(d, cx, cy, r, r * 0.93, fill=WHITE, w=w, key="th_kh", off=(0, 0))
+    for i, (ex, ey) in enumerate(((cx - r * 0.34, cy - r * 0.17), (cx + r * 0.32, cy - r * 0.22))):
+        wblob(d, ex, ey, r * 0.27, r * 0.27, fill=WHITE, w=w * 0.7, key=f"th_ke{i}", off=(0, 0))
+        d.ellipse([ex - r * 0.06, ey - r * 0.06, ex + r * 0.06, ey + r * 0.06], fill=INK)
+    wblob(d, cx, cy + r * 0.48, r * 0.17, r * 0.22, fill=INK, w=w * 0.6, key="th_km", off=(0, 0))
+
+
+def split_headline(words, max_w, size):
+    """Best 1 or 2 line split of the headline at the largest size that fits."""
+    best = None
+    for s in range(size, 70, -6):
+        f = F(s, BRUSH)
+        if f.getlength(" ".join(words)) <= max_w:
+            return [" ".join(words)], s
+        for k in range(1, len(words)):
+            a, b = " ".join(words[:k]), " ".join(words[k:])
+            if f.getlength(a) <= max_w and f.getlength(b) <= max_w:
+                cand = ([a, b], s)
+                if best is None or abs(len(a) - len(b)) < abs(len(best[0][0]) - len(best[0][1])):
+                    best = cand
+        if best:
+            return best
+    return [" ".join(words)], 70
+
+
+def art_from_scene(ep):
+    """Render scenes.py thumbnail(c) for a couple of seconds (so swarms etc. settle) and keep the last frame."""
+    e = Episode(ep)
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("thumb_" + ep.name.replace("-", "_"), ep / "scenes.py")
+    mod = importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
+    fn = getattr(mod, "thumbnail", None)
+    if not fn:
+        return None
+    img = None
+    for i in range(75):
+        D.BOIL = i // 3
+        img = Image.new("RGB", (STAGE_W, STAGE_H), WHITE)
+        e.ctx.setup("thumbnail", {"key": "thumbnail", "text": ""}, i / 30, 2.5, i / 30, img)
+        fn(e.ctx)
+    return img
+
+
+def art_from_video(ep, t):
+    out = ep / "renders" / "_thumbframe.png"
+    subprocess.run([ffmpeg_exe(), "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(ep / "renders" / "final.mp4"),
+                    "-frames:v", "1", str(out)], check=True)
+    im = Image.open(out).convert("RGB").crop((0, STAGE_Y, STAGE_W, STAGE_Y + STAGE_H))
+    out.unlink(missing_ok=True)
+    return im
+
+
+def stamp(d, s, cx, cy, size):
+    f = F(size, BRUSH)
+    tw = f.getlength(s)
+    pts = blob_pts(cx, cy, tw / 2 + 50, size * 0.85, "th_st", n=30, j=0.06)
+    d.polygon(pts, fill=WHITE)
+    d.line(pts + [pts[0], pts[1]], fill=RED, width=10, joint="curve")
+    d.text((cx, cy), s, font=f, fill=RED, anchor="mm")
+
+
+def make(ep):
+    ep = Path(ep).resolve()
+    pkg = json.loads((ep / "package.json").read_text(encoding="utf-8")) if (ep / "package.json").exists() else {}
+    spec = pkg.get("thumbnail") or {}
+    headline = (spec.get("headline") or pkg.get("title") or ep.name).strip().upper()
+    D.BOIL = 0
+    art = art_from_scene(ep)
+    if art is None:
+        tl = json.loads((ep / "audio" / "timeline.json").read_text(encoding="utf-8"))
+        art = art_from_video(ep, float(spec.get("frame") or tl["total"] * 0.45))
+
+    im = Image.new("RGB", (W, H), YEL)
+    d = ImageDraw.Draw(im)
+    speedlines(d, W / 2, 1060, 380, 1700, 64, "th_sp", w=9)
+    # headline on a clean yellow band so it reads at thumbnail size
+    lines, size = split_headline(headline.split(), 1000, 210)
+    band_h = 70 + len(lines) * size * 1.02
+    d.rectangle([0, 60, W, 60 + band_h], fill=YEL)
+    for i, ln in enumerate(lines):
+        text(d, W / 2, 60 + 45 + size * 0.5 + i * size * 1.0, ln, size, INK, BRUSH)
+    # the picture, in a tilted white frame
+    fw = 930
+    pic = art.resize((fw, int(fw * art.height / art.width)), Image.LANCZOS)
+    frame = Image.new("RGBA", (pic.width + 36, pic.height + 36), (255, 255, 255, 255))
+    frame.paste(pic, (18, 18))
+    g = ImageDraw.Draw(frame)
+    g.rectangle([2, 2, frame.width - 3, frame.height - 3], outline=INK, width=8)
+    frame = frame.rotate(-2.5, expand=True, resample=Image.BICUBIC)
+    top = int(60 + band_h + 30)
+    im.paste(frame, (int(W / 2 - frame.width / 2), top), frame)
+    d = ImageDraw.Draw(im)
+    # Kevin, panicking in the corner, and the stamp
+    kevin_head(d, 200, H - 260, 150, 16)
+    text(d, 330, H - 420, "?", 200, RED, BRUSH)
+    if spec.get("stamp"):
+        stamp(d, spec["stamp"].strip().upper(), 680, H - 200, 96)
+    (ep / "renders").mkdir(exist_ok=True); (ep / "qa").mkdir(exist_ok=True)
+    out = ep / "renders" / "thumbnail.jpg"
+    im.save(out, quality=88, optimize=True)
+    (ep / "qa").mkdir(exist_ok=True)
+    im.resize((180, 320), Image.LANCZOS).save(ep / "qa" / "thumbnail_small.png")
+    print(json.dumps({"event": "thumbnail", "file": str(out.relative_to(ROOT)), "kb": out.stat().st_size // 1024,
+                      "headline": lines, "size": size}), flush=True)
+
+
+if __name__ == "__main__":
+    make(sys.argv[1])

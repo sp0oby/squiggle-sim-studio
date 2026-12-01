@@ -1,0 +1,12 @@
+{
+  "autopilot": false,
+  "auto_reply": false,
+  "reply_cap": 15.0,
+  "paused": false,
+  "daily_time": "09:00",
+  "hold_hours": 1.0,
+  "daily_cap": 15.0,
+  "category_id": "24",
+  "playlist_id": "",
+  "channel_name": "Squiggle Sim"
+}

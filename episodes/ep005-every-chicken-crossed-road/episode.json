@@ -1,0 +1,32 @@
+{
+  "id": "ep005-every-chicken-crossed-road",
+  "number": 5,
+  "question": "What if every chicken on Earth crossed the road at the same time?",
+  "category": "animals",
+  "stage": "posted",
+  "created": "2026-11-30T09:00:00",
+  "history": [
+    {
+      "t": "2026-12-01T04:31:18",
+      "msg": "Uploaded to YouTube (posted): https://www.youtube.com/shorts/L9sSDYJrac0"
+    }
+  ],
+  "review": "PASS",
+  "qa": "PASS",
+  "working": false,
+  "updated": "2026-11-30T12:34:06",
+  "title": "What If Every Chicken Crossed the Road at Once?",
+  "runs": [
+    "1130-120349-daily"
+  ],
+  "youtube": {
+    "id": "L9sSDYJrac0",
+    "url": "https://www.youtube.com/shorts/L9sSDYJrac0",
+    "publish_at": null,
+    "privacy": "public",
+    "locked_private": false,
+    "uploaded": "2026-12-01T04:31:18",
+    "notes": []
+  },
+  "thumbnail_set": "2026-12-01T04:31:50"
+}

@@ -1,0 +1,268 @@
+"""Upload an episode to YouTube, cancel a scheduled one, or pull view counts.
+
+    .venv\\Scripts\\python.exe tools/youtube_publish.py status
+    .venv\\Scripts\\python.exe tools/youtube_publish.py connect                 (opens your browser once to sign in)
+    .venv\\Scripts\\python.exe tools/youtube_publish.py publish episodes/<id> [--now]
+    .venv\\Scripts\\python.exe tools/youtube_publish.py cancel episodes/<id>    (back to private, schedule removed)
+    .venv\\Scripts\\python.exe tools/youtube_publish.py stats                   (views/likes/comments for every upload)
+    .venv\\Scripts\\python.exe tools/youtube_publish.py thumb episodes/<id>      (set renders/thumbnail.jpg on the uploaded video)
+
+* YouTube's official Data API v3 (free; the default quota allows about 6 uploads a day).
+* Secrets live in secrets/ (never shared): youtube_client_secret.json + youtube_token.json.
+* WHO MAY PUBLISH: only you. Either your click in the Studio (WHATIF_OWNER_APPROVED=1), or Autopilot, which only
+  you can switch on in the Studio (brand/settings.json "autopilot": true). The agent team never calls this.
+* Autopilot uploads as private with a scheduled publish time (settings "hold_hours", default 3), so you can
+  stop it in the Studio. --now publishes immediately.
+* Google locks uploads from new, unaudited API projects to Private. The tool reads the status back and says so.
+"""
+import argparse
+import datetime
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SECRETS = ROOT / "secrets"
+CLIENT, TOKEN = SECRETS / "youtube_client_secret.json", SECRETS / "youtube_token.json"
+SETTINGS = ROOT / "brand" / "settings.json"
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
+
+
+def say(**kw):
+    print(json.dumps(kw, ensure_ascii=False), flush=True)
+
+
+def settings():
+    try:
+        return json.loads(SETTINGS.read_text(encoding="utf-8"))
+    except Exception:
+        return {}
+
+
+def creds(interactive=False):
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    c = Credentials.from_authorized_user_file(str(TOKEN), SCOPES) if TOKEN.exists() else None
+    if c and c.expired and c.refresh_token:
+        try:
+            c.refresh(Request()); TOKEN.write_text(c.to_json(), encoding="utf-8")
+        except Exception:
+            c = None
+    if (not c or not c.valid) and interactive:
+        from google_auth_oauthlib.flow import InstalledAppFlow
+        flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES)
+        c = flow.run_local_server(port=0, prompt="consent", access_type="offline",
+                                  authorization_prompt_message="Sign in here: {url}",
+                                  success_message="What If Studio is connected to YouTube. You can close this tab.")
+        SECRETS.mkdir(exist_ok=True); TOKEN.write_text(c.to_json(), encoding="utf-8")
+    return c if c and c.valid else None
+
+
+def yt(c):
+    from googleapiclient.discovery import build
+    return build("youtube", "v3", credentials=c, cache_discovery=False)
+
+
+def cmd_status():
+    out = {"client_secret": CLIENT.exists(), "connected": False, "channel": None}
+    if CLIENT.exists() and TOKEN.exists():
+        try:
+            c = creds()
+            if c:
+                it = (yt(c).channels().list(part="snippet", mine=True).execute().get("items") or [{}])[0]
+                out.update(connected=True, channel={"id": it.get("id"), "title": it.get("snippet", {}).get("title")})
+        except Exception as e:
+            out["error"] = str(e)[:300]
+    say(**out)
+
+
+def cmd_connect():
+    if not CLIENT.exists():
+        say(event="error", msg="Missing secrets/youtube_client_secret.json. Follow docs/YouTube-Connect.md first."); sys.exit(1)
+    c = creds(interactive=True)
+    say(event="connected")
+
+
+def _allowed():
+    return os.environ.get("WHATIF_OWNER_APPROVED") == "1" or settings().get("autopilot") is True
+
+
+def cmd_publish(ep, now_flag):
+    if not _allowed():
+        say(event="error", msg="Refused: publishing needs your click in the Studio or Autopilot switched on by you."); sys.exit(2)
+    qa = json.loads((ep / "qa" / "qa_report.json").read_text(encoding="utf-8")) if (ep / "qa" / "qa_report.json").exists() else {}
+    if qa.get("result") != "PASS" and os.environ.get("WHATIF_OWNER_APPROVED") != "1":
+        say(event="error", msg="Refused: the episode hasn't passed review (qa/qa_report.json)."); sys.exit(2)
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+    pkg = json.loads((ep / "package.json").read_text(encoding="utf-8"))
+    epf = ep / "episode.json"
+    e = json.loads(epf.read_text(encoding="utf-8")) if epf.exists() else {}
+    video = ep / "renders" / "final.mp4"
+    c = creds()
+    if not c:
+        say(event="error", msg="YouTube isn't connected. Click Connect YouTube in the Studio first."); sys.exit(1)
+    st = settings()
+    tags, total = [], 0
+    for t in pkg.get("tags", []):
+        if total + len(t) + 2 > 480:
+            break
+        tags.append(t); total += len(t) + 2
+    desc = pkg.get("description", "")
+    if pkg.get("hashtags"):
+        desc = desc.rstrip() + "\n\n" + " ".join(h if h.startswith("#") else "#" + h for h in pkg["hashtags"][:5])
+    publish_at = None
+    if not now_flag:
+        hold = float(st.get("hold_hours", 3))
+        publish_at = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=hold)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+    status = {"privacyStatus": "private" if publish_at else "public", "selfDeclaredMadeForKids": False,
+              "containsSyntheticMedia": bool(pkg.get("ai_label", False))}
+    if publish_at:
+        status["publishAt"] = publish_at
+    body = {"snippet": {"title": pkg["title"][:100], "description": desc[:4900], "tags": tags,
+                        "categoryId": str(st.get("category_id", "24")), "defaultLanguage": "en", "defaultAudioLanguage": "en"},
+            "status": status}
+    say(event="start", title=pkg["title"], publish_at=publish_at)
+    api = yt(c)
+    req = api.videos().insert(part="snippet,status", body=body,
+                              media_body=MediaFileUpload(str(video), chunksize=8 * 1024 * 1024, resumable=True, mimetype="video/mp4"))
+    resp = None
+    try:
+        while resp is None:
+            s, resp = req.next_chunk()
+            if s:
+                say(event="progress", pct=int(s.progress() * 100))
+    except HttpError as err:
+        say(event="error", msg=f"Upload failed: {err}"); sys.exit(1)
+    vid = resp["id"]; url = f"https://www.youtube.com/shorts/{vid}"
+    got = api.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+    locked = got.get("privacyStatus") == "private" and not got.get("publishAt")
+    notes = []
+    if st.get("playlist_id"):
+        try:
+            api.playlistItems().insert(part="snippet", body={"snippet": {"playlistId": st["playlist_id"],
+                                       "resourceId": {"kind": "youtube#video", "videoId": vid}}}).execute()
+            notes.append("added to the playlist")
+        except HttpError as err:
+            notes.append(f"playlist add failed: {str(err)[:150]}")
+    now = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
+    e["youtube"] = {"id": vid, "url": url, "publish_at": got.get("publishAt") or publish_at, "privacy": got.get("privacyStatus"),
+                    "locked_private": locked, "uploaded": now, "notes": notes}
+    e["stage"] = "scheduled" if (publish_at and not locked) else ("locked_private" if locked else "posted")
+    e.setdefault("history", []).append({"t": now, "msg": f"Uploaded to YouTube ({e['stage']}): {url}"})
+    epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")
+    if not (ep / "renders" / "thumbnail.jpg").exists():   # every upload gets a thumbnail
+        subprocess.run([sys.executable, str(Path(__file__).with_name("thumbnail.py")), str(ep)], capture_output=True)
+    tr = set_thumbnail(api, ep, vid)          # best effort: never fails the upload
+    if tr["ok"]:
+        e["thumbnail_set"] = datetime.datetime.now().isoformat(timespec="seconds")
+    else:
+        notes.append("thumbnail: " + tr["msg"])
+    epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")
+    say(event="done", id=vid, url=url, stage=e["stage"], locked_private=locked, notes=notes, thumbnail=tr["ok"])
+
+
+def set_thumbnail(api, ep, vid, wait_s=300):
+    """Wait until YouTube has processed the upload (Shorts ignore thumbnails set earlier), then set renders/thumbnail.jpg."""
+    import time
+    from googleapiclient.errors import HttpError
+    from googleapiclient.http import MediaFileUpload
+    jpg = ep / "renders" / "thumbnail.jpg"
+    if not jpg.exists():
+        return {"ok": False, "msg": "no renders/thumbnail.jpg yet"}
+    t0 = time.time()
+    while time.time() - t0 < wait_s:
+        st = api.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+        if st.get("uploadStatus") == "processed":
+            break
+        time.sleep(15)
+    else:
+        return {"ok": False, "msg": "YouTube is still processing the video; the daily run will set the thumbnail later"}
+    try:
+        api.thumbnails().set(videoId=vid, media_body=MediaFileUpload(str(jpg), mimetype="image/jpeg")).execute()
+    except HttpError as err:
+        msg = str(err)
+        if "403" in msg or "forbidden" in msg.lower():
+            msg = "YouTube refused the custom thumbnail: verify the channel by phone at https://www.youtube.com/verify, then try again"
+        return {"ok": False, "msg": msg[:300]}
+    return {"ok": True}
+
+def cmd_thumb(ep):
+    epf = ep / "episode.json"
+    e = json.loads(epf.read_text(encoding="utf-8"))
+    vid = (e.get("youtube") or {}).get("id")
+    c = creds()
+    if not (vid and c):
+        say(event="error", msg="Not uploaded yet, or YouTube isn't connected."); sys.exit(1)
+    r = set_thumbnail(yt(c), ep, vid)
+    if r["ok"]:
+        e["thumbnail_set"] = datetime.datetime.now().isoformat(timespec="seconds")
+        epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")
+        say(event="thumbnail_set", id=vid)
+    else:
+        say(event="error", msg=r["msg"]); sys.exit(1)
+
+def cmd_cancel(ep):
+    epf = ep / "episode.json"
+    e = json.loads(epf.read_text(encoding="utf-8"))
+    vid = (e.get("youtube") or {}).get("id")
+    c = creds()
+    if not (vid and c):
+        say(event="error", msg="Nothing uploaded for this episode, or YouTube isn't connected."); sys.exit(1)
+    api = yt(c)
+    cur = api.videos().list(part="status", id=vid).execute()["items"][0]["status"]
+    api.videos().update(part="status", body={"id": vid, "status": {"privacyStatus": "private",
+                        "selfDeclaredMadeForKids": cur.get("selfDeclaredMadeForKids", False)}}).execute()
+    e["stage"] = "held"; e["youtube"]["publish_at"] = None; e["youtube"]["privacy"] = "private"
+    e.setdefault("history", []).append({"t": datetime.datetime.now().isoformat(timespec="seconds"), "msg": "Stopped by the owner: kept private."})
+    epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")
+    say(event="cancelled", id=vid)
+
+
+def cmd_stats():
+    c = creds()
+    if not c:
+        say(event="error", msg="YouTube isn't connected."); sys.exit(1)
+    api = yt(c)
+    rows = []
+    for epf in sorted((ROOT / "episodes").glob("*/episode.json")):
+        e = json.loads(epf.read_text(encoding="utf-8"))
+        vid = (e.get("youtube") or {}).get("id")
+        if not vid:
+            continue
+        items = api.videos().list(part="statistics,status", id=vid).execute().get("items", [])
+        if not items:
+            continue
+        s = items[0]["statistics"]
+        stat = {k: int(s.get(k, 0)) for k in ("viewCount", "likeCount", "commentCount")}
+        stat["privacy"] = items[0]["status"].get("privacyStatus")
+        stat["checked"] = datetime.datetime.now().isoformat(timespec="seconds")
+        e["stats"] = stat
+        if stat["privacy"] == "public" and e.get("stage") in ("scheduled", "locked_private"):
+            e["stage"] = "posted"
+        epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")
+        rows.append({"episode": epf.parent.name, "title": e.get("title"), **stat})
+    with open(ROOT / "brand" / "stats_history.jsonl", "a", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r) + "\n")
+    say(event="stats", videos=len(rows), rows=rows)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("cmd", choices=["status", "connect", "publish", "cancel", "stats", "thumb"])
+    ap.add_argument("episode", nargs="?")
+    ap.add_argument("--now", action="store_true")
+    a = ap.parse_args()
+    if a.cmd == "status": cmd_status()
+    elif a.cmd == "connect": cmd_connect()
+    elif a.cmd == "stats": cmd_stats()
+    elif a.cmd == "cancel": cmd_cancel(Path(a.episode).resolve())
+    elif a.cmd == "thumb": cmd_thumb(Path(a.episode).resolve())
+    else: cmd_publish(Path(a.episode).resolve(), a.now)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,39 @@
+{
+  "id": "ep002-everyone-flushed-at-once",
+  "question": "What if everyone on Earth flushed their toilet at once?",
+  "header": "what if everyone flushed?",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "music": "tension",
+  "lines": [
+    {"key": "hook", "text": "What if all eight billion people on Earth flushed the toilet in the exact same second?"},
+    {"key": "count", "text": "A modern toilet uses about six liters a flush. Times eight point two billion people, that's nearly fifty billion liters."},
+    {"key": "niagara", "text": "That's as much water as Niagara Falls pours in five hours. Hitting the sewers in one second."},
+    {"key": "kevin", "text": "Then eight billion tanks refill at once, and the water pressure drops. Kevin was in the shower. Kevin is now just standing there. Soapy."},
+    {"key": "hammer", "text": "Then every tank fills up and snaps shut at the same moment. Plumbers call that water hammer. Every pipe on Earth goes bang."},
+    {"key": "twist", "text": "But then, the twist. A city sort of tested this. In twenty ten, during a hockey final, a Canadian city's water use spiked at every break, and the water company saw each one on its charts."},
+    {"key": "kicker", "text": "The utility said the system was fine. Every city has its own pipes, so the whole planet is just one giant halftime. We'd be fine. Except Kevin. Still soapy."},
+    {"key": "cta", "text": "What should we put through the simulator next? Tell us in the comments."}
+  ],
+  "sfx": [],
+  "facts": [
+    {"claim": "About 8.2 billion people live on Earth (hook rounds to 'eight billion', count says 'eight point two billion')", "status": "verified",
+     "source": "https://www.un.org/development/desa/pd/world-population-prospects-2024"},
+    {"claim": "A modern toilet uses about 6 liters (1.6 US gallons) or less per flush (US federal maximum, law 1992, effective 1994; WaterSense models use 1.28 gallons)", "status": "verified",
+     "source": "https://www.epa.gov/watersense/residential-toilets"},
+    {"claim": "8.2 billion flushes x 6 liters = about 49 billion liters ('nearly fifty billion liters'), i.e. about 49 million cubic meters", "status": "verified",
+     "source": "https://www.un.org/development/desa/pd/world-population-prospects-2024 ; https://www.epa.gov/watersense/residential-toilets (calculation: 8.2e9 x 6 L)"},
+    {"claim": "Niagara Falls carries about 2,800 cubic meters of water per second during daytime tourist-season hours, so 49 million cubic meters is about 4.8-4.9 hours of Niagara ('five hours')", "status": "verified",
+     "source": "https://en.wikipedia.org/wiki/Niagara_Falls (1950 Niagara Treaty daytime tourist-season flow)"},
+    {"claim": "When many toilet tanks refill at the same time, demand on the water supply jumps and pressure drops (hypothetical extension of documented Edmonton demand spikes)", "status": "verified",
+     "source": "https://www.theglobeandmail.com/amp/news/national/bathroom-breaks-could-wait-during-gold-medal-match/article4316809/"},
+    {"claim": "A valve closing quickly (such as a toilet fill valve) causes a pressure surge called water hammer, heard as banging in the pipes", "status": "verified",
+     "source": "https://en.wikipedia.org/wiki/Water_hammer"},
+    {"claim": "During the 2010 Olympic men's hockey gold medal game, the Edmonton water utility (EPCOR) recorded water-use spikes at each intermission and after the game, attributed to bathroom breaks", "status": "verified",
+     "source": "https://www.theglobeandmail.com/amp/news/national/bathroom-breaks-could-wait-during-gold-medal-match/article4316809/ ; https://contrarian.ca/2010/03/09/the-nation-that-pees-together/"},
+    {"claim": "The utility said the system was fine (spikes were brief, no risk to the reservoir)", "status": "verified",
+     "source": "https://www.theglobeandmail.com/amp/news/national/bathroom-breaks-could-wait-during-gold-medal-match/article4316809/"},
+    {"claim": "Water supply systems are local: each city or utility runs its own network of treatment plants, mains and storage", "status": "verified",
+     "source": "https://www.epa.gov/dwreginfo/information-about-public-water-systems"}
+  ]
+}

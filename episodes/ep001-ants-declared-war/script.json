@@ -1,0 +1,34 @@
+{
+  "id": "ep001-ants-declared-war",
+  "question": "What if every ant on Earth declared war on humans at the same time?",
+  "header": "what if ants declared war?",
+  "voice": "am_michael",
+  "speed": 1.12,
+  "music": "epic",
+  "lines": [
+    {"key": "hook", "text": "What if every ant on Earth declared war on humans, at the exact same time?"},
+    {"key": "count", "text": "Scientists think there are about twenty quadrillion ants. That's two point four million ants for every person on Earth. Including you."},
+    {"key": "kitchen", "text": "If they all attack at once, then the kitchen falls first. Honestly, they've been scouting it for years."},
+    {"key": "kevin", "text": "Then each of us has to fight two point four million ants alone. We simulated it. It did not go well for Kevin."},
+    {"key": "twist", "text": "But then, the twist. All the ants on Earth together weigh only one fifth as much as all humans. If we just sat on them, we win five to one."},
+    {"key": "quit", "text": "So the ants give up and leave. Then nobody digs the soil. Nobody spreads the seeds. Nobody cleans the forest floor."},
+    {"key": "win", "text": "Which means the ants win anyway. They were never fighting us. They were just letting us stay."},
+    {"key": "cta", "text": "What should we simulate next? Tell us in the comments."}
+  ],
+  "sfx": [
+    {"sfx": "skitter", "line": "kitchen", "at": 0.0, "dur": 5.5},
+    {"sfx": "skitter", "line": "kevin", "at": 0.3, "dur": 6.5},
+    {"sfx": "whistle", "line": "kevin", "cue": "did"},
+    {"sfx": "skitter", "line": "quit", "at": 0.0, "dur": 3.5}
+  ],
+  "facts": [
+    {"claim": "About 20 quadrillion ants live on Earth", "status": "verified",
+     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634"},
+    {"claim": "All ants together weigh about 20% of all humans (12 megatons of dry carbon)", "status": "verified",
+     "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634"},
+    {"claim": "About 8.2 billion people, so about 2.4 million ants each", "status": "verified",
+     "source": "https://population.un.org/wpp/"},
+    {"claim": "Ants dig soil, spread seeds and clean up dead material", "status": "verified",
+     "source": "https://www.cbsnews.com/news/ants-earth-20-quadrillion-science-study"}
+  ]
+}

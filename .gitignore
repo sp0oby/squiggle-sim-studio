@@ -1,0 +1,24 @@
+# secrets: never commit
+.env
+secrets/
+*.token.json
+client_secret*.json
+
+# local machine stuff
+.venv/
+.models/
+runs/
+inbox/
+__pycache__/
+*.pyc
+
+# big generated media (rebuild with the engine)
+episodes/*/renders/*.mp4
+episodes/*/renders/sheet.png
+episodes/*/audio/
+episodes/*/qa/
+episodes/*/comments.json
+brand/art/banner_preview.png
+
+# old extracted copy
+WhatIfStudio/
