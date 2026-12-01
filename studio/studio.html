@@ -329,7 +329,7 @@ function render() {
   if (atBottom) L.scrollTop = L.scrollHeight;
 
   $("#weekCount").textContent = `${S.uploaded_this_week} uploaded this week`;
-  $("#eps").innerHTML = S.episodes.map(e => `<tr class="click" onclick="openEp('${e.id}')"><td>${esc((e.id.match(/ep(\d+)/) || [])[1] || "")}</td><td>${esc(e.title)}</td><td class="status">${e.video && e.stage === "needs_you" && !(e.youtube || {}).id ? `<button class="badge bad" title="The crew couldn't get this one fully right. Click to see why and decide." onclick="event.stopPropagation();openEp('${e.id}')">needs you: open</button>` : !e.video && !S.running && !["posted", "scheduled", "locked_private", "ready", "held"].includes(e.stage) ? `<button class="badge bad" title="The crew stopped before the video was made. Click to have them finish it." onclick="event.stopPropagation();start('resume',{episode:'${e.id}'})">unfinished: finish it</button>` : stageBadge(e.stage)}</td><td>${e.stats ? e.stats.viewCount.toLocaleString() : "-"}</td><td>${e.stats ? e.stats.likeCount.toLocaleString() : "-"}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">none yet</td></tr>';
+  $("#eps").innerHTML = S.episodes.map(e => `<tr class="click" onclick="openEp('${e.id}')"><td>${esc((e.id.match(/ep(\d+)/) || [])[1] || "")}</td><td>${esc(e.title)}</td><td class="status">${e.video && e.stage === "ready" && !(e.youtube || {}).id ? `<button class="badge good" title="Finished and passed. Click to post or schedule it." onclick="event.stopPropagation();openEp('${e.id}')">ready: post it</button>` : e.video && e.stage === "needs_you" && !(e.youtube || {}).id ? `<button class="badge bad" title="The crew couldn't get this one fully right. Click to see why and decide." onclick="event.stopPropagation();openEp('${e.id}')">needs you: open</button>` : !e.video && !S.running && !["posted", "scheduled", "locked_private", "ready", "held"].includes(e.stage) ? `<button class="badge bad" title="The crew stopped before the video was made. Click to have them finish it." onclick="event.stopPropagation();start('resume',{episode:'${e.id}'})">unfinished: finish it</button>` : stageBadge(e.stage)}</td><td>${e.stats ? e.stats.viewCount.toLocaleString() : "-"}</td><td>${e.stats ? e.stats.likeCount.toLocaleString() : "-"}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">none yet</td></tr>';
 }
 
 function tiktokBox(e) {
@@ -411,15 +411,20 @@ async function openEp(id) {
       <h3>your call</h3>
       <p>${esc(why)}${fails.length ? "<br>" + fails.map(esc).join("<br>") : ""}${e.review === "FIX" ? "<br>The critic's full list of fixes is further down." : ""}</p>
       <div class="actions">
-        <button class="btn red" ${S.running ? "disabled" : ""} onclick="hide('epModal');start('fix',{episode:'${id}',note:'Apply every fix in review.md and make every failing check pass, then re-render, re-run qa_check and review again.'})">let the crew fix it</button>
+        <label>when it passes: <select id="thenSel"><option value="">wait for me</option><option value="schedule">schedule it (+${S.settings.hold_hours}h)</option><option value="publish">publish right away</option></select></label>
+        <button class="btn red" ${S.running ? "disabled" : ""} onclick="const t=$('#thenSel').value; hide('epModal');start('fix',{episode:'${id}',then:t,note:'Apply every fix in review.md and make every failing check pass, then re-render, re-run qa_check and review again.'})">let the crew fix it</button>
         ${r.video ? `<button class="btn" onclick="hide('epModal');epAction('${id}','publish_now')">publish anyway</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule anyway (+${S.settings.hold_hours}h)</button>` : ""}
       </div>
-      <div class="note"><input id="fixNote2" placeholder="or tell the crew something specific"><button class="btn small" ${S.running ? "disabled" : ""} onclick="const n=$('#fixNote2').value.trim(); if(!n) return toast('Write what should change first.'); hide('epModal'); start('fix',{episode:'${id}',note:n})">send</button></div>
+      <div class="note"><input id="fixNote2" placeholder="or tell the crew something specific"><button class="btn small" ${S.running ? "disabled" : ""} onclick="const n=$('#fixNote2').value.trim(); if(!n) return toast('Write what should change first.'); const t=$('#thenSel').value; hide('epModal'); start('fix',{episode:'${id}',note:n,then:t})">send</button></div>
       ${S.running ? `<p class="muted">The crew is busy with another job. Wait for it to finish, then come back here.</p>` : ""}
+    </div>` : "";
+  const post = e.stage === "ready" && r.video && !yt.id ? `<div class="decide" style="background:#e9f7e4">
+      <h3>ready to post</h3><p>It passed the critic and every check.</p>
+      <div class="actions"><button class="btn red" onclick="hide('epModal');epAction('${id}','publish_now')">publish now</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule (+${S.settings.hold_hours}h)</button></div>
     </div>` : "";
   $("#epBody").innerHTML = `<h2>${esc(p.title || s.question || id)}</h2>
     <div class="badges">${stageBadge(e.stage)}${e.category ? badge(e.category) : ""}${e.review ? badge("critic: " + e.review, e.review === "PASS" ? "good" : "bad") : ""}</div>
-    ${decide}
+    ${decide}${post}
     <div class="player">${r.video ? `<video src="${r.video}" controls preload="metadata"></video>` : ""}<div class="info">
       <h3>script</h3><ol class="lines">${(s.lines || []).map(l => `<li>${esc(l.text)}</li>`).join("")}</ol>
       <h3>facts</h3><ul class="lines">${(s.facts || []).map(f => `<li class="${f.status === "verified" ? "check-ok" : "check-bad"}">${esc(f.claim)} ${f.source ? `<a href="${esc(f.source)}" target="_blank">source</a>` : ""}</li>`).join("")}</ul>

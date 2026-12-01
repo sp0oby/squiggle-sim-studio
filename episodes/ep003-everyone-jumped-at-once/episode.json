@@ -4,20 +4,25 @@
   "question": "What if every human jumped at the same time?",
   "idea": "What if every human jumped at the same time? (spoiler: Earth barely notices; Kevin does)",
   "category": "physics",
-  "stage": "needs_you",
+  "stage": "ready",
   "created": "2026-11-29T13:00:00",
   "history": [
     {
       "t": "2026-12-01T04:55:01",
       "msg": "Not published: review FIX, QA FIX, package yes."
+    },
+    {
+      "t": "2026-12-01T15:59:40",
+      "msg": "FIX run: all review fixes applied, re-rendered (66.1 s), review PASS."
     }
   ],
-  "review": "FIX",
-  "qa": "FIX",
+  "review": "PASS",
+  "qa": "PASS",
   "working": false,
-  "updated": "2026-12-01T04:55:01",
+  "updated": "2026-12-01T15:59:44",
   "title": "What If Every Human Jumped At Once?",
   "runs": [
-    "1201-043353-resume"
+    "1201-043353-resume",
+    "1201-153737-fix"
   ]
 }

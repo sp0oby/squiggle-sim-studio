@@ -438,7 +438,22 @@ def after_run(job, a, run_dir, ep_name):
     e["stage"] = "ready"
     write_json(epd / "episode.json", e)
     st = settings()
-    if st.get("autopilot") and not st.get("paused"):
+    then = getattr(a, "then", "")
+    if then in ("publish", "schedule"):   # the owner already said yes for this video when starting the run
+        log(run_dir, {"agent": "studio", "kind": "work", "msg": "Passed: uploading it like you asked" + (" (public now)." if then == "publish" else f" (goes public in {st.get('hold_hours', 3)} h).")})
+        p = subprocess.run([sys.executable, "tools/youtube_publish.py", "publish", f"episodes/{ep_name}"] + (["--now"] if then == "publish" else []),
+                           cwd=ROOT, capture_output=True, text=True, env=dict(os.environ, WHATIF_OWNER_APPROVED="1"))
+        res = {}
+        for line in (p.stdout or "").splitlines():
+            try: res = json.loads(line)
+            except Exception: pass
+        if res.get("event") == "done":
+            log(run_dir, {"agent": "studio", "kind": "done", "msg": f"Uploaded: {res.get('url')} ({res.get('stage')})."})
+            if then == "publish":
+                tool(["tools/youtube_comments.py", "first", f"episodes/{ep_name}"], run_dir)
+        else:
+            log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Upload failed: {res.get('msg') or (p.stderr or '')[-200:]}"})
+    elif st.get("autopilot") and not st.get("paused"):
         log(run_dir, {"agent": "studio", "kind": "work", "msg": f"Autopilot: uploading, scheduled to go public in {st.get('hold_hours', 3)} h."})
         res = tool(["tools/youtube_publish.py", "publish", f"episodes/{ep_name}"], run_dir)
         if res.get("event") == "done":
@@ -493,6 +508,8 @@ async def main():
     ap.add_argument("--count", type=int, default=10)
     ap.add_argument("--theme", default="")
     ap.add_argument("--note", default="")
+    ap.add_argument("--then", default="", choices=["", "publish", "schedule"],
+                    help="owner's choice for when the fixed video passes: publish now or schedule it")
     ap.add_argument("--scheduled", action="store_true", help="started by the daily schedule")
     a = ap.parse_args()
     RUNS.mkdir(exist_ok=True); EPISODES.mkdir(exist_ok=True)

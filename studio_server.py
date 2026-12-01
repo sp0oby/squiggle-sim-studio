@@ -203,7 +203,7 @@ async def api_start(request):
         return JSONResponse({"error": "A run is already in progress."}, 409)
     run_id = f"{now():%m%d-%H%M%S}-{job}"
     args = [PY, "studio_team.py", job, "--run", run_id]
-    for k in ("episode", "note", "theme"):
+    for k in ("episode", "note", "theme", "then"):
         if b.get(k):
             args += [f"--{k}", str(b[k])]
     if job == "pitch":
