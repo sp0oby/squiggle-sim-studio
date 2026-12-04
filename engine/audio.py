@@ -84,17 +84,55 @@ def _words_aligned(lines, wav_path):
             out.append({"w": w, "s": round(time_at(dc[i]), 3), "e": round(time_at(dc[i + 1]), 3), "key": ln["key"]})
     return out
 
+LINE_GAP = 0.14        # silence between lines (a line can ask for more with "pause": seconds, for a beat)
+MAX_INNER = 0.22       # longest pause allowed inside a line (Kokoro's full stops run 0.3 to 0.6 s)
+
+
+def tighten(s, sr=SR, max_pause=MAX_INNER, floor=0.012):
+    """Trim the silence Kokoro leaves at the start/end of a line and shorten long pauses inside it, so the
+    delivery is snappy instead of stop-start. Keeps a short natural breath at every sentence break."""
+    win = int(0.01 * sr)
+    n = len(s) // win
+    if n < 3:
+        return s
+    loud = np.abs(s[: n * win]).reshape(n, win).max(axis=1) > floor
+    idx = np.where(loud)[0]
+    if not len(idx):
+        return s
+    a, b = max(0, idx[0] - 2), min(n, idx[-1] + 4)      # 20 ms lead-in, 40 ms tail
+    keep, i, maxw = [], a, int(max_pause / 0.01)
+    while i < b:
+        if not loud[i]:
+            j = i
+            while j < b and not loud[j]:
+                j += 1
+            run = j - i
+            if run > maxw:   # keep the edges of the pause (natural decay/attack), drop the middle
+                half = maxw // 2
+                keep += list(range(i, i + half)) + list(range(j - (maxw - half), j))
+            else:
+                keep += list(range(i, j))
+            i = j
+        else:
+            keep.append(i); i += 1
+    frames = s[: n * win].reshape(n, win)[keep].reshape(-1)
+    fade = min(len(frames) // 4, int(0.004 * sr))     # tiny fades so nothing clicks
+    if fade:
+        frames[:fade] *= np.linspace(0, 1, fade); frames[-fade:] *= np.linspace(1, 0, fade)
+    return frames.astype(np.float32)
+
+
 def make_voice(ep_dir):
     ep_dir = Path(ep_dir)
     sc = json.loads((ep_dir / "script.json").read_text(encoding="utf-8"))
     k = _kokoro()
     voice, speed = sc.get("voice", "am_michael"), float(sc.get("speed", 1.12))
     parts, lines, t = [], [], 0.0
-    gap = np.zeros(int(0.28 * SR), np.float32)
     for ln in sc["lines"]:
         s, sr = k.create(ln.get("say") or ln["text"], voice=voice, speed=speed, lang="en-us")
         assert sr == SR
-        s = s.astype(np.float32); dur = len(s) / SR
+        s = tighten(s.astype(np.float32)); dur = len(s) / SR
+        gap = np.zeros(int(float(ln.get("pause", LINE_GAP)) * SR), np.float32)
         lines.append({"key": ln["key"], "text": ln["text"], "start": round(t, 3), "end": round(t + dur, 3)})
         parts += [s, gap]; t += dur + len(gap) / SR
     (ep_dir / "audio").mkdir(exist_ok=True)

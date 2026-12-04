@@ -18,7 +18,8 @@ import numpy as np
 import soundfile as sf
 
 ROOT = Path(__file__).resolve().parent.parent
-GAP = 0.28   # silence between lines, same as engine/audio.py
+sys.path.insert(0, str(ROOT))
+from engine.audio import LINE_GAP   # silence between lines, same as the full voice  # noqa: E402
 YT_MIN, YT_MAX = 20, 50
 
 
@@ -59,8 +60,8 @@ def build(ep):
     voice, sr = sf.read(ep / "audio" / "voice.wav", dtype="float32")
     parts, lines, words, t = [], [], [], 0.0
     by_key = {l["key"]: l for l in tl["lines"]}
-    gap = np.zeros(int(GAP * sr), np.float32)
     for l in keep:
+        gap = np.zeros(int(float(l.get("pause", LINE_GAP)) * sr), np.float32)
         src = by_key[l["key"]]
         a, b = int(src["start"] * sr), int(src["end"] * sr)
         seg = voice[a:b]
@@ -68,7 +69,7 @@ def build(ep):
         lines.append({**src, "start": round(t, 3), "end": round(t + len(seg) / sr, 3)})
         words += [{**w, "s": round(w["s"] + shift, 3), "e": round(w["e"] + shift, 3)} for w in tl["words"] if w["key"] == l["key"]]
         parts += [seg, gap]
-        t += len(seg) / sr + GAP
+        t += len(seg) / sr + len(gap) / sr
     total = round(t, 3)
     if not YT_MIN <= total + 1.2 <= YT_MAX:
         say(event="warning", msg=f"YouTube cut is {total + 1.2:.1f} s; aim for 30 to 45 s.")

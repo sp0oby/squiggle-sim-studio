@@ -29,6 +29,11 @@ End it with `SCENES = {"hook": hook, ...}` covering every line key in script.jso
 ```
 Line keys are short lowercase names (hook, count, kitchen...). The header is hidden on the first line (the hook shows the question big).
 
+## Voice pacing
+The voice tool trims Kokoro's silences: 0.14 s between lines and at most 0.22 s inside a line. A line can add a
+beat after itself with "pause": 0.5 (seconds). Word timings come from Whisper listening to the finished voice, so
+c.cue("word") lands exactly when the word is spoken.
+
 ## Shorts: tiktok_only lines and the YouTube cut
 A line with "tiktok_only": true is in the full video (TikTok) but not in the YouTube cut. After the mix:
     .venv\Scripts\python.exe tools/make_cut.py EP     -> EP/yt/ (spliced voice, same scenes, rendered, mixed, QA-checked)

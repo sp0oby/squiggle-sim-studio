@@ -138,6 +138,10 @@ def build_agents():
   with status "unverified" and the source you think confirms it; the Fact Checker verifies.
 - header: lowercase, under 30 characters ("what if ants declared war?"). music: epic (default), tension or none.
 - If a word could be mispronounced (live/live, read/read, wind/wind, record), add "say" with a respelling.
+- PACING: the voice is tight (0.14 s between lines, no long pauses), so it sounds quick and natural. For a comic beat
+  before a punchline, give that line "pause": 0.5 (seconds of silence AFTER it). Use it 1 to 3 times per Short, never
+  everywhere. Don't chop the text into tiny one-word sentences: "Upside down." after a full sentence is fine once;
+  three in a row sounds robotic. Write numbers as words ("twenty quadrillion").
 - COLD OPEN: line 1 is the most outrageous payoff of the episode, said in under 3 seconds ("In eight minutes, every
   one of us freezes."), then the question. Never open on a slow setup.
 - THE YOUTUBE CUT: mark 2 to 4 lines with "tiktok_only": true so the lines left make a complete 30 to 45 second video
