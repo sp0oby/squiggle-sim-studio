@@ -84,57 +84,7 @@ def _words_aligned(lines, wav_path):
             out.append({"w": w, "s": round(time_at(dc[i]), 3), "e": round(time_at(dc[i + 1]), 3), "key": ln["key"]})
     return out
 
-LINE_GAP = 0.28        # silence between lines (on top of the line's own short tail); a line can ask for more with "pause"
-SENTENCE_PAUSE = 0.38  # after . ! ? (what the voice naturally did before)
-CLAUSE_PAUSE = 0.24    # after , ; : and dashes
-_PIECES = re.compile(r"(?<=[.!?…])\s+|(?<=[,;:])\s+|\s+(?=[—–]\s)|(?<=[—–])\s+")
-
-
-def _loud(a, sr=SR, floor=0.012):
-    win = int(0.01 * sr)
-    n = len(a) // win
-    return np.abs(a[: n * win]).reshape(n, win).max(axis=1) > floor, win
-
-
-def close_hesitations(a, sr=SR, max_gap=0.06):
-    """Kokoro sometimes stops in the middle of a clause ("driver ants ... can hold"). A piece of text with no
-    punctuation inside should flow, so any silence inside it longer than max_gap is closed up to max_gap.
-    Lead/tail silence is trimmed too (the joins add the right pause back)."""
-    loud, win = _loud(a, sr)
-    idx = np.where(loud)[0]
-    if not len(idx):
-        return a
-    keep, i, b, mg = [], max(0, idx[0] - 2), min(len(loud), idx[-1] + 6), max(1, int(max_gap / 0.01))
-    while i < b:
-        if loud[i]:
-            keep.append(i); i += 1; continue
-        j = i
-        while j < b and not loud[j]:
-            j += 1
-        keep += list(range(i, j)) if j - i <= mg else list(range(i, i + mg // 2)) + list(range(j - (mg - mg // 2), j))
-        i = j
-    n = len(loud)
-    out = a[: n * win].reshape(n, win)[keep].reshape(-1).astype(np.float32)
-    f = min(len(out) // 4, int(0.004 * sr))
-    if f:
-        out[:f] *= np.linspace(0, 1, f); out[-f:] *= np.linspace(1, 0, f)
-    return out
-
-
-def speak(k, text, voice, speed):
-    """One line: each sentence/clause spoken as a piece with its stray mid-clause stops closed, joined with the
-    natural pause its punctuation calls for."""
-    pieces = [p for p in _PIECES.split(text.strip()) if p and p.strip()]
-    out = []
-    for n, p in enumerate(pieces):
-        s, sr = k.create(p.strip(), voice=voice, speed=speed, lang="en-us")
-        assert sr == SR
-        out.append(close_hesitations(s.astype(np.float32)))
-        if n < len(pieces) - 1:
-            end = p.rstrip()[-1:]
-            out.append(np.zeros(int((SENTENCE_PAUSE if end in ".!?…" else CLAUSE_PAUSE) * SR), np.float32))
-    out.append(np.zeros(int(0.12 * SR), np.float32))   # the short natural tail every line had
-    return np.concatenate(out)
+LINE_GAP = 0.28   # silence between lines (tools/make_cut.py uses the same); a line can ask for more with "pause"
 
 
 def make_voice(ep_dir):
@@ -144,8 +94,10 @@ def make_voice(ep_dir):
     voice, speed = sc.get("voice", "am_michael"), float(sc.get("speed", 1.12))
     parts, lines, t = [], [], 0.0
     for ln in sc["lines"]:
-        s = speak(k, ln.get("say") or ln["text"], voice, speed); dur = len(s) / SR
         gap = np.zeros(int(float(ln.get("pause", LINE_GAP)) * SR), np.float32)
+        s, sr = k.create(ln.get("say") or ln["text"], voice=voice, speed=speed, lang="en-us")
+        assert sr == SR
+        s = s.astype(np.float32); dur = len(s) / SR
         lines.append({"key": ln["key"], "text": ln["text"], "start": round(t, 3), "end": round(t + dur, 3)})
         parts += [s, gap]; t += dur + len(gap) / SR
     (ep_dir / "audio").mkdir(exist_ok=True)
