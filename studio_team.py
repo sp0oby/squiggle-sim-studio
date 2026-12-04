@@ -458,7 +458,8 @@ def render_long(rel, run_dir):
     t0 = time.time()
     r = tool(["-m", "engine.video", rel, "--workers", str(workers)], run_dir)
     if r.get("event") != "done":
-        log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Render failed: {str(r.get('msg', r))[:300]}"}); return None
+        log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Render failed: {str(r.get('msg', r))[:400]}"})
+        return {"result": "RENDER_FAILED", "error": str(r.get("msg", r))[:600], "trace": r.get("trace", "")}
     r = tool(["-m", "engine.audio", "mix", rel], run_dir)
     if r.get("event") != "mixed":
         log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Mix failed: {str(r.get('msg', r))[:300]}"}); return None
@@ -497,6 +498,8 @@ async def weekly_pass(a, run_dir, budget):
         try:
             spent += await run_team(brief("weekly", a, run_dir.relative_to(ROOT).as_posix(), "", budget * 0.6), run_dir, budget * 0.6)
         except Exception as err:
+            if out_of_credits(err):
+                a.credits_out = True; log(run_dir, {"agent": "studio", "kind": "fail", "msg": CREDITS_MSG}); return "", spent
             log(run_dir, {"agent": "showrunner", "kind": "fail", "msg": f"Weekly run ended with an error: {err}"})
     new = [resume] if resume else sorted({p.name for p in weekly_episodes()} - before)
     if not new:
@@ -507,26 +510,44 @@ async def weekly_pass(a, run_dir, budget):
     hist = read_json(WEEKLY_HISTORY, []) or []
     if not any(h.get("id") == ep_name for h in hist):
         hist.append({"id": ep_name, "format": fmt, "date": now().isoformat(timespec="seconds")}); write_json(WEEKLY_HISTORY, hist)
-    for rnd in (1, 2):
-        stamp = {f: (epd / f).stat().st_mtime for f in ("scenes.py", "script.json") if (epd / f).exists()}
-        if rnd == 1 or stamp != last_stamp:
-            if render_long(rel, run_dir) is None:
-                return ep_name, spent
-        last_stamp = stamp
-        a.review_round = rnd
+    def stamp():
+        return {f: (epd / f).stat().st_mtime for f in ("scenes.py", "script.json") if (epd / f).exists()}
+
+    def fresh_render_needed():
+        fin = epd / "renders" / "final.mp4"
+        return not fin.exists() or any(t > fin.stat().st_mtime for t in stamp().values())
+
+    base_note = a.note
+    q = None if fresh_render_needed() else {"result": "existing"}
+    for rnd in (1, 2, 3):
+        if q is None:
+            q = render_long(rel, run_dir)
+        if q is None:   # mix failed: nothing the critic can look at
+            return ep_name, spent
+        a.review_round = min(rnd, 2)
+        if q.get("result") == "RENDER_FAILED":   # the director fixes the crash, then we render again
+            a.note = ("THE RENDER CRASHED, so there is no new video to review. The director must fix this first, in "
+                      f"scenes.py: {q['error']}\n{q.get('trace', '')}\nCheck the scene with --sheet at that time, then "
+                      "also apply the open review.md fixes." + (f" Owner's note: {base_note}" if base_note else ""))
+        else:
+            a.note = base_note
+        before_fix = stamp()
         try:
-            spent += await run_team(brief("weekly_review", a, run_dir.relative_to(ROOT).as_posix(), rel, max(0.5, (budget - spent) / (3 - rnd))),
-                                    run_dir, max(0.5, (budget - spent) / (3 - rnd)))
+            spent += await run_team(brief("weekly_review", a, run_dir.relative_to(ROOT).as_posix(), rel, max(0.5, (budget - spent) / 2)),
+                                    run_dir, max(0.5, (budget - spent) / 2))
         except Exception as err:
+            if out_of_credits(err):
+                a.credits_out = True; log(run_dir, {"agent": "studio", "kind": "fail", "msg": CREDITS_MSG}); break
             log(run_dir, {"agent": "showrunner", "kind": "fail", "msg": f"Review run ended with an error: {err}"}); break
         review = (epd / "review.md").read_text(encoding="utf-8-sig") if (epd / "review.md").exists() else ""
-        changed = {f: (epd / f).stat().st_mtime for f in ("scenes.py", "script.json") if (epd / f).exists()} != last_stamp
-        if review.startswith("Result: PASS") and not changed:
+        changed = stamp() != before_fix
+        if review.startswith("Result: PASS") and not changed and q.get("result") != "RENDER_FAILED":
             break
-        if changed:   # director fixed something: render again and let the critic look once more
-            if render_long(rel, run_dir) is None:
-                return ep_name, spent
-            last_stamp = {f: (epd / f).stat().st_mtime for f in ("scenes.py", "script.json") if (epd / f).exists()}
+        if not changed:
+            log(run_dir, {"agent": "studio", "kind": "fail", "msg": "The crew didn't change anything this round, so rendering again won't help."})
+            break
+        q = None   # something was fixed: render again, then the critic looks once more
+    a.note = base_note
     if not (epd / "renders" / "thumbnail.jpg").exists():
         tool(["tools/thumbnail.py", rel], run_dir)
     return ep_name, spent
@@ -552,9 +573,19 @@ def tool(args, run_dir, agent="studio"):
             last = json.loads(line)
         except Exception:
             pass
-    if p.returncode != 0 and not last:
-        last = {"event": "error", "msg": (p.stderr or "")[-300:]}
+    if p.returncode != 0 and last.get("event") != "error":
+        last = {"event": "error", "msg": (p.stderr or "").strip()[-600:] or str(last)[:300], "last": last}
     return last
+
+
+def out_of_credits(err):
+    m = str(err).lower()
+    return "credit balance" in m or "billing_error" in m or "insufficient credit" in m
+
+
+CREDITS_MSG = ("Your Anthropic API credits ran out, so the crew can't work. Add credits at "
+               "https://console.anthropic.com/settings/billing (turning on auto-reload stops this happening mid-run), "
+               "then press the button again.")
 
 async def comments_pass(a, run_dir, budget):
     """Fetch new comments, post missing first comments, have the Community agent sort + draft, then auto-send if allowed.
@@ -646,10 +677,12 @@ def after_run(job, a, run_dir, ep_name):
     e.setdefault("runs", []).append(run_dir.name)
     if not ready:
         e["stage"] = "needs_you"
+        out = getattr(a, "credits_out", False)
         e.setdefault("history", []).append({"t": now().isoformat(timespec="seconds"),
-                                            "msg": f"Not published: review {verdict}, QA {qa.get('result')}, package {'yes' if pkg else 'missing'}."})
+                                            "msg": CREDITS_MSG if out else f"Not published: review {verdict}, QA {qa.get('result')}, package {'yes' if pkg else 'missing'}."})
         write_json(epd / "episode.json", e)
-        log(run_dir, {"agent": "studio", "kind": "fail", "msg": "Needs you: the video didn't pass review, so it was not uploaded."})
+        log(run_dir, {"agent": "studio", "kind": "fail", "msg": "Not uploaded: out of API credits (see above)." if out
+                      else "Needs you: the video didn't pass review, so it was not uploaded."})
         return
     if not (epd / "renders" / "thumbnail.jpg").exists():   # safety net: every video gets a thumbnail
         r = tool(["tools/thumbnail.py", f"episodes/{ep_name}"], run_dir)
@@ -803,7 +836,9 @@ async def main():
             except asyncio.TimeoutError:
                 log(run_dir, {"agent": "showrunner", "kind": "fail", "msg": "Hard time limit reached. Partial work kept."}); break
             except Exception as err:
-                log(run_dir, {"agent": "showrunner", "kind": "fail", "msg": f"Run ended with an error: {err}"}); break
+                a.credits_out = out_of_credits(err)
+                log(run_dir, {"agent": "studio" if out_of_credits(err) else "showrunner", "kind": "fail",
+                              "msg": CREDITS_MSG if out_of_credits(err) else f"Run ended with an error: {err}"}); break
             ep_name = a.episode or next((n for n in sorted({p.name for p in episodes()} - before)), "")
             if a.job not in ("daily", "fix", "resume") or not ep_name or finished_episode(EPISODES / ep_name):
                 break

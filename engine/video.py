@@ -388,6 +388,7 @@ class Episode:
                                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                                "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
         for i in range(f0, f1):
+            self._last_t = i / FPS
             ff.stdin.write(self.frame(i / FPS).tobytes())
             if i % 300 == 0 and not quiet:
                 print(json.dumps({"event": "progress", "frame": i, "of": n}), flush=True)
@@ -408,11 +409,18 @@ class Episode:
                 bounds.append((start, c)); start = c
         tmp = self.dir / "renders" / "_parts"; tmp.mkdir(parents=True, exist_ok=True)
         jobs = [(str(self.dir), str(tmp / f"p{k:03d}.mp4"), a, b, str(tmp / f"e{k:03d}.json")) for k, (a, b) in enumerate(bounds)]
-        done = 0
-        with cf.ProcessPoolExecutor(max_workers=workers) as ex:
-            for _ in ex.map(_render_part, jobs):
+        done, errors = 0, []
+        with cf.ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as ex:
+            for res in ex.map(_render_part, jobs):
                 done += 1
+                if isinstance(res, dict):
+                    errors.append(res)
                 print(json.dumps({"event": "progress", "part": done, "of": len(jobs)}), flush=True)
+        if errors:
+            e = min(errors, key=lambda r: r["t"])
+            print(json.dumps({"event": "error", "scene": e["scene"], "t": e["t"],
+                              "msg": f"Scene '{e['scene']}' crashed at {e['t']:.2f} s: {e['error']}", "trace": e["trace"]}), flush=True)
+            sys.exit(1)
         lst = tmp / "list.txt"
         lst.write_text("".join(f"file '{Path(j[1]).name}'\n" for j in jobs), encoding="utf-8")
         out = self.dir / "renders" / "silent.mp4"
@@ -469,7 +477,16 @@ class Episode:
 
 def _render_part(job):
     ep_dir, out, f0, f1, ev = job
-    Episode(ep_dir).render(out, f0, f1, ev, quiet=True)
+    ep = Episode(ep_dir)
+    try:
+        ep.render(out, f0, f1, ev, quiet=True)
+    except Exception as err:   # report which scene broke and where, instead of a bare crash
+        import traceback
+        t = getattr(ep, "_last_t", f0 / FPS)
+        scene = next((l["key"] for l in reversed(ep.lines) if t >= l["start"] - 0.15), ep.lines[0]["key"])
+        tb = traceback.format_exc().strip().splitlines()
+        return {"error": f"{type(err).__name__}: {err}", "t": round(t, 2), "scene": scene,
+                "trace": "\n".join(x for x in tb if "scenes.py" in x or not x.startswith("  File"))[-1200:]}
     return out
 
 

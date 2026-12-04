@@ -44,6 +44,18 @@ def _words_proportional(text, key, s, e):
         out.append({"w": w, "s": round(t, 3), "e": round(t + dd, 3), "key": key}); t += dd
     return out
 
+def wav16k(path):
+    """Read a wav as 16 kHz mono float32 for faster-whisper, without PyAV (PyAV/faster-whisper version clashes)."""
+    import numpy as np
+    import soundfile as sf
+    a, sr = sf.read(str(path), dtype="float32", always_2d=True)
+    a = a.mean(axis=1)
+    if sr != 16000:
+        n = int(len(a) * 16000 / sr)
+        a = np.interp(np.linspace(0, len(a) - 1, n), np.arange(len(a)), a).astype("float32")
+    return a
+
+
 def _words_aligned(lines, wav_path):
     """Use local Whisper word timestamps to place each caption word where it is actually spoken."""
     try:
@@ -52,7 +64,7 @@ def _words_aligned(lines, wav_path):
         return None
     try:
         model = WhisperModel("base.en", device="cpu", compute_type="int8", download_root=str(MODELS / "whisper"))
-        segs, _ = model.transcribe(str(wav_path), word_timestamps=True, language="en")
+        segs, _ = model.transcribe(wav16k(wav_path), word_timestamps=True, language="en")
         heard = [(w.start, w.end, w.word.strip()) for s in segs for w in (s.words or [])]
     except Exception:
         return None

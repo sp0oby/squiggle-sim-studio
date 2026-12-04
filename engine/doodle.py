@@ -10,6 +10,29 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 
+# Forgiving shapes: a box whose corners come in the wrong order (a progress bar at 0%, a shrinking box) is drawn
+# as an empty/flipped box instead of crashing the whole render.
+def _norm_box(xy):
+    try:
+        if len(xy) == 4 and all(isinstance(v, (int, float)) for v in xy):
+            x0, y0, x1, y1 = xy
+        elif len(xy) == 2 and all(len(p) == 2 for p in xy):
+            (x0, y0), (x1, y1) = xy
+        else:
+            return xy
+    except TypeError:
+        return xy
+    return [min(x0, x1), min(y0, y1), max(x0, x1), max(y0, y1)]
+
+
+for _name in ("rectangle", "ellipse", "rounded_rectangle", "arc", "chord", "pieslice"):
+    _orig = getattr(ImageDraw.ImageDraw, _name, None)
+    if _orig and not getattr(_orig, "_forgiving", False):
+        def _wrap(self, xy, *a, _o=_orig, **k):
+            return _o(self, _norm_box(xy), *a, **k)
+        _wrap._forgiving = True
+        setattr(ImageDraw.ImageDraw, _name, _wrap)
+
 STAGE_W, STAGE_H = 1080, 1040
 WHITE = (255, 255, 255)
 INK = (20, 20, 20)

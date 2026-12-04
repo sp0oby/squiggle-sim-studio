@@ -82,7 +82,8 @@ def main(ep):
     try:
         from faster_whisper import WhisperModel
         model = WhisperModel("base.en", device="cpu", compute_type="int8", download_root=str(ROOT / ".models" / "whisper"))
-        segs, _ = model.transcribe(str(ep / "audio" / "voice.wav"), language="en")
+        from engine.audio import wav16k
+        segs, _ = model.transcribe(wav16k(ep / "audio" / "voice.wav"), language="en")
         heard = norm_words(" ".join(s.text for s in segs))
         want = norm_words(" ".join(l["text"] for l in sc["lines"]))
         sm = difflib.SequenceMatcher(a=want, b=heard)
