@@ -142,7 +142,9 @@ def build_agents():
   one of us freezes."), then the question. Never open on a slow setup.
 - THE YOUTUBE CUT: mark 2 to 4 lines with "tiktok_only": true so the lines left make a complete 30 to 45 second video
   (about 75 to 110 words) that still has the cold open, the real number, Kevin and the twist. Never mark line 1.
-  Good candidates: extra escalation steps, side jokes, the comment CTA.
+  Good candidates: extra escalation steps, side jokes. The comment CTA line is ALWAYS tiktok_only: viewers swipe
+  away during it. The YouTube cut ends on the kicker, and its last words lead back into line 1 so the loop replays
+  ("...and that's why, in eight minutes, every one of us freezes." -> line 1).
 - When fixing, change only what the note or the fact check asks for.
 WEEKLY LONG VIDEO (process H): script.json with "format": "long" and 1,300 to 1,800 spoken words (8 to 12 minutes,
 must be 8+). 45 to 90 lines, each one beat of 1 to 3 sentences, so the picture changes often. Every line that starts a
@@ -205,6 +207,7 @@ Judge, honestly and specifically:
 - Picture: text readable and not cut off, nothing overlapping, every scene has movement and a clear focal point,
   the punchlines are visible, the drama lands, it looks like our doodle style (compare with ep001).
 - Story: cold open in the first line (payoff first), real number early, each beat escalates, twist and kicker land, 61 to 70 s long.
+  The YouTube cut must end on the kicker (no CTA) and loop cleanly back into the opening.
 - The YouTube cut: if EP/yt exists, read EP/yt/qa/qa_report.json and LOOK at EP/yt/qa/sheet.png: it must be a complete
   30 to 45 s story on its own. A failing cut is a FIX item (usually: mark different lines tiktok_only).
 - Weekly long videos ("format": "long" in script.json): 8 to 12 min, a strong first 30 s promise, every chapter has a
