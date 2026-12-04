@@ -1,0 +1,53 @@
+{
+  "id": "wk001-ants-full-simulation",
+  "number": 1,
+  "question": "What if every ant on Earth declared war on humans? The full simulation",
+  "category": "animals",
+  "format": "long",
+  "weekly_format": "full_sim",
+  "stage": "needs_you",
+  "created": "2026-12-04",
+  "history": [
+    {
+      "t": "2026-12-04T15:00:00",
+      "msg": "Script, fact check, voice, scenes, package ready; awaiting Studio render."
+    },
+    {
+      "t": "2026-12-04T13:56:33",
+      "msg": "Not published: review None, QA None, package yes."
+    },
+    {
+      "t": "2026-12-04T14:17:15",
+      "msg": "Not published: review FIX, QA FIX, package yes."
+    },
+    {
+      "t": "2026-12-04T14:25:36",
+      "msg": "Not published: review FIX, QA FIX, package yes."
+    },
+    {
+      "t": "2026-12-04T14:34:43",
+      "msg": "Not published: review FIX, QA FIX, package yes."
+    },
+    {
+      "t": "2026-12-04T15:01:02",
+      "msg": "Not published: review FIX, QA FIX, package yes."
+    },
+    {
+      "t": "2026-12-04T15:08:21",
+      "msg": "Not published: review FIX, QA FIX, package yes."
+    }
+  ],
+  "review": "FIX",
+  "qa": "FIX",
+  "working": false,
+  "updated": "2026-12-04T15:08:21",
+  "title": "I Simulated Every Ant Declaring War, 10 Steps Deep",
+  "runs": [
+    "1204-130749-weekly",
+    "1204-140413-weekly",
+    "1204-142401-weekly",
+    "1204-143310-weekly",
+    "1204-145926-weekly",
+    "1204-150646-weekly"
+  ]
+}

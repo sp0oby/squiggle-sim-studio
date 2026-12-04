@@ -556,6 +556,32 @@ async def weekly_pass(a, run_dir, budget):
 BUDGETS = {"weekly": (20.0, 4 * 3600), "thumbs": (2.5, 2400), "comments": (0.6, 600), "daily": (6.0, 5400), "fix": (3.0, 3600), "resume": (4.0, 3600), "pitch": (1.0, 900), "analyze": (1.0, 900)}
 
 
+def render_only(a, run_dir):
+    """Rebuild an episode from its current files: no AI, no cost. New voice if the script changed, then picture,
+    mix, QA (and the YouTube cut for Shorts)."""
+    epd = EPISODES / a.episode; rel = f"episodes/{a.episode}"
+    sc = read_json(epd / "script.json", {}) or {}
+    voice = epd / "audio" / "voice.wav"
+    if not voice.exists() or (epd / "script.json").stat().st_mtime > voice.stat().st_mtime:
+        log(run_dir, {"agent": "studio", "kind": "work", "msg": "The script changed: making the voice again..."})
+        r = tool(["-m", "engine.audio", "voice", rel], run_dir)
+        if r.get("event") == "error":
+            log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Voice failed: {str(r.get('msg'))[:300]}"}); return
+    if sc.get("format") == "long":
+        q = render_long(rel, run_dir)
+    else:
+        log(run_dir, {"agent": "studio", "kind": "work", "msg": "Rendering..."})
+        r = tool(["-m", "engine.video", rel], run_dir)
+        if r.get("event") != "done":
+            log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Render failed: {str(r.get('msg', r))[:300]}"}); return
+        tool(["-m", "engine.audio", "mix", rel], run_dir)
+        q = tool(["tools/qa_check.py", rel], run_dir)
+        log(run_dir, {"agent": "studio", "kind": "done", "msg": f"QA: {q.get('result')}" + (f" ({'; '.join(q.get('failed', []))[:250]})" if q.get("failed") else "")})
+    if q and q.get("result") == "RENDER_FAILED":
+        return
+    log(run_dir, {"agent": "studio", "kind": "done", "msg": "Re-render finished. No AI was used."})
+
+
 def weekly_due(st):
     day = str(st.get("weekly_day", "Saturday")).lower()
     if day in ("", "off", "never") or now().strftime("%A").lower() != day:
@@ -653,7 +679,7 @@ def finished_episode(epd):
     return all((epd / f).exists() for f in ("renders/final.mp4", "review.md", "package.json"))
 
 def after_run(job, a, run_dir, ep_name):
-    if job not in ("daily", "fix", "resume", "weekly") or not ep_name:
+    if job not in ("daily", "fix", "resume", "weekly", "render") or not ep_name:
         return
     epd = EPISODES / ep_name
     e = read_json(epd / "episode.json", {}) or {}
@@ -755,7 +781,7 @@ def lock_alive():
 
 async def main():
     ap = argparse.ArgumentParser(description="Run the What If Studio agent team.")
-    ap.add_argument("job", choices=["daily", "fix", "resume", "comments", "thumbs", "pitch", "analyze", "weekly", "demo"])
+    ap.add_argument("job", choices=["daily", "fix", "resume", "comments", "thumbs", "pitch", "analyze", "weekly", "render", "demo"])
     ap.add_argument("--run", default="")
     ap.add_argument("--episode", default="")
     ap.add_argument("--count", type=int, default=10)
@@ -781,6 +807,12 @@ async def main():
                                           "theme": a.theme, "scheduled": a.scheduled, "started": now().isoformat(timespec="seconds")})
         if a.job == "demo":
             run_demo(run_dir); return
+        if a.job == "render":   # no AI: just rebuild the video from its files
+            if not (a.episode and (EPISODES / a.episode).is_dir()):
+                log(run_dir, {"agent": "studio", "kind": "fail", "msg": "Pick an episode to re-render."}); return
+            render_only(a, run_dir)
+            after_run("render", a, run_dir, a.episode)
+            return
         budget, wallclock = BUDGETS[a.job]
         if a.job == "weekly":   # has its own cap, separate from the daily one
             wb = min(budget, float(st.get("weekly_cap", 20.0)))

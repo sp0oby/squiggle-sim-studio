@@ -424,6 +424,7 @@ async function openEp(id) {
         <button class="btn red" ${S.running ? "disabled" : ""} onclick="const t=$('#thenSel').value; hide('epModal');start(e_isWeekly('${id}') ? 'weekly' : 'fix',{episode:'${id}',then:t,note:'Apply every fix in review.md and make every failing check pass, then re-render, re-run qa_check and review again.'})">let the crew fix it</button>
         ${r.video ? `<button class="btn" onclick="hide('epModal');epAction('${id}','publish_now')">publish anyway</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule anyway (${whenLabel()})</button>` : ""}
       </div>
+      <p class="muted" style="margin:8px 0">Changed the files yourself (or had Claude do it in chat)? <button class="btn small" ${S.running ? "disabled" : ""} onclick="hide('epModal');start('render',{episode:'${id}'})">re-render (no AI)</button></p>
       <div class="note"><input id="fixNote2" placeholder="or tell the crew something specific"><button class="btn small" ${S.running ? "disabled" : ""} onclick="const n=$('#fixNote2').value.trim(); if(!n) return toast('Write what should change first.'); const t=$('#thenSel').value; hide('epModal'); start(e_isWeekly('${id}') ? 'weekly' : 'fix',{episode:'${id}',note:n,then:t})">send</button></div>
       ${S.running ? `<p class="muted">The crew is busy with another job. Wait for it to finish, then come back here.</p>` : ""}
     </div>` : "";

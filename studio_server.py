@@ -62,7 +62,7 @@ CREW = [
 STAGES = [("script", "Script"), ("factcheck", "Fact check"), ("directing", "Animating"), ("review", "Review"),
           ("packaging", "Packaging"), ("ready", "Ready"), ("scheduled", "Scheduled"), ("locked_private", "Uploaded (private)"),
           ("posted", "Posted"), ("needs_you", "Needs you"), ("held", "Held"), ("failed", "Failed")]
-JOBS = {"weekly": "Make this week's long video", "thumbs": "Make missing thumbnails", "comments": "Check comments", "daily": "Make today's video", "resume": "Finish a stuck video", "pitch": "Refill idea bank", "analyze": "Weekly analysis", "fix": "Fix with a note", "demo": "Demo (free)"}
+JOBS = {"render": "Re-render (no AI)", "weekly": "Make this week's long video", "thumbs": "Make missing thumbnails", "comments": "Check comments", "daily": "Make today's video", "resume": "Finish a stuck video", "pitch": "Refill idea bank", "analyze": "Weekly analysis", "fix": "Fix with a note", "demo": "Demo (free)"}
 
 
 def now():
