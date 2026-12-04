@@ -246,7 +246,7 @@ plus "(SIMULATION)", 40 to 55 characters, the format the biggest what-if channel
 (SIMULATION)", "What If Every Ant Declared War on Us? (SIMULATION)"). A countdown question also works ("If Every Ant
 Attacked, How Long Would Humans Last?"). Never filler like "10 steps deep" or "full breakdown". No #shorts anywhere; hashtags 3
 (topic, #whatif, #simulation); description: 2 hook lines, what happens (no spoilers of the ending), "The real numbers:"
-with sources (the Studio adds chapters itself). thumbnail.headline 3 to 6 words; tools/thumbnail.py makes it 1280 x 720:
+with sources. NEVER write chapters or timestamps: the Studio adds the chapter list itself at upload. thumbnail.headline 3 to 6 words; tools/thumbnail.py makes it 1280 x 720:
 Read EP/qa/thumbnail_small.png and make sure it reads at that size. No tiktok block for long videos.""",
             ["Read", "Write", "Glob", "WebSearch", "Bash"], CHEAP, "low"),
 

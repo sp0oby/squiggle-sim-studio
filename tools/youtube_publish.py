@@ -154,6 +154,9 @@ def cmd_publish(ep, now_flag):
         tags.append(t); total += len(t) + 2
     desc = pkg.get("description", "")
     if long_form:
+        # the Studio's chapter list is the one source of truth: drop any the packager typed in, then add ours once
+        desc = re.sub(r"(?im)^\s*chapters:?\s*\n(?:\s*\d{1,2}:\d{2}(?::\d{2})?\s+.*\n?)+", "", desc)
+        desc = re.sub(r"(?m)^\s*\d{1,2}:\d{2}(?::\d{2})?\s+.*\n?", "", desc).strip()
         chapters = youtube_chapters(ep, sc)
         if chapters:
             desc = desc.rstrip() + "\n\nChapters:\n" + chapters
