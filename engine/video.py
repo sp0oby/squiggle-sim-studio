@@ -18,6 +18,7 @@ Frame layout (1080 x 1920, 9:16):
 """
 import importlib.util
 import json
+import os
 import math
 import subprocess
 import sys
@@ -379,20 +380,37 @@ class Episode:
         draw_footer(d, T / self.total)
         return frame
 
-    def render(self, out=None, f0=0, f1=None, events_out=None, quiet=False):
+    def render(self, out=None, f0=0, f1=None, events_out=None, quiet=False, threads=0):
         out = Path(out or self.dir / "renders" / "silent.mp4")
         out.parent.mkdir(exist_ok=True)
         n = int(self.total * FPS)
         f1 = n if f1 is None else min(f1, n)
-        ff = subprocess.Popen([ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.W}x{self.H}",
-                               "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
-                               "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
-        for i in range(f0, f1):
-            self._last_t = i / FPS
-            ff.stdin.write(self.frame(i / FPS).tobytes())
-            if i % 300 == 0 and not quiet:
-                print(json.dumps({"event": "progress", "frame": i, "of": n}), flush=True)
-        ff.stdin.close(); ff.wait()
+        errlog = out.with_suffix(".ffmpeg.log")
+        with open(errlog, "wb") as el:
+            ff = subprocess.Popen([ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.W}x{self.H}",
+                                   "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
+                                   "-threads", str(threads), "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE, stderr=el)
+            try:
+                for i in range(f0, f1):
+                    self._last_t = i / FPS
+                    frame = self.frame(i / FPS).tobytes()
+                    try:
+                        ff.stdin.write(frame)
+                    except OSError:   # the encoder died: say why, instead of a bare "Invalid argument"
+                        ff.wait()
+                        why = errlog.read_text(errors="replace").strip()[-400:] or f"exit code {ff.returncode}, no message (often: out of memory)"
+                        raise RuntimeError(f"the video encoder stopped: {why}") from None
+                    if i % 300 == 0 and not quiet:
+                        print(json.dumps({"event": "progress", "frame": i, "of": n}), flush=True)
+            finally:
+                try:
+                    ff.stdin.close()
+                except OSError:
+                    pass
+                ff.wait()
+        if ff.returncode != 0:
+            raise RuntimeError(f"the video encoder failed: {errlog.read_text(errors='replace').strip()[-400:]}")
+        errlog.unlink(missing_ok=True)
         (Path(events_out) if events_out else self.dir / "renders" / "events.json").write_text(json.dumps(self.events, indent=1), encoding="utf-8")
         if not quiet:
             print(json.dumps({"event": "done", "file": str(out), "seconds": round(self.total, 2)}), flush=True)
@@ -407,15 +425,32 @@ class Episode:
         for c in cuts[1:]:
             if c - start >= per or c == n:
                 bounds.append((start, c)); start = c
-        tmp = self.dir / "renders" / "_parts"; tmp.mkdir(parents=True, exist_ok=True)
-        jobs = [(str(self.dir), str(tmp / f"p{k:03d}.mp4"), a, b, str(tmp / f"e{k:03d}.json")) for k, (a, b) in enumerate(bounds)]
+        tmp = self.dir / "renders" / "_parts"
+        if tmp.exists():   # start clean: leftovers from a failed render must not be reused
+            for p in tmp.iterdir():
+                p.unlink()
+        tmp.mkdir(parents=True, exist_ok=True)
+        # Each worker runs Python + its own encoder, so cap both: too many at once runs the PC out of memory.
+        cores = os.cpu_count() or 2
+        procs = max(1, min(workers, len(bounds), 10, cores))
+        threads = max(1, min(4, cores // procs))
+        jobs = [(str(self.dir), str(tmp / f"p{k:03d}.mp4"), a, b, str(tmp / f"e{k:03d}.json"), threads) for k, (a, b) in enumerate(bounds)]
         done, errors = 0, []
-        with cf.ProcessPoolExecutor(max_workers=min(workers, len(jobs))) as ex:
+        with cf.ProcessPoolExecutor(max_workers=procs) as ex:
             for res in ex.map(_render_part, jobs):
                 done += 1
                 if isinstance(res, dict):
                     errors.append(res)
                 print(json.dumps({"event": "progress", "part": done, "of": len(jobs)}), flush=True)
+        if errors:   # try each failed part once more, alone (a part that failed for lack of memory usually works now)
+            retry = [e for e in errors]
+            errors = []
+            for e in retry:
+                res = _render_part(jobs[e["part"]])
+                if isinstance(res, dict):
+                    errors.append(res)
+                else:
+                    print(json.dumps({"event": "progress", "retried_part": e["part"], "ok": True}), flush=True)
         if errors:
             e = min(errors, key=lambda r: r["t"])
             print(json.dumps({"event": "error", "scene": e["scene"], "t": e["t"],
@@ -476,16 +511,17 @@ class Episode:
 
 
 def _render_part(job):
-    ep_dir, out, f0, f1, ev = job
+    ep_dir, out, f0, f1, ev, threads = job
     ep = Episode(ep_dir)
+    part = int(Path(out).stem[1:])
     try:
-        ep.render(out, f0, f1, ev, quiet=True)
+        ep.render(out, f0, f1, ev, quiet=True, threads=threads)
     except Exception as err:   # report which scene broke and where, instead of a bare crash
         import traceback
         t = getattr(ep, "_last_t", f0 / FPS)
         scene = next((l["key"] for l in reversed(ep.lines) if t >= l["start"] - 0.15), ep.lines[0]["key"])
         tb = traceback.format_exc().strip().splitlines()
-        return {"error": f"{type(err).__name__}: {err}", "t": round(t, 2), "scene": scene,
+        return {"error": f"{type(err).__name__}: {err}", "t": round(t, 2), "scene": scene, "part": part,
                 "trace": "\n".join(x for x in tb if "scenes.py" in x or not x.startswith("  File"))[-1200:]}
     return out
 
