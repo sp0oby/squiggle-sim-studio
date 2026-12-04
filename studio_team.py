@@ -477,6 +477,7 @@ async def weekly_pass(a, run_dir, budget):
     before = {p.name for p in weekly_episodes()}
     src = ""
     if fmt == "full_sim":
+        tool(["tools/youtube_publish.py", "stats"], run_dir)   # fresh view counts, so "best" is really the best
         b = best_recent_short()
         if b:
             src = f" Source Short: episodes/{b[0]}/ ({b[1]:,} views, our best recent one)."
