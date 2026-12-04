@@ -10,6 +10,7 @@ What goes in it comes from package.json "thumbnail":
 - frame: optional second of the video to use as the picture. Ignored if scenes.py has a thumbnail(c) function,
   which draws a special still for the thumbnail (best: one huge, simple, dramatic image, no text).
 qa/thumbnail_small.png shows it at phone size: if the headline isn't readable there, it's too long.
+Weekly long videos (script.json "format": "long") get a 1280 x 720 landscape version of the same look.
 """
 import json
 import math
@@ -35,6 +36,33 @@ def kevin_head(d, cx, cy, r, w):
         wblob(d, ex, ey, r * 0.27, r * 0.27, fill=WHITE, w=w * 0.7, key=f"th_ke{i}", off=(0, 0))
         d.ellipse([ex - r * 0.06, ey - r * 0.06, ex + r * 0.06, ey + r * 0.06], fill=INK)
     wblob(d, cx, cy + r * 0.48, r * 0.17, r * 0.22, fill=INK, w=w * 0.6, key="th_km", off=(0, 0))
+
+
+def split_lines(words, max_w, size, max_lines=3, min_size=60):
+    """Fewest lines (up to max_lines), largest size, most even split."""
+    for s in range(size, min_size - 1, -4):
+        f = F(s, BRUSH)
+        for n in range(1, max_lines + 1):
+            best = None
+            def go(start, left, acc):
+                nonlocal best
+                if left == 1:
+                    rest = " ".join(words[start:])
+                    if rest and f.getlength(rest) <= max_w:
+                        cand = acc + [rest]
+                        spread = max(len(x) for x in cand) - min(len(x) for x in cand)
+                        if best is None or spread < best[1]:
+                            best = (cand, spread)
+                    return
+                for k in range(start + 1, len(words)):
+                    a = " ".join(words[start:k])
+                    if f.getlength(a) <= max_w:
+                        go(k, left - 1, acc + [a])
+            if n <= len(words):
+                go(0, n, [])
+            if best:
+                return best[0], s
+    return [" ".join(words)], min_size
 
 
 def split_headline(words, max_w, size):
@@ -77,7 +105,9 @@ def art_from_video(ep, t):
     out = ep / "renders" / "_thumbframe.png"
     subprocess.run([ffmpeg_exe(), "-v", "error", "-y", "-ss", f"{t:.2f}", "-i", str(ep / "renders" / "final.mp4"),
                     "-frames:v", "1", str(out)], check=True)
-    im = Image.open(out).convert("RGB").crop((0, STAGE_Y, STAGE_W, STAGE_Y + STAGE_H))
+    from engine.video import stage_box
+    sc = json.loads((ep / "script.json").read_text(encoding="utf-8")) if (ep / "script.json").exists() else {}
+    im = Image.open(out).convert("RGB").crop(stage_box(sc))
     out.unlink(missing_ok=True)
     return im
 
@@ -91,6 +121,38 @@ def stamp(d, s, cx, cy, size):
     d.text((cx, cy), s, font=f, fill=RED, anchor="mm")
 
 
+def make_landscape(ep, spec, headline, art):
+    LW, LH = 1280, 720
+    im = Image.new("RGB", (LW, LH), YEL)
+    d = ImageDraw.Draw(im)
+    speedlines(d, 900, 380, 200, 1100, 56, "thl_sp", w=7)
+    # the picture on the right, tilted
+    ph = 600
+    pic = art.resize((int(ph * art.width / art.height), ph), Image.LANCZOS)
+    frame = Image.new("RGBA", (pic.width + 28, pic.height + 28), (255, 255, 255, 255))
+    frame.paste(pic, (14, 14))
+    g = ImageDraw.Draw(frame)
+    g.rectangle([2, 2, frame.width - 3, frame.height - 3], outline=INK, width=7)
+    frame = frame.rotate(2.5, expand=True, resample=Image.BICUBIC)
+    im.paste(frame, (LW - frame.width - 18, int(LH / 2 - frame.height / 2)), frame)
+    d = ImageDraw.Draw(im)
+    # headline on the left, up to 3 lines
+    lines, size = split_lines(headline.split(), 560, 150)
+    y0 = 70
+    d.rectangle([0, y0 - 20, min(600, LW - frame.width - 24), y0 + len(lines) * size + 25], fill=YEL)
+    for i, ln in enumerate(lines):
+        text(d, 300, y0 + size * 0.55 + i * size * 1.0, ln, size, INK, BRUSH)
+    kevin_head(d, 120, LH - 120, 90, 11)
+    text(d, 205, LH - 215, "?", 130, RED, BRUSH)
+    if spec.get("stamp"):
+        stamp(d, spec["stamp"].strip().upper(), 400, LH - 95, 56)
+    out = ep / "renders" / "thumbnail.jpg"
+    im.save(out, quality=88, optimize=True)
+    im.resize((320, 180), Image.LANCZOS).save(ep / "qa" / "thumbnail_small.png")
+    print(json.dumps({"event": "thumbnail", "file": str(out.relative_to(ROOT)), "kb": out.stat().st_size // 1024,
+                      "headline": lines, "size": size, "format": "landscape"}), flush=True)
+
+
 def make(ep):
     ep = Path(ep).resolve()
     pkg = json.loads((ep / "package.json").read_text(encoding="utf-8")) if (ep / "package.json").exists() else {}
@@ -102,6 +164,10 @@ def make(ep):
         tl = json.loads((ep / "audio" / "timeline.json").read_text(encoding="utf-8"))
         art = art_from_video(ep, float(spec.get("frame") or tl["total"] * 0.45))
 
+    (ep / "renders").mkdir(exist_ok=True); (ep / "qa").mkdir(exist_ok=True)
+    sc = json.loads((ep / "script.json").read_text(encoding="utf-8")) if (ep / "script.json").exists() else {}
+    if sc.get("format") == "long":
+        return make_landscape(ep, spec, headline, art)
     im = Image.new("RGB", (W, H), YEL)
     d = ImageDraw.Draw(im)
     speedlines(d, W / 2, 1060, 380, 1700, 64, "th_sp", w=9)

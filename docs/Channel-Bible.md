@@ -17,6 +17,33 @@ TikTok only pays for videos over 1 minute, so every video lands between 61 and 7
 6. **The kicker:** a final consequence that lands the joke ("the ants win anyway").
 7. **CTA:** "What should we simulate next? Tell us in the comments." (vary the wording a little)
 
+## Two cuts of every Short
+- The full version (61 to 70 s) goes to TikTok, which only pays for 1 minute+.
+- YouTube gets a 30 to 45 s cut: the writer marks 2 to 4 lines "tiktok_only" (extra escalation, side jokes, the
+  comment CTA) and tools/make_cut.py drops them. Shorter Shorts get watched to the end more often, and completion
+  is what earns a Short more than its first ~1,000 test views. The cut must still be a whole story.
+
+## Cold open (the swipe test)
+- Most viewers decide to swipe in the first 1 to 2 seconds. Line 1 is the payoff or the most outrageous claim
+  ("In eight minutes, every one of us freezes."), not a slow setup.
+- Frame 1 already shows the most dramatic picture: the swarm mid-attack, the toilet mid-eruption. Never an empty
+  title card. The QA check fails if less than 4% of the stage is drawn at 0.2 s.
+
+## Posting
+- Every upload goes public at the same time every day (Settings: "Videos go public at", default 4:30 pm).
+
+## The weekly long video (8 to 12 minutes, 16:9)
+One a week, rotating through five formats (the Studio picks the next; the owner can pick one in the dashboard):
+1. The full simulation: the week's best Short, 10 steps deeper. The Short becomes its trailer.
+2. Kevin survival rankings: "Ranking 10 apocalypses by how long Kevin survives", a scoreboard from #10 to #1.
+3. You asked, we simulated: the best viewer what-if, credited by name.
+4. How many would it take?: scale battles built on real numbers.
+5. One what-if, three ways: the same disaster at small, medium and catastrophic strength.
+Rules: 8+ minutes (mid-roll ads), a promise in the first 30 s, a chapter per section (they become YouTube
+chapters), a board in the side panel, open loops, a running Kevin gag, real numbers in every chapter. Never a
+compilation of old Shorts (YouTube won't pay for reused content). After it's posted, link each recent Short to it
+in YouTube Studio (Related video) so Shorts viewers can tap through.
+
 ## Comedy rules
 - Deadpan narration, absurd visuals. The voice states ridiculous things like facts.
 - One strong joke per beat, written for the ear. Short sentences. No puns that need reading to land.

@@ -29,6 +29,22 @@ End it with `SCENES = {"hook": hook, ...}` covering every line key in script.jso
 ```
 Line keys are short lowercase names (hook, count, kitchen...). The header is hidden on the first line (the hook shows the question big).
 
+## Shorts: tiktok_only lines and the YouTube cut
+A line with "tiktok_only": true is in the full video (TikTok) but not in the YouTube cut. After the mix:
+    .venv\Scripts\python.exe tools/make_cut.py EP     -> EP/yt/ (spliced voice, same scenes, rendered, mixed, QA-checked)
+Because lines get dropped, a scene must never cue a word from another line (c.cue(..., key=...)) or depend on
+another scene's state.
+
+## Long videos ("format": "long" in script.json)
+Same stage, same scene functions. The engine puts the stage on the left of a 1920 x 1080 frame and draws a side
+panel itself: the title (header), a chapter card, a board and the captions. Line fields:
+    "chapter": "step 3: one week later"   shown from this line on, and becomes a YouTube chapter
+    "board": ["item", ...]                3 to 10 short items (steps, ranking, rounds), usually set on line 1
+    "board_at": 2                          which item is current (earlier ones get a check mark)
+Several keys may share one scene builder in SCENES. Stills are quick (only each still's scene is played):
+    .venv\Scripts\python.exe -m engine.video EP --sheet 20,95,180,300,420
+The Studio does the full render itself:  -m engine.video EP --workers N  (parallel, split at scene boundaries).
+
 ## The scene function
 ```python
 def kitchen(c):

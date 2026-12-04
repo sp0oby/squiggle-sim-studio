@@ -19,6 +19,7 @@ import argparse
 import datetime
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -89,6 +90,41 @@ def _allowed():
     return os.environ.get("WHATIF_OWNER_APPROVED") == "1" or settings().get("autopilot") is True
 
 
+def public_time(st):
+    """When a scheduled upload goes public: the next fixed daily time (settings publish_time, local clock) at least
+    1 hour away; without one, now + hold_hours. Returns an RFC 3339 UTC string."""
+    nowl = datetime.datetime.now().astimezone()
+    pt = str(st.get("publish_time") or "").strip()
+    if re.fullmatch(r"\d{1,2}:\d{2}", pt):
+        hh, mm = (int(x) for x in pt.split(":"))
+        when = nowl.replace(hour=hh, minute=mm, second=0, microsecond=0)
+        while when < nowl + datetime.timedelta(hours=1):
+            when += datetime.timedelta(days=1)
+    else:
+        when = nowl + datetime.timedelta(hours=float(st.get("hold_hours", 3)))
+    return when.astimezone(datetime.timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+
+
+def youtube_chapters(ep, sc):
+    """YouTube chapter list from the script's "chapter" lines: first at 0:00, at least 3, each 10 s+."""
+    tl = json.loads((ep / "audio" / "timeline.json").read_text(encoding="utf-8"))
+    start = {l["key"]: l["start"] for l in tl["lines"]}
+    marks = []
+    for l in sc.get("lines", []):
+        if l.get("chapter") and l["key"] in start and (not marks or marks[-1][1] != l["chapter"]):
+            marks.append([start[l["key"]], l["chapter"]])
+    if not marks:
+        return ""
+    marks[0][0] = 0.0
+    clean = [marks[0]]
+    for t, name in marks[1:]:
+        if t - clean[-1][0] >= 10:
+            clean.append([t, name])
+    if len(clean) < 3:
+        return ""
+    return "\n".join(f"{int(t // 60)}:{int(t % 60):02d} {name}" for t, name in clean)
+
+
 def cmd_publish(ep, now_flag):
     if not _allowed():
         say(event="error", msg="Refused: publishing needs your click in the Studio or Autopilot switched on by you."); sys.exit(2)
@@ -100,7 +136,13 @@ def cmd_publish(ep, now_flag):
     pkg = json.loads((ep / "package.json").read_text(encoding="utf-8"))
     epf = ep / "episode.json"
     e = json.loads(epf.read_text(encoding="utf-8")) if epf.exists() else {}
+    sc = json.loads((ep / "script.json").read_text(encoding="utf-8")) if (ep / "script.json").exists() else {}
+    long_form = sc.get("format") == "long"
     video = ep / "renders" / "final.mp4"
+    cut = ep / "yt" / "renders" / "final.mp4"
+    cut_qa = json.loads((ep / "yt" / "qa" / "qa_report.json").read_text(encoding="utf-8")) if (ep / "yt" / "qa" / "qa_report.json").exists() else {}
+    if not long_form and cut.exists() and cut_qa.get("result") == "PASS":
+        video = cut   # the short YouTube cut; TikTok keeps the full 61 s+ version
     c = creds()
     if not c:
         say(event="error", msg="YouTube isn't connected. Click Connect YouTube in the Studio first."); sys.exit(1)
@@ -111,12 +153,15 @@ def cmd_publish(ep, now_flag):
             break
         tags.append(t); total += len(t) + 2
     desc = pkg.get("description", "")
+    if long_form:
+        chapters = youtube_chapters(ep, sc)
+        if chapters:
+            desc = desc.rstrip() + "\n\nChapters:\n" + chapters
     if pkg.get("hashtags"):
         desc = desc.rstrip() + "\n\n" + " ".join(h if h.startswith("#") else "#" + h for h in pkg["hashtags"][:5])
     publish_at = None
     if not now_flag:
-        hold = float(st.get("hold_hours", 3))
-        publish_at = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=hold)).replace(microsecond=0).isoformat().replace("+00:00", "Z")
+        publish_at = public_time(st)
     status = {"privacyStatus": "private" if publish_at else "public", "selfDeclaredMadeForKids": False,
               "containsSyntheticMedia": bool(pkg.get("ai_label", False))}
     if publish_at:
@@ -136,7 +181,7 @@ def cmd_publish(ep, now_flag):
                 say(event="progress", pct=int(s.progress() * 100))
     except HttpError as err:
         say(event="error", msg=f"Upload failed: {err}"); sys.exit(1)
-    vid = resp["id"]; url = f"https://www.youtube.com/shorts/{vid}"
+    vid = resp["id"]; url = f"https://www.youtube.com/watch?v={vid}" if long_form else f"https://www.youtube.com/shorts/{vid}"
     got = api.videos().list(part="status", id=vid).execute()["items"][0]["status"]
     locked = got.get("privacyStatus") == "private" and not got.get("publishAt")
     notes = []
@@ -149,7 +194,8 @@ def cmd_publish(ep, now_flag):
             notes.append(f"playlist add failed: {str(err)[:150]}")
     now = datetime.datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
     e["youtube"] = {"id": vid, "url": url, "publish_at": got.get("publishAt") or publish_at, "privacy": got.get("privacyStatus"),
-                    "locked_private": locked, "uploaded": now, "notes": notes}
+                    "locked_private": locked, "uploaded": now, "notes": notes,
+                    "file": "long" if long_form else ("youtube cut" if video == cut else "full")}
     e["stage"] = "scheduled" if (publish_at and not locked) else ("locked_private" if locked else "posted")
     e.setdefault("history", []).append({"t": now, "msg": f"Uploaded to YouTube ({e['stage']}): {url}"})
     epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")

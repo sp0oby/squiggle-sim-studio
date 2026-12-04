@@ -62,7 +62,7 @@ CREW = [
 STAGES = [("script", "Script"), ("factcheck", "Fact check"), ("directing", "Animating"), ("review", "Review"),
           ("packaging", "Packaging"), ("ready", "Ready"), ("scheduled", "Scheduled"), ("locked_private", "Uploaded (private)"),
           ("posted", "Posted"), ("needs_you", "Needs you"), ("held", "Held"), ("failed", "Failed")]
-JOBS = {"thumbs": "Make missing thumbnails", "comments": "Check comments", "daily": "Make today's video", "resume": "Finish a stuck video", "pitch": "Refill idea bank", "analyze": "Weekly analysis", "fix": "Fix with a note", "demo": "Demo (free)"}
+JOBS = {"weekly": "Make this week's long video", "thumbs": "Make missing thumbnails", "comments": "Check comments", "daily": "Make today's video", "resume": "Finish a stuck video", "pitch": "Refill idea bank", "analyze": "Weekly analysis", "fix": "Fix with a note", "demo": "Demo (free)"}
 
 
 def now():
@@ -120,9 +120,11 @@ def running():
 
 def episode_list():
     out = []
-    for d in sorted(EPISODES.glob("ep*"), reverse=True):
-        if not d.is_dir():
-            continue
+    dirs = [d for d in EPISODES.iterdir() if d.is_dir() and re.match(r"(ep|wk)\d", d.name)]
+    def when(d):
+        e = read_json(d / "episode.json", {}) or {}
+        return e.get("created") or ""
+    for d in sorted(dirs, key=lambda d: (when(d), d.name), reverse=True):
         e = read_json(d / "episode.json", {}) or {}
         sc = read_json(d / "script.json", {}) or {}
         pkg = read_json(d / "package.json", {}) or {}
@@ -132,6 +134,9 @@ def episode_list():
                     "video": f"/file?p=episodes/{d.name}/renders/final.mp4" if (d / "renders" / "final.mp4").exists() else None,
                     "thumb": f"/file?p=episodes/{d.name}/renders/thumbnail.jpg&v={int((d / 'renders' / 'thumbnail.jpg').stat().st_mtime)}" if (d / "renders" / "thumbnail.jpg").exists() else None,
                     "thumbnail_set": e.get("thumbnail_set"),
+                    "long": sc.get("format") == "long", "weekly_format": e.get("weekly_format"),
+                    "yt_video": f"/file?p=episodes/{d.name}/yt/renders/final.mp4" if (d / "yt" / "renders" / "final.mp4").exists() else None,
+                    "yt_seconds": round((read_json(d / "yt" / "audio" / "timeline.json", {}) or {}).get("total", 0) + 1.2, 1) if (d / "yt" / "audio" / "timeline.json").exists() else None,
                     "created": e.get("created"), "tiktok": pkg.get("tiktok"), "tiktok_posted": e.get("tiktok_posted"),
                     "seconds": round((read_json(d / "audio" / "timeline.json", {}) or {}).get("total", 0) + 1.2, 1)})
     return out
@@ -287,7 +292,11 @@ async def api_settings(request):
                 s[k] = bool(b[k])
         if "daily_time" in b and re.match(r"^\d{2}:\d{2}$", str(b["daily_time"])):
             s["daily_time"] = b["daily_time"]
-        for k, lo, hi in (("hold_hours", 0, 48), ("daily_cap", 0.5, 50), ("reply_cap", 0, 100)):
+        if "publish_time" in b and (b["publish_time"] == "" or re.match(r"^\d{2}:\d{2}$", str(b["publish_time"]))):
+            s["publish_time"] = b["publish_time"]
+        if "weekly_day" in b and str(b["weekly_day"]) in ("off", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"):
+            s["weekly_day"] = str(b["weekly_day"])
+        for k, lo, hi in (("hold_hours", 0, 48), ("daily_cap", 0.5, 50), ("reply_cap", 0, 100), ("weekly_cap", 2, 60)):
             if k in b:
                 s[k] = max(lo, min(hi, float(b[k])))
         for k in ("playlist_id", "channel_name"):

@@ -37,6 +37,7 @@ SMART = "claude-opus-5-5"          # judgment and craft: jokes, directing, revie
 CHEAP = "claude-sonnet-5-5"        # research, packaging, tool running
 
 DEFAULT_SETTINGS = {"autopilot": False, "auto_reply": False, "reply_cap": 15, "paused": False, "daily_time": "09:00", "hold_hours": 3, "daily_cap": 6.0,
+                    "publish_time": "16:30", "weekly_day": "Saturday", "weekly_cap": 20.0,
                     "category_id": "24", "playlist_id": "", "channel_name": "Squiggle Sim"}
 
 DOCS_LINE = ("Project docs: docs/Channel-Bible.md (the format, comedy, fact, visual, audio and variety rules: READ FIRST), "
@@ -45,8 +46,11 @@ DOCS_LINE = ("Project docs: docs/Channel-Bible.md (the format, comedy, fact, vis
 
 CANON = """
 # What If Studio canon (every agent follows this)
-- Daily vertical videos for YouTube Shorts and TikTok, 61 to 70 seconds (TikTok only pays for 1 minute+), crude doodle style. A ridiculous "What if...?" answered with a chain of
-  consequences (if this, then that, then a twist), funny and outrageous, built on REAL verified numbers.
+- Daily vertical Shorts, crude doodle style: the full version is 61 to 70 seconds (TikTok only pays for 1 minute+);
+  YouTube gets a 30 to 45 second cut of the same video (lines marked "tiktok_only" are dropped). A ridiculous
+  "What if...?" answered with a chain of consequences (if this, then that, then a twist), funny and outrageous, built
+  on REAL verified numbers. Every Short opens on its most dramatic moment: the swipe decision happens in 1 to 2 seconds.
+- Weekly: one 8 to 12 minute landscape video in one of 5 rotating formats (WEEKLY run, process H).
 - Kevin, a doodle stick man, is our recurring everyman. Cartoon misfortune only, never gore.
 - Real public figures and companies ONLY when the episode is built on a real, current news story about them: state only real, sourced facts about them (no invented actions or quotes presented as real), no drawn likeness (a labeled doodle like "a billionaire" or their real words in a speech bubble with the source), no logos, no politics, no mockery. The what-if part must be clearly impossible or hypothetical. Otherwise: no real people, brands, characters, logos or copyrighted material. No tragedies, politics, illness or punching down.
 - Every fact on screen or in the voice is verified with a source URL, or it doesn't ship.
@@ -68,7 +72,8 @@ DAILY run (process A), in order:
  2. writer: write EP/script.json (lines + candidate facts, status "unverified").
  3. fact_checker: verify every fact on the web, write EP/fact_check.md (first line "Result: PASS|FIX|KILL").
     FIX -> writer fixes the lines, fact_checker re-checks. KILL -> scout picks a different idea ONCE, then restart.
- 4. director: write EP/scenes.py, make the voice, check stills, render, mix (docs/Engine-API.md).
+ 4. director: write EP/scenes.py, make the voice, check stills, render, mix, then make the YouTube cut
+    (tools/make_cut.py EP) (docs/Engine-API.md).
  5. critic: run the QA check, LOOK at the frames, judge the comedy, write EP/review.md ("Result: PASS|FIX").
     FIX -> director fixes exactly the listed items -> critic again. At most 2 fix rounds; after that leave it as FIX.
  6. packager: write EP/package.json.
@@ -85,6 +90,18 @@ COMMENTS run (process F): send the community agent to the inbox and drafts files
 whole run: one hand-off, then report how many comments were handled and any ideas added.
 THUMBS run (process G): for each episode listed in your brief, the director adds a thumbnail(c) function to its
 scenes.py (same rules as in process A), then the packager adds "thumbnail" to its package.json and renders it.
+WEEKLY run (process H): this week's long video, in the format named in your brief. EP folder name is in the brief.
+ 1. writer: create EP/episode.json ({"id", "number", "question", "category", "format": "long", "weekly_format",
+    "stage": "script", "created", "history": []}) and write EP/script.json for the long format (see the writer's notes
+    and the format in the brief).
+ 2. fact_checker: verify every fact (same as process A). FIX -> writer fixes -> re-check.
+ 3. director: voice, EP/scenes.py, stills with --sheet. NOT the full render: the Studio renders long videos itself
+    after this run (it takes a while), then calls the critic.
+ 4. packager: EP/package.json for a normal (not Shorts) YouTube video, and the landscape thumbnail.
+ 5. Set stage "rendering" and report. Do not call the critic in this run.
+WEEKLY REVIEW run (process I): the Studio has rendered EP. critic reviews (qa_check + frames + story). If FIX:
+director fixes exactly the listed items in scenes.py (and the writer fixes lines if words must change, then the
+director re-runs the voice). Do NOT render: the Studio re-renders and calls the critic again. Report what changed.
 PITCH run (process C): scout adds new ideas to docs/Idea-Bank.md (Ready section), varied categories, no repeats.
 ANALYZE run (process D): analyst reads brand/stats_history.jsonl and episodes/*/episode.json and updates
 docs/What-Works.md with plain, specific findings and 3 concrete recommendations.
@@ -121,7 +138,19 @@ def build_agents():
   with status "unverified" and the source you think confirms it; the Fact Checker verifies.
 - header: lowercase, under 30 characters ("what if ants declared war?"). music: epic (default), tension or none.
 - If a word could be mispronounced (live/live, read/read, wind/wind, record), add "say" with a respelling.
-- When fixing, change only what the note or the fact check asks for.""",
+- COLD OPEN: line 1 is the most outrageous payoff of the episode, said in under 3 seconds ("In eight minutes, every
+  one of us freezes."), then the question. Never open on a slow setup.
+- THE YOUTUBE CUT: mark 2 to 4 lines with "tiktok_only": true so the lines left make a complete 30 to 45 second video
+  (about 75 to 110 words) that still has the cold open, the real number, Kevin and the twist. Never mark line 1.
+  Good candidates: extra escalation steps, side jokes, the comment CTA.
+- When fixing, change only what the note or the fact check asks for.
+WEEKLY LONG VIDEO (process H): script.json with "format": "long" and 1,300 to 1,800 spoken words (8 to 12 minutes,
+must be 8+). 45 to 90 lines, each one beat of 1 to 3 sentences, so the picture changes often. Every line that starts a
+section gets "chapter" (e.g. "step 3: one week later", "#4: the volcano"); the side panel shows it and it becomes a
+YouTube chapter. Set "board" (a list of 3 to 10 short items: the steps, the ranking, the rounds) on line 1 and
+"board_at" (index of the current item) whenever it moves. The first 30 seconds promise what's at the end ("by step
+ten, the Earth isn't the problem anymore"). Keep open loops ("but it gets worse", "remember the chickens?"), one
+running Kevin gag, real numbers in every section, and the comment CTA only at the very end. No "tiktok_only".""",
             ["Read", "Write", "Edit", "Glob"], SMART, "high"),
 
         "fact_checker": _agent(
@@ -151,7 +180,19 @@ def build_agents():
   readable picture, NO text, big simple shapes, mid-action (e.g. the swarm still pouring onto Kevin). It's rendered
   for ~2.5 seconds and the last frame is kept, so simulations can play out; don't use c.cue() in it.
 - Add "sfx" entries in script.json for ambience (skitter, whoosh...) where it helps; keep it light.
-- When fixing after a review, fix exactly the listed items, re-render, re-mix.""",
+- COLD OPEN: the first scene shows a big, busy, dramatic picture from the very first frame (the swarm already pouring
+  in, the toilet already erupting). No empty title card: the QA check fails if under 4% of the stage is drawn at 0.2 s.
+- THE YOUTUBE CUT: lines marked "tiktok_only" get dropped from the YouTube version, so every scene must work on its
+  own: never c.cue(..., key=<another line>) and never read state from another scene. After the mix run
+  .venv\\Scripts\\python.exe tools/make_cut.py EP  (it renders and QA-checks EP/yt). Fix anything it reports.
+- When fixing after a review, fix exactly the listed items, re-render, re-mix, re-run make_cut.
+WEEKLY LONG VIDEO (process H): the stage is the same 1080 x 1040 as always; the engine puts it on the left of a
+16:9 frame and draws the side panel (title, chapter, board, captions) itself, so don't draw chapter titles or
+captions on the stage. With 45 to 90 lines, write a few strong parameterized scene builders and map several keys to
+them in SCENES (every key still needs an entry); reuse helpers and sprites from the source Short's scenes.py when
+the brief names one. Vary the picture every line. Check stills with  -m engine.video EP --sheet <8 to 10 times>
+(long videos play only each still's own scene, so it's quick). Do NOT run the full render or mix: the Studio does.
+Write thumbnail(c) as usual.""",
             ["Read", "Write", "Edit", "Bash", "Glob"], SMART, "high"),
 
         "critic": _agent(
@@ -163,7 +204,11 @@ Judge, honestly and specifically:
 - Automated checks (any hard failure = FIX).
 - Picture: text readable and not cut off, nothing overlapping, every scene has movement and a clear focal point,
   the punchlines are visible, the drama lands, it looks like our doodle style (compare with ep001).
-- Story: hook in the first line, real number early, each beat escalates, twist and kicker land, 61 to 70 s long.
+- Story: cold open in the first line (payoff first), real number early, each beat escalates, twist and kicker land, 61 to 70 s long.
+- The YouTube cut: if EP/yt exists, read EP/yt/qa/qa_report.json and LOOK at EP/yt/qa/sheet.png: it must be a complete
+  30 to 45 s story on its own. A failing cut is a FIX item (usually: mark different lines tiktok_only).
+- Weekly long videos ("format": "long" in script.json): 8 to 12 min, a strong first 30 s promise, every chapter has a
+  real number and a new picture, the side panel (chapter + board) matches what is said, no dead stretches.
 - Rules: Channel Bible (facts verified, real people/brands only under the news rule, no gore, variety vs the last 3 episodes).
 Write EP/review.md: FIRST line exactly "Result: PASS" or "Result: FIX", then a short score (picture, story, sound,
 each out of 10), then for FIX a numbered list of concrete fixes (scene key, what's wrong, what to do).
@@ -188,7 +233,12 @@ PASS needs every hard check passing and no score under 7.""",
   (#whatif, the topic, #simulation, #fyp-style tags only if relevant). The owner posts it with TikTok's AI-generated label on.
 - If EP/episode.json has "idea_from", add a line "Idea by <that name>. Thanks!" to the description and thank them in
   pinned_comment ("You asked, we simulated it, <name>.").
-- Check docs/What-Works.md for title shapes that performed well. You may WebSearch what similar Shorts title well.""",
+- Check docs/What-Works.md for title shapes that performed well. You may WebSearch what similar Shorts title well.
+WEEKLY LONG VIDEO (script.json "format": "long"): a normal YouTube video, not a Short. title under 70 characters,
+curiosity plus a concrete promise ("I Simulated the Sun Vanishing, 10 Steps Deep"), no #shorts anywhere; hashtags 3
+(topic, #whatif, #simulation); description: 2 hook lines, what happens (no spoilers of the ending), "The real numbers:"
+with sources (the Studio adds chapters itself). thumbnail.headline 3 to 6 words; tools/thumbnail.py makes it 1280 x 720:
+Read EP/qa/thumbnail_small.png and make sure it reads at that size. No tiktok block for long videos.""",
             ["Read", "Write", "Glob", "WebSearch", "Bash"], CHEAP, "low"),
 
         "community": _agent(
@@ -326,10 +376,167 @@ def brief(job, a, run_rel, ep_rel, budget):
         return head + f"PITCH run (process C). Add {a.count} ideas." + (f" Theme: {a.theme}." if a.theme else "")
     if job == "analyze":
         return head + "ANALYZE run (process D)."
+    if job == "weekly":
+        return head + a.weekly_brief
+    if job == "weekly_review":
+        return (head + f"WEEKLY REVIEW run (process I). EP folder: {ep_rel}. Review round {a.review_round} of 2."
+                + (f" The owner's note (apply it, then review): {a.note}" if a.note else ""))
     raise SystemExit(f"unknown job {job}")
 
 
-BUDGETS = {"thumbs": (2.5, 2400), "comments": (0.6, 600), "daily": (6.0, 5400), "fix": (3.0, 3600), "resume": (4.0, 3600), "pitch": (1.0, 900), "analyze": (1.0, 900)}
+# ======================================================================================== the weekly long video
+WEEKLY_FORMATS = {
+    "full_sim": ("The full simulation",
+                 "Take the source Short named below and go 10 steps deeper: further in time or scale (for 'the sun "
+                 "vanished': 8 minutes, 1 hour, 1 day, 1 week, 1 month, 1 year... what's left after 1,000 years). One "
+                 "chapter per step; the board lists the 10 steps. Reuse its research (fact_check.md), its jokes and its "
+                 "art helpers. The Short becomes the trailer: mention early that this is the full version."),
+    "rankings": ("Kevin survival rankings",
+                 "\"Ranking 10 apocalypses by how long Kevin survives.\" Pick 10 varied disasters (several from our past "
+                 "Shorts are welcome), each with a real number for how long a person would last. Count down from #10 "
+                 "(longest survival) to #1 (shortest), one chapter each; the board is the scoreboard, filled in as you go. "
+                 "Keep #1 secret until the end."),
+    "you_asked": ("You asked, we simulated",
+                  "Answer the best viewer what-if: ideas marked '(idea from @name)' in docs/Idea-Bank.md (or in "
+                  "episodes/*/comments.json). The main question gets 6 to 8 deep chapters; optionally 2 or 3 quick "
+                  "viewer questions at the end. Credit every viewer by name on screen (a speech bubble or sign) and in "
+                  "the description. Never invent a viewer: if no viewer ideas exist, say so and pick the most-asked topic."),
+    "how_many": ("How many would it take?",
+                 "Scale battles built on real numbers (\"How many chickens to stop a train?\"). 5 to 8 rounds that "
+                 "escalate, one chapter each, every answer worked out from real figures shown on screen; the board lists "
+                 "the rounds with each answer revealed as it's reached."),
+    "three_ways": ("One what-if, three ways",
+                   "The same disaster at three strengths: small, medium and catastrophic (e.g. a pebble, a house and a "
+                   "mountain falling from orbit). Three big chapters with 3 to 5 steps each; the board shows the three "
+                   "levels and the current step. Real numbers for each level."),
+}
+WEEKLY_ORDER = ["full_sim", "rankings", "how_many", "three_ways", "you_asked"]
+WEEKLY_HISTORY = ROOT / "brand" / "weekly_history.json"
+
+
+def weekly_episodes():
+    return sorted([p for p in EPISODES.glob("wk*") if p.is_dir()], key=lambda p: p.name)
+
+
+def next_weekly_format(want=""):
+    if want in WEEKLY_FORMATS:
+        return want
+    hist = read_json(WEEKLY_HISTORY, []) or []
+    if not hist:
+        return WEEKLY_ORDER[0]
+    last = hist[-1].get("format")
+    return WEEKLY_ORDER[(WEEKLY_ORDER.index(last) + 1) % len(WEEKLY_ORDER)] if last in WEEKLY_ORDER else WEEKLY_ORDER[0]
+
+
+def best_recent_short(days=7):
+    cut = (now() - datetime.timedelta(days=days)).isoformat()
+    best = None
+    for p in episodes():
+        e = read_json(p / "episode.json", {}) or {}
+        yt = e.get("youtube") or {}
+        if not yt.get("id") or (yt.get("uploaded") or "") < cut:
+            continue
+        v = (e.get("stats") or {}).get("viewCount", 0)
+        if best is None or v > best[1]:
+            best = (p.name, v)
+    if best is None:   # nothing posted this week: the best ever
+        for p in episodes():
+            e = read_json(p / "episode.json", {}) or {}
+            v = (e.get("stats") or {}).get("viewCount", 0)
+            if (e.get("youtube") or {}).get("id") and (best is None or v > best[1]):
+                best = (p.name, v)
+    return best
+
+
+def render_long(rel, run_dir):
+    """Full render + mix + QA of a long video, by the Studio (no AI)."""
+    workers = max(1, (os.cpu_count() or 2) - 1)
+    log(run_dir, {"agent": "studio", "kind": "work", "msg": f"Rendering the long video on {workers} CPU cores (this takes a while)..."})
+    t0 = time.time()
+    r = tool(["-m", "engine.video", rel, "--workers", str(workers)], run_dir)
+    if r.get("event") != "done":
+        log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Render failed: {str(r.get('msg', r))[:300]}"}); return None
+    r = tool(["-m", "engine.audio", "mix", rel], run_dir)
+    if r.get("event") != "mixed":
+        log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Mix failed: {str(r.get('msg', r))[:300]}"}); return None
+    q = tool(["tools/qa_check.py", rel], run_dir)
+    log(run_dir, {"agent": "studio", "kind": "done", "msg": f"Rendered in {int((time.time() - t0) / 60)} min. QA: {q.get('result')}"
+                  + (f" ({'; '.join(q.get('failed', []))[:250]})" if q.get("failed") else "")})
+    return q
+
+
+async def weekly_pass(a, run_dir, budget):
+    """Process H + Studio render + process I (up to 2 review rounds). Returns (ep_name, ai_cost)."""
+    fmt = next_weekly_format(a.theme)
+    name, how = WEEKLY_FORMATS[fmt]
+    nums = [int(m.group(1)) for p in weekly_episodes() if (m := re.match(r"wk(\d+)", p.name))]
+    num = (max(nums) if nums else 0) + 1
+    before = {p.name for p in weekly_episodes()}
+    src = ""
+    if fmt == "full_sim":
+        b = best_recent_short()
+        if b:
+            src = f" Source Short: episodes/{b[0]}/ ({b[1]:,} views, our best recent one)."
+    a.weekly_brief = (f"WEEKLY run (process H). Format: {name.upper()}. {how}{src} Create the folder "
+                      f"episodes/wk{num:03d}-<short-slug>/ (2 to 5 lowercase words, hyphens); weekly_format \"{fmt}\"."
+                      + (f" Owner's note: {a.note}." if a.note else ""))
+    resume = a.episode if a.episode.startswith("wk") and (EPISODES / a.episode).is_dir() else ""
+    if resume:
+        e0 = read_json(EPISODES / resume / "episode.json", {}) or {}
+        fmt = e0.get("weekly_format", fmt); name = WEEKLY_FORMATS.get(fmt, (name,))[0]
+        a.weekly_brief = (f"WEEKLY run (process H), RESUMING episodes/{resume}/ ({name}). Look at what's done (script.json, "
+                          f"fact_check.md, audio/, scenes.py, package.json) and continue from the first unfinished step.")
+    log(run_dir, {"agent": "showrunner", "kind": "start", "msg": (f"Finishing weekly video {resume}." if resume else
+                  f"Weekly long video #{num}: {name}." + (src and f" Based on {b[0]}."))})
+    spent = 0.0
+    if not (resume and (EPISODES / resume / "scenes.py").exists() and (EPISODES / resume / "package.json").exists()):
+        try:
+            spent += await run_team(brief("weekly", a, run_dir.relative_to(ROOT).as_posix(), "", budget * 0.6), run_dir, budget * 0.6)
+        except Exception as err:
+            log(run_dir, {"agent": "showrunner", "kind": "fail", "msg": f"Weekly run ended with an error: {err}"})
+    new = [resume] if resume else sorted({p.name for p in weekly_episodes()} - before)
+    if not new:
+        log(run_dir, {"agent": "studio", "kind": "fail", "msg": "The team didn't create the weekly episode folder."}); return "", spent
+    ep_name = new[0]; epd = EPISODES / ep_name; rel = f"episodes/{ep_name}"
+    if not ((epd / "scenes.py").exists() and (epd / "audio" / "timeline.json").exists()):
+        log(run_dir, {"agent": "studio", "kind": "fail", "msg": "The weekly episode has no scenes or voice yet: use 'finish it' later."}); return ep_name, spent
+    hist = read_json(WEEKLY_HISTORY, []) or []
+    if not any(h.get("id") == ep_name for h in hist):
+        hist.append({"id": ep_name, "format": fmt, "date": now().isoformat(timespec="seconds")}); write_json(WEEKLY_HISTORY, hist)
+    for rnd in (1, 2):
+        stamp = {f: (epd / f).stat().st_mtime for f in ("scenes.py", "script.json") if (epd / f).exists()}
+        if rnd == 1 or stamp != last_stamp:
+            if render_long(rel, run_dir) is None:
+                return ep_name, spent
+        last_stamp = stamp
+        a.review_round = rnd
+        try:
+            spent += await run_team(brief("weekly_review", a, run_dir.relative_to(ROOT).as_posix(), rel, max(0.5, (budget - spent) / (3 - rnd))),
+                                    run_dir, max(0.5, (budget - spent) / (3 - rnd)))
+        except Exception as err:
+            log(run_dir, {"agent": "showrunner", "kind": "fail", "msg": f"Review run ended with an error: {err}"}); break
+        review = (epd / "review.md").read_text(encoding="utf-8-sig") if (epd / "review.md").exists() else ""
+        changed = {f: (epd / f).stat().st_mtime for f in ("scenes.py", "script.json") if (epd / f).exists()} != last_stamp
+        if review.startswith("Result: PASS") and not changed:
+            break
+        if changed:   # director fixed something: render again and let the critic look once more
+            if render_long(rel, run_dir) is None:
+                return ep_name, spent
+            last_stamp = {f: (epd / f).stat().st_mtime for f in ("scenes.py", "script.json") if (epd / f).exists()}
+    if not (epd / "renders" / "thumbnail.jpg").exists():
+        tool(["tools/thumbnail.py", rel], run_dir)
+    return ep_name, spent
+
+
+BUDGETS = {"weekly": (20.0, 4 * 3600), "thumbs": (2.5, 2400), "comments": (0.6, 600), "daily": (6.0, 5400), "fix": (3.0, 3600), "resume": (4.0, 3600), "pitch": (1.0, 900), "analyze": (1.0, 900)}
+
+
+def weekly_due(st):
+    day = str(st.get("weekly_day", "Saturday")).lower()
+    if day in ("", "off", "never") or now().strftime("%A").lower() != day:
+        return False
+    hist = read_json(WEEKLY_HISTORY, []) or []
+    return not hist or hist[-1].get("date", "") < (now() - datetime.timedelta(days=6)).isoformat()
 
 
 # ======================================================================================== after a run: the Studio, not the agents
@@ -411,10 +618,19 @@ def finished_episode(epd):
     return all((epd / f).exists() for f in ("renders/final.mp4", "review.md", "package.json"))
 
 def after_run(job, a, run_dir, ep_name):
-    if job not in ("daily", "fix", "resume") or not ep_name:
+    if job not in ("daily", "fix", "resume", "weekly") or not ep_name:
         return
     epd = EPISODES / ep_name
     e = read_json(epd / "episode.json", {}) or {}
+    sc = read_json(epd / "script.json", {}) or {}
+    final = epd / "renders" / "final.mp4"
+    if sc.get("format") != "long" and final.exists() and any(l.get("tiktok_only") for l in sc.get("lines", [])):
+        cut = epd / "yt" / "renders" / "final.mp4"   # safety net: the YouTube cut must be newer than the full video
+        if not cut.exists() or cut.stat().st_mtime < final.stat().st_mtime:
+            r = tool(["tools/make_cut.py", f"episodes/{ep_name}"], run_dir)
+            log(run_dir, {"agent": "studio", "kind": "done" if r.get("result") == "PASS" else "fail",
+                          "msg": f"YouTube cut: {r.get('seconds')} s, QA {r.get('result')}." if r.get("event") == "cut"
+                          else f"YouTube cut failed ({str(r.get('msg'))[:200]}): YouTube gets the full video."})
     review = (epd / "review.md").read_text(encoding="utf-8-sig").splitlines()[:1] if (epd / "review.md").exists() else []
     verdict = re.search(r"(PASS|FIX)", review[0]).group(1) if review and re.search(r"(PASS|FIX)", review[0]) else None
     qa = read_json(epd / "qa" / "qa_report.json", {}) or {}
@@ -440,7 +656,7 @@ def after_run(job, a, run_dir, ep_name):
     st = settings()
     then = getattr(a, "then", "")
     if then in ("publish", "schedule"):   # the owner already said yes for this video when starting the run
-        log(run_dir, {"agent": "studio", "kind": "work", "msg": "Passed: uploading it like you asked" + (" (public now)." if then == "publish" else f" (goes public in {st.get('hold_hours', 3)} h).")})
+        log(run_dir, {"agent": "studio", "kind": "work", "msg": "Passed: uploading it like you asked" + (" (public now)." if then == "publish" else (f" (goes public at {st['publish_time']})." if st.get("publish_time") else f" (goes public in {st.get('hold_hours', 3)} h)."))})
         p = subprocess.run([sys.executable, "tools/youtube_publish.py", "publish", f"episodes/{ep_name}"] + (["--now"] if then == "publish" else []),
                            cwd=ROOT, capture_output=True, text=True, env=dict(os.environ, WHATIF_OWNER_APPROVED="1"))
         res = {}
@@ -454,7 +670,7 @@ def after_run(job, a, run_dir, ep_name):
         else:
             log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Upload failed: {res.get('msg') or (p.stderr or '')[-200:]}"})
     elif st.get("autopilot") and not st.get("paused"):
-        log(run_dir, {"agent": "studio", "kind": "work", "msg": f"Autopilot: uploading, scheduled to go public in {st.get('hold_hours', 3)} h."})
+        log(run_dir, {"agent": "studio", "kind": "work", "msg": "Autopilot: uploading, " + (f"goes public at {st['publish_time']}." if st.get("publish_time") else f"goes public in {st.get('hold_hours', 3)} h.")})
         res = tool(["tools/youtube_publish.py", "publish", f"episodes/{ep_name}"], run_dir)
         if res.get("event") == "done":
             msg = f"Uploaded: {res.get('url')} ({res.get('stage')})."
@@ -502,7 +718,7 @@ def lock_alive():
 
 async def main():
     ap = argparse.ArgumentParser(description="Run the What If Studio agent team.")
-    ap.add_argument("job", choices=["daily", "fix", "resume", "comments", "thumbs", "pitch", "analyze", "demo"])
+    ap.add_argument("job", choices=["daily", "fix", "resume", "comments", "thumbs", "pitch", "analyze", "weekly", "demo"])
     ap.add_argument("--run", default="")
     ap.add_argument("--episode", default="")
     ap.add_argument("--count", type=int, default=10)
@@ -529,6 +745,17 @@ async def main():
         if a.job == "demo":
             run_demo(run_dir); return
         budget, wallclock = BUDGETS[a.job]
+        if a.job == "weekly":   # has its own cap, separate from the daily one
+            wb = min(budget, float(st.get("weekly_cap", 20.0)))
+            try:
+                ep_name, cost = await asyncio.wait_for(weekly_pass(a, run_dir, wb), timeout=wallclock)
+            except asyncio.TimeoutError:
+                log(run_dir, {"agent": "studio", "kind": "fail", "msg": "Weekly run hit its time limit. Partial work kept."}); return
+            if ep_name:
+                meta = read_json(run_dir / "run.json", {}); meta["episode"] = ep_name; write_json(run_dir / "run.json", meta)
+                log(run_dir, {"agent": "showrunner", "kind": "result", "cost": 0, "msg": f"Weekly total AI cost ${cost:.2f}."})
+            after_run("weekly", a, run_dir, ep_name)
+            return
         left = float(st.get("daily_cap", 6.0)) - spent_today()
         if left < 0.5:
             log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Daily AI cap reached (${st.get('daily_cap')}). Raise it in Settings or wait until tomorrow."})
@@ -584,6 +811,16 @@ async def main():
         if ep_name:
             meta = read_json(run_dir / "run.json", {}); meta["episode"] = ep_name; write_json(run_dir / "run.json", meta)
         after_run(a.job, a, run_dir, ep_name)
+        if a.job == "daily" and a.scheduled and weekly_due(st):   # the weekly long video, on its day
+            log(run_dir, {"agent": "studio", "kind": "work", "msg": "It's weekly day: starting this week's long video next."})
+            a.theme = ""; a.note = ""
+            wrun = RUNS / f"{now():%m%d-%H%M%S}-weekly"; wrun.mkdir(parents=True, exist_ok=True)
+            write_json(wrun / "run.json", {"id": wrun.name, "job": "weekly", "scheduled": True, "started": now().isoformat(timespec="seconds")})
+            try:
+                wname, _ = await asyncio.wait_for(weekly_pass(a, wrun, float(st.get("weekly_cap", 20.0))), timeout=BUDGETS["weekly"][1])
+                after_run("weekly", a, wrun, wname)
+            except asyncio.TimeoutError:
+                log(wrun, {"agent": "studio", "kind": "fail", "msg": "Weekly run hit its time limit. Partial work kept."})
     finally:
         LOCK.unlink(missing_ok=True)
 

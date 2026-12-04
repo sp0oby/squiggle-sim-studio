@@ -71,6 +71,8 @@ h2 .hand { font-family: Hand; color: var(--muted); font-size: 18px; margin-left:
 /* latest video */
 .player { display: flex; gap: 18px; }
 .player video { width: 250px; aspect-ratio: 9/16; background: #f4f4f4; border: 3px solid var(--ink); border-radius: 10px; }
+.player.wide { flex-wrap: wrap; }
+.player.wide video { width: min(640px, 100%); aspect-ratio: 16/9; }
 .player .info { flex: 1; min-width: 0; }
 .vtitle { font-size: 27px; line-height: 1.1; margin: 4px 0 10px; }
 .badges { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
@@ -195,7 +197,7 @@ pre { white-space: pre-wrap; font-family: Hand; font-size: 17px; background: #ff
       <h2>idea bank <span class="hand" id="ideaCount"></span></h2>
       <ul class="ideas" id="ideas"></ul>
       <div class="add"><input id="newIdea" placeholder="What if... (add your own)"><button class="btn small" onclick="addIdea()">add</button></div>
-      <div class="actions"><button class="btn small" onclick="start('pitch')">refill ideas (AI)</button><button class="btn small" onclick="start('thumbs')">thumbnails for old videos (AI)</button><button class="btn small" onclick="start('analyze')">analyze views (AI)</button></div>
+      <div class="actions"><select id="wkFmt" title="which weekly format"><option value="">next weekly format</option><option value="full_sim">the full simulation</option><option value="rankings">Kevin survival rankings</option><option value="you_asked">you asked, we simulated</option><option value="how_many">how many would it take?</option><option value="three_ways">one what-if, three ways</option></select><button class="btn small" onclick="if(confirm('Make a long video now? It uses up to $' + (S.settings.weekly_cap ?? 20) + ' of AI and takes a few hours.')) start('weekly',{theme:$('#wkFmt').value})">make a long video (AI)</button><button class="btn small" onclick="start('pitch')">refill ideas (AI)</button><button class="btn small" onclick="start('thumbs')">thumbnails for old videos (AI)</button><button class="btn small" onclick="start('analyze')">analyze views (AI)</button></div>
     </section>
   </div>
   <section class="sketch tilt-l shadow" style="margin-top:26px">
@@ -219,7 +221,10 @@ pre { white-space: pre-wrap; font-family: Hand; font-size: 17px; background: #ff
     <label>Pause daily runs</label><div class="switch" id="pause"><div class="track"><div class="knob"></div></div></div>
     <label>Make a video every day at</label><input type="time" id="dailyTime">
     <label>Daily schedule (Windows)</label><div><button class="btn small" id="schedBtn" onclick="toggleSchedule()">install</button> <span class="muted" id="schedNote"></span></div>
-    <label>Go public after (hours)</label><input type="number" id="hold" min="0" max="48" step="0.5">
+    <label>Videos go public at (every day)</label><input type="time" id="pubTime">
+    <label>...or, if that's empty, after (hours)</label><input type="number" id="hold" min="0" max="48" step="0.5">
+    <label>Weekly long video on</label><select id="wkDay"><option value="off">off</option><option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option></select>
+    <label>Weekly video AI cap ($)</label><input type="number" id="wkCap" min="2" max="60" step="1">
     <label>Daily AI spending cap ($)</label><input type="number" id="cap" min="0.5" max="50" step="0.5">
     <label>Channel name</label><input type="text" id="cname">
     <label>Playlist id (optional)</label><input type="text" id="plist">
@@ -297,22 +302,23 @@ function render() {
 
   // latest finished video
   const lv = S.episodes.find(e => e.video);
-  const lvKey = lv ? JSON.stringify([lv.id, lv.stage, lv.review, lv.qa, lv.youtube, lv.title, st.hold_hours, lv.tiktok_posted, lv.thumb, lv.thumbnail_set]) : "";
+  const lvKey = lv ? JSON.stringify([lv.id, lv.stage, lv.review, lv.qa, lv.youtube, lv.title, st.hold_hours, lv.tiktok_posted, lv.thumb, lv.thumbnail_set, lv.yt_video, st.publish_time]) : "";
   if (lv && lvKey !== render.lastLatest) {   // only rebuild when something changed, so the video keeps playing
     render.lastLatest = lvKey;
     const yt = lv.youtube || {};
     const canPub = !yt.id && ["ready", "needs_you", "held"].includes(lv.stage);
-    $("#latest").innerHTML = `<div class="player"><video src="${lv.video}" controls preload="metadata"></video><div class="info">
+    $("#latest").innerHTML = `<div class="player${lv.long ? " wide" : ""}"><video src="${lv.video}" controls preload="metadata"></video><div class="info">
       <div class="vtitle">${esc(lv.title)}</div>
       <div class="badges">${stageBadge(lv.stage)}${lv.review ? badge("critic: " + lv.review, lv.review === "PASS" ? "good" : "bad") : ""}${lv.qa ? badge("checks: " + lv.qa, lv.qa === "PASS" ? "good" : "bad") : ""}</div>
       ${yt.url ? `<p><a href="${esc(yt.url)}" target="_blank">open on YouTube</a>${yt.publish_at && lv.stage === "scheduled" ? `<br><span class="muted">goes public ${esc(new Date(yt.publish_at).toLocaleString())}</span>` : ""}${yt.locked_private ? `<br><span class="muted">YouTube locked it to Private (API audit pending): open it in YouTube Studio and set it to Public.</span>` : ""}</p>` : ""}
       <div class="actions">
-        ${canPub ? `<button class="btn red" onclick="epAction('${lv.id}','publish_now')">publish now</button><button class="btn" onclick="epAction('${lv.id}','schedule')">schedule (+${st.hold_hours}h)</button>` : ""}
+        ${canPub ? `<button class="btn red" onclick="epAction('${lv.id}','publish_now')">publish now</button><button class="btn" onclick="epAction('${lv.id}','schedule')">schedule (${whenLabel()})</button>` : ""}
         ${lv.stage === "scheduled" ? `<button class="btn" onclick="epAction('${lv.id}','cancel')">stop it (keep private)</button>` : ""}
         ${lv.stage === "locked_private" ? `<button class="btn" onclick="epAction('${lv.id}','mark_posted')">I made it public</button>` : ""}
         <button class="btn small" onclick="openEp('${lv.id}')">details</button>
       </div>
-      ${tiktokBox(lv)}
+      ${lv.yt_video ? `<p class="muted">YouTube gets the short cut (${lv.yt_seconds} s): <a href="${lv.yt_video}" target="_blank">watch it</a>. TikTok gets the full ${lv.seconds} s video.</p>` : ""}
+      ${lv.long ? "" : tiktokBox(lv)}
       <div class="actions" style="margin-top:12px;align-items:center"><span>thumbnail:</span>
         ${lv.thumb ? `<a href="${lv.thumb}" target="_blank"><img src="${lv.thumb}" alt="thumbnail" style="height:110px;border:2.5px solid #151515;border-radius:6px;vertical-align:middle"></a>` : `<span class="muted">none yet</span>`}
         ${lv.thumbnail_set ? badge("on YouTube", "good") : ""}
@@ -329,9 +335,12 @@ function render() {
   if (atBottom) L.scrollTop = L.scrollHeight;
 
   $("#weekCount").textContent = `${S.uploaded_this_week} uploaded this week`;
-  $("#eps").innerHTML = S.episodes.map(e => `<tr class="click" onclick="openEp('${e.id}')"><td>${esc((e.id.match(/ep(\d+)/) || [])[1] || "")}</td><td>${esc(e.title)}</td><td class="status">${e.video && e.stage === "ready" && !(e.youtube || {}).id ? `<button class="badge good" title="Finished and passed. Click to post or schedule it." onclick="event.stopPropagation();openEp('${e.id}')">ready: post it</button>` : e.video && e.stage === "needs_you" && !(e.youtube || {}).id ? `<button class="badge bad" title="The crew couldn't get this one fully right. Click to see why and decide." onclick="event.stopPropagation();openEp('${e.id}')">needs you: open</button>` : !e.video && !S.running && !["posted", "scheduled", "locked_private", "ready", "held"].includes(e.stage) ? `<button class="badge bad" title="The crew stopped before the video was made. Click to have them finish it." onclick="event.stopPropagation();start('resume',{episode:'${e.id}'})">unfinished: finish it</button>` : stageBadge(e.stage)}</td><td>${e.stats ? e.stats.viewCount.toLocaleString() : "-"}</td><td>${e.stats ? e.stats.likeCount.toLocaleString() : "-"}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">none yet</td></tr>';
+  $("#eps").innerHTML = S.episodes.map(e => `<tr class="click" onclick="openEp('${e.id}')"><td>${e.long ? `<b title="weekly long video">W${+((e.id.match(/wk(\d+)/) || [])[1] || 0)}</b>` : esc((e.id.match(/ep(\d+)/) || [])[1] || "")}</td><td>${esc(e.title)}</td><td class="status">${e.video && e.stage === "ready" && !(e.youtube || {}).id ? `<button class="badge good" title="Finished and passed. Click to post or schedule it." onclick="event.stopPropagation();openEp('${e.id}')">ready: post it</button>` : e.video && e.stage === "needs_you" && !(e.youtube || {}).id ? `<button class="badge bad" title="The crew couldn't get this one fully right. Click to see why and decide." onclick="event.stopPropagation();openEp('${e.id}')">needs you: open</button>` : !e.video && !S.running && !["posted", "scheduled", "locked_private", "ready", "held"].includes(e.stage) ? `<button class="badge bad" title="The crew stopped before the video was made. Click to have them finish it." onclick="event.stopPropagation();start(e_isWeekly('${e.id}') ? 'weekly' : 'resume',{episode:'${e.id}'})">unfinished: finish it</button>` : stageBadge(e.stage)}</td><td>${e.stats ? e.stats.viewCount.toLocaleString() : "-"}</td><td>${e.stats ? e.stats.likeCount.toLocaleString() : "-"}</td></tr>`).join("") || '<tr><td colspan="5" class="muted">none yet</td></tr>';
 }
 
+function e_isWeekly(id) { return id.startsWith("wk"); }
+function whenLabel() { const t = (S.settings.publish_time || "").trim(); if (!t) return `+${S.settings.hold_hours}h`;
+  const [h, m] = t.split(":").map(Number); return "at " + new Date(2000, 0, 1, h, m).toLocaleTimeString([], {hour: "numeric", minute: "2-digit"}); }
 function tiktokBox(e) {
   if (!e.video) return "";
   const short = e.seconds && e.seconds < 61;
@@ -411,20 +420,27 @@ async function openEp(id) {
       <h3>your call</h3>
       <p>${esc(why)}${fails.length ? "<br>" + fails.map(esc).join("<br>") : ""}${e.review === "FIX" ? "<br>The critic's full list of fixes is further down." : ""}</p>
       <div class="actions">
-        <label>when it passes: <select id="thenSel"><option value="">wait for me</option><option value="schedule">schedule it (+${S.settings.hold_hours}h)</option><option value="publish">publish right away</option></select></label>
-        <button class="btn red" ${S.running ? "disabled" : ""} onclick="const t=$('#thenSel').value; hide('epModal');start('fix',{episode:'${id}',then:t,note:'Apply every fix in review.md and make every failing check pass, then re-render, re-run qa_check and review again.'})">let the crew fix it</button>
-        ${r.video ? `<button class="btn" onclick="hide('epModal');epAction('${id}','publish_now')">publish anyway</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule anyway (+${S.settings.hold_hours}h)</button>` : ""}
+        <label>when it passes: <select id="thenSel"><option value="">wait for me</option><option value="schedule">schedule it (${whenLabel()})</option><option value="publish">publish right away</option></select></label>
+        <button class="btn red" ${S.running ? "disabled" : ""} onclick="const t=$('#thenSel').value; hide('epModal');start(e_isWeekly('${id}') ? 'weekly' : 'fix',{episode:'${id}',then:t,note:'Apply every fix in review.md and make every failing check pass, then re-render, re-run qa_check and review again.'})">let the crew fix it</button>
+        ${r.video ? `<button class="btn" onclick="hide('epModal');epAction('${id}','publish_now')">publish anyway</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule anyway (${whenLabel()})</button>` : ""}
       </div>
-      <div class="note"><input id="fixNote2" placeholder="or tell the crew something specific"><button class="btn small" ${S.running ? "disabled" : ""} onclick="const n=$('#fixNote2').value.trim(); if(!n) return toast('Write what should change first.'); const t=$('#thenSel').value; hide('epModal'); start('fix',{episode:'${id}',note:n,then:t})">send</button></div>
+      <div class="note"><input id="fixNote2" placeholder="or tell the crew something specific"><button class="btn small" ${S.running ? "disabled" : ""} onclick="const n=$('#fixNote2').value.trim(); if(!n) return toast('Write what should change first.'); const t=$('#thenSel').value; hide('epModal'); start(e_isWeekly('${id}') ? 'weekly' : 'fix',{episode:'${id}',note:n,then:t})">send</button></div>
       ${S.running ? `<p class="muted">The crew is busy with another job. Wait for it to finish, then come back here.</p>` : ""}
     </div>` : "";
   const post = e.stage === "ready" && r.video && !yt.id ? `<div class="decide" style="background:#e9f7e4">
       <h3>ready to post</h3><p>It passed the critic and every check.</p>
-      <div class="actions"><button class="btn red" onclick="hide('epModal');epAction('${id}','publish_now')">publish now</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule (+${S.settings.hold_hours}h)</button></div>
+      <div class="actions"><button class="btn red" onclick="hide('epModal');epAction('${id}','publish_now')">publish now</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule (${whenLabel()})</button></div>
+    </div>` : "";
+  const recentShorts = S.episodes.filter(x => !x.long && (x.youtube || {}).id).slice(0, 7);
+  const linkBox = s.format === "long" && yt.id ? `<div class="decide" style="background:#eef3ff">
+      <h3>send your Shorts here</h3>
+      <p>YouTube doesn't let apps set this, so it's a 20-second job per Short: open each one in YouTube Studio, find
+      <b>Related video</b> in the details, pick <b>${esc(p.title || id)}</b>, save. Then every Short viewer gets a tap-through link to this video.</p>
+      <ul>${recentShorts.map(x => `<li><a href="https://studio.youtube.com/video/${x.youtube.id}/edit" target="_blank">${esc(x.title)}</a></li>`).join("")}</ul>
     </div>` : "";
   $("#epBody").innerHTML = `<h2>${esc(p.title || s.question || id)}</h2>
     <div class="badges">${stageBadge(e.stage)}${e.category ? badge(e.category) : ""}${e.review ? badge("critic: " + e.review, e.review === "PASS" ? "good" : "bad") : ""}</div>
-    ${decide}${post}
+    ${decide}${post}${linkBox}
     <div class="player">${r.video ? `<video src="${r.video}" controls preload="metadata"></video>` : ""}<div class="info">
       <h3>script</h3><ol class="lines">${(s.lines || []).map(l => `<li>${esc(l.text)}</li>`).join("")}</ol>
       <h3>facts</h3><ul class="lines">${(s.facts || []).map(f => `<li class="${f.status === "verified" ? "check-ok" : "check-bad"}">${esc(f.claim)} ${f.source ? `<a href="${esc(f.source)}" target="_blank">source</a>` : ""}</li>`).join("")}</ul>
@@ -444,6 +460,7 @@ function openSettings() {
   $("#ap2").classList.toggle("on", !!st.autopilot); $("#pause").classList.toggle("on", !!st.paused);
   $("#autoreply").classList.toggle("on", !!st.auto_reply); $("#rcap").value = st.reply_cap ?? 15;
   $("#dailyTime").value = st.daily_time; $("#hold").value = st.hold_hours; $("#cap").value = st.daily_cap;
+  $("#pubTime").value = st.publish_time || ""; $("#wkDay").value = st.weekly_day || "off"; $("#wkCap").value = st.weekly_cap ?? 20;
   $("#cname").value = st.channel_name || ""; $("#plist").value = st.playlist_id || "";
   $("#schedBtn").textContent = S.schedule.installed ? "remove" : "install";
   $("#schedNote").textContent = S.schedule.installed ? `next run: ${S.schedule.next || "?"}` : "not installed: nothing runs by itself yet";
@@ -452,13 +469,14 @@ function openSettings() {
 for (const id of ["ap2", "pause", "autoreply"]) document.getElementById(id).onclick = e => e.currentTarget.classList.toggle("on");
 $("#autopilot").onclick = async () => {
   const on = !S.settings.autopilot;
-  if (on && !confirm("Turn Autopilot on? Videos that pass review will upload to YouTube by themselves, scheduled " + S.settings.hold_hours + " hours ahead so you can stop them.")) return;
+  if (on && !confirm("Turn Autopilot on? Videos that pass review will upload to YouTube by themselves and go public " + whenLabel().replace("+", "after ") + ", so you can stop them.")) return;
   await api("/api/settings", {autopilot: on}); refresh();
 };
 async function saveSettings() {
   await api("/api/settings", {autopilot: $("#ap2").classList.contains("on"), paused: $("#pause").classList.contains("on"),
     auto_reply: $("#autoreply").classList.contains("on"), reply_cap: +$("#rcap").value, daily_time: $("#dailyTime").value,
-    hold_hours: +$("#hold").value, daily_cap: +$("#cap").value, channel_name: $("#cname").value, playlist_id: $("#plist").value});
+    hold_hours: +$("#hold").value, daily_cap: +$("#cap").value, channel_name: $("#cname").value, playlist_id: $("#plist").value,
+    publish_time: $("#pubTime").value, weekly_day: $("#wkDay").value, weekly_cap: +$("#wkCap").value});
   hide("setModal"); toast("Saved."); refresh();
 }
 async function toggleSchedule() { const r = await api("/api/schedule", {on: !S.schedule.installed}); toast(r.installed ? `Daily run installed. Next: ${r.next}` : (r.ok ? "Daily run removed." : "Couldn't change the schedule: " + r.out)); await refresh(); openSettings(); }

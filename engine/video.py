@@ -2,6 +2,12 @@
 
     python -m engine.video episodes/<id>               -> renders/silent.mp4 + renders/events.json
     python -m engine.video episodes/<id> --sheet 3,9,20 -> renders/sheet.png (stills at those seconds)
+    python -m engine.video episodes/<id> --workers 6    -> same as the first, rendered in parallel chunks (long videos)
+
+Weekly long videos (script.json "format": "long") use a 1920 x 1080 (16:9) frame instead:
+    x 24-1104, y 20-1060  STAGE: the same 1080 x 1040 stage, so scenes are written exactly the same way
+    x 1140-1896           side panel: title, chapter card (line "chapter"), board (line "board" + "board_at":
+                          steps, a ranking or a scoreboard), captions, progress squiggle
 
 Frame layout (1080 x 1920, 9:16):
     y   0-240   header: the episode question ("what if ants declared war?")
@@ -27,6 +33,16 @@ STAGE_Y = 250
 CAP_Y0, CAP_Y1 = 1310, 1470
 FOOT_Y = 1560
 IMPACT = {"thud", "boom", "boing", "splat", "crash"}
+LW, LH = 1920, 1080              # long-form frame
+L_STAGE = (24, 20)               # where the stage sits in it
+PANEL_X0, PANEL_X1 = 1140, 1896
+
+
+def stage_box(script):
+    """(x0, y0, x1, y1) of the stage inside a frame of this episode."""
+    if script.get("format") == "long":
+        return (L_STAGE[0], L_STAGE[1], L_STAGE[0] + STAGE_W, L_STAGE[1] + STAGE_H)
+    return (0, STAGE_Y, STAGE_W, STAGE_Y + STAGE_H)
 
 
 def ffmpeg_exe():
@@ -187,6 +203,81 @@ def draw_captions(d, words, chunks, T):
         x += ww + sp
 
 
+def draw_captions_box(d, words, chunks, T, cx, cy, maxw, size):
+    c = next((c for c in chunks if words[c[0]]["s"] - 0.05 <= T <= words[c[-1]]["e"] + 0.15), None)
+    if not c:
+        return
+    f = F(size)
+    ws = [words[j]["w"].lower() for j in c]
+    sp = f.getlength(" ") + 8
+    wd = [f.getlength(w) for w in ws]
+    tw = sum(wd) + sp * (len(ws) - 1)
+    if tw > maxw:
+        f = F(size * maxw / tw); sp *= maxw / tw; wd = [f.getlength(w) for w in ws]; tw = maxw
+    x = cx - tw / 2
+    for j, w, ww in zip(c, ws, wd):
+        if words[j]["s"] <= T < words[j]["e"] + 0.02:
+            d.polygon([(x - 10, cy - 26), (x + ww + 12, cy - 31), (x + ww + 8, cy + 29), (x - 6, cy + 26)], fill=YEL)
+        d.text((x, cy), w, font=f, fill=INK, anchor="lm")
+        x += ww + sp
+
+
+def draw_progress(d, p, x0, x1, y):
+    track = [(x, y + 7 * math.sin(x / 38)) for x in range(x0, x1 + 1, 12)]
+    for i in range(0, len(track) - 1, 2):
+        d.line([track[i], track[i + 1]], fill=(215, 215, 215), width=8)
+    done = [pt for pt in track if pt[0] <= x0 + (x1 - x0) * clamp(p)]
+    if len(done) > 1:
+        wline(d, done, w=10, col=INK, key="foot", amp=1.5)
+    hx, hy = done[-1] if done else track[0]
+    wblob(d, hx, hy - 4, 30, 28, fill=WHITE, w=6, key="fkev", off=(0, 0))
+    for ex in (-10, 10):
+        d.ellipse([hx + ex - 4, hy - 12, hx + ex + 4, hy - 4], fill=INK)
+    d.arc([hx - 10, hy - 6, hx + 10, hy + 10], 20, 160, fill=INK, width=4)
+
+
+def draw_panel(d, ep, line_i, T):
+    """Right-hand panel of a long video: title, chapter card, board, captions, progress."""
+    x0, x1 = PANEL_X0, PANEL_X1
+    cx, pw = (x0 + x1) / 2, x1 - x0
+    wline(d, [(x0 - 18, 30), (x0 - 22, 540), (x0 - 18, 1050)], w=5, col=INK, key="pdiv", amp=2)
+    title = ep.header or ""
+    if title:
+        size = D.fit(title, pw - 20, 58)
+        text(d, cx, 66, title, size)
+        hw = F(size).getlength(title) / 2
+        wline(d, [(cx - hw, 108), (cx + hw, 105)], w=6, col=RED, key="phdr")
+    chapter = board = None; at = -1
+    for l in ep.script_lines[: line_i + 1]:
+        if "chapter" in l: chapter = l["chapter"]
+        if "board" in l: board = l["board"]
+        if "board_at" in l: at = l["board_at"]
+    if chapter:
+        size = D.fit(chapter.upper(), pw - 70, 74, BRUSH)
+        bw = F(size, BRUSH).getlength(chapter.upper()) / 2 + 34
+        d.polygon([(cx - bw, 150), (cx + bw, 142), (cx + bw - 6, 150 + size + 34), (cx - bw + 4, 156 + size + 34)], fill=YEL)
+        text(d, cx, 150 + (size + 34) / 2, chapter.upper(), size, INK, BRUSH)
+    if board:
+        top, bot = 300, 790
+        n = len(board); gap = min(96, (bot - top) / max(1, n))
+        size = min(60, int(gap * 0.62))
+        for k, item in enumerate(board):
+            y = top + gap * (k + 0.5)
+            col = INK if k <= at or at < 0 else (175, 175, 175)
+            if k == at:
+                fw = F(size).getlength(item)
+                d.polygon([(x0 + 40, y - size * 0.62), (x0 + 70 + min(fw, pw - 110), y - size * 0.7),
+                           (x0 + 66 + min(fw, pw - 110), y + size * 0.62), (x0 + 44, y + size * 0.58)], fill=YEL)
+            fsz = size if F(size).getlength(item) <= pw - 110 else D.fit(item, pw - 110, size)
+            text(d, x0 + 56, y, item, fsz, col, anchor="lm")
+            if at >= 0 and k < at:
+                wline(d, [(x0 + 8, y), (x0 + 22, y + 14), (x0 + 42, y - 16)], w=7, col=(40, 160, 60), key=f"pb{k}")
+    d.rectangle([x0 - 4, 830, x1, 975], fill=WHITE)
+    draw_captions_box(d, ep.words, ep.chunks, T, cx, 900, pw - 30, 74)
+    draw_progress(d, T / ep.total, x0 + 30, x1 - 30, 1020)
+    text(d, x1 - 4, 1062, "@squigglesim", 30, (160, 160, 160), anchor="rm")
+
+
 def draw_footer(d, p):
     """Progress squiggle across the bottom (Kevin rides the tip) and the channel handle under it."""
     x0, x1, y = 110, 970, FOOT_Y
@@ -223,6 +314,10 @@ class Episode:
         self.chunks = caption_chunks(self.words)
         self.header = self.script.get("header", "")
         self.hide_header = set(self.script.get("hide_header_on", [self.lines[0]["key"]]))
+        self.long = self.script.get("format") == "long"
+        self.W, self.H = (LW, LH) if self.long else (W, H)
+        self.script_lines = self.script["lines"]
+        self.line_index = {l["key"]: k for k, l in enumerate(self.script_lines)}
 
     def bounds(self, i):
         s = self.lines[i]["start"] - 0.15
@@ -264,6 +359,13 @@ class Episode:
         stage = stage.transform((STAGE_W, STAGE_H), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.BILINEAR, fillcolor=WHITE)
         if flash:
             stage = Image.blend(stage, Image.new("RGB", stage.size, flash[0]), flash[1])
+        if self.long:
+            frame = Image.new("RGB", (LW, LH), WHITE)
+            frame.paste(stage, L_STAGE)
+            d = ImageDraw.Draw(frame)
+            d.rectangle([L_STAGE[0] - 2, L_STAGE[1] - 2, L_STAGE[0] + STAGE_W + 1, L_STAGE[1] + STAGE_H + 1], outline=(230, 230, 230), width=2)
+            draw_panel(d, self, self.line_index.get(line["key"], i), T)
+            return frame
         frame = Image.new("RGB", (W, H), WHITE)
         frame.paste(stage, (0, STAGE_Y))
         d = ImageDraw.Draw(frame)
@@ -277,41 +379,105 @@ class Episode:
         draw_footer(d, T / self.total)
         return frame
 
-    def render(self, out=None):
-        out = out or self.dir / "renders" / "silent.mp4"
+    def render(self, out=None, f0=0, f1=None, events_out=None, quiet=False):
+        out = Path(out or self.dir / "renders" / "silent.mp4")
         out.parent.mkdir(exist_ok=True)
         n = int(self.total * FPS)
-        ff = subprocess.Popen([ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+        f1 = n if f1 is None else min(f1, n)
+        ff = subprocess.Popen([ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{self.W}x{self.H}",
                                "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "veryfast", "-crf", "20",
                                "-pix_fmt", "yuv420p", str(out)], stdin=subprocess.PIPE)
-        for i in range(n):
+        for i in range(f0, f1):
             ff.stdin.write(self.frame(i / FPS).tobytes())
-            if i % 300 == 0:
+            if i % 300 == 0 and not quiet:
                 print(json.dumps({"event": "progress", "frame": i, "of": n}), flush=True)
         ff.stdin.close(); ff.wait()
-        (self.dir / "renders" / "events.json").write_text(json.dumps(self.events, indent=1), encoding="utf-8")
-        print(json.dumps({"event": "done", "file": str(out), "seconds": round(self.total, 2)}), flush=True)
+        (Path(events_out) if events_out else self.dir / "renders" / "events.json").write_text(json.dumps(self.events, indent=1), encoding="utf-8")
+        if not quiet:
+            print(json.dumps({"event": "done", "file": str(out), "seconds": round(self.total, 2)}), flush=True)
+
+    def render_parallel(self, workers):
+        """Split at scene boundaries (so every scene renders whole, in one process), render chunks in parallel, join."""
+        import concurrent.futures as cf
+        n = int(self.total * FPS)
+        cuts = [0] + [int(round((l["start"] - 0.15) * FPS)) for l in self.lines[1:]] + [n]
+        per = n / workers
+        bounds, start = [], 0
+        for c in cuts[1:]:
+            if c - start >= per or c == n:
+                bounds.append((start, c)); start = c
+        tmp = self.dir / "renders" / "_parts"; tmp.mkdir(parents=True, exist_ok=True)
+        jobs = [(str(self.dir), str(tmp / f"p{k:03d}.mp4"), a, b, str(tmp / f"e{k:03d}.json")) for k, (a, b) in enumerate(bounds)]
+        done = 0
+        with cf.ProcessPoolExecutor(max_workers=workers) as ex:
+            for _ in ex.map(_render_part, jobs):
+                done += 1
+                print(json.dumps({"event": "progress", "part": done, "of": len(jobs)}), flush=True)
+        lst = tmp / "list.txt"
+        lst.write_text("".join(f"file '{Path(j[1]).name}'\n" for j in jobs), encoding="utf-8")
+        out = self.dir / "renders" / "silent.mp4"
+        subprocess.run([ffmpeg_exe(), "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy", str(out)], check=True)
+        events = []
+        for j in jobs:
+            events += json.loads(Path(j[4]).read_text(encoding="utf-8"))
+        (self.dir / "renders" / "events.json").write_text(json.dumps(sorted(events, key=lambda e: e["t"]), indent=1), encoding="utf-8")
+        for p in tmp.iterdir():
+            p.unlink()
+        tmp.rmdir()
+        print(json.dumps({"event": "done", "file": str(out), "seconds": round(self.total, 2), "parts": len(jobs)}), flush=True)
+
+    def still(self, T):
+        """One frame at time T without rendering the whole video first: plays only T's scene up to T."""
+        i = 0
+        for k, l in enumerate(self.lines):
+            if T >= l["start"] - 0.15:
+                i = k
+        s0 = self.lines[i]["start"] - 0.15
+        f = max(0, int(s0 * FPS))
+        im = None
+        while f / FPS <= T + 1e-6:
+            im = self.frame(f / FPS); f += 1
+        return im
 
     def sheet(self, marks):
+        tw, th = (640, 360) if self.long else (360, 640)
         out = []
-        n = int(self.total * FPS)
-        for i in range(n):
-            T = i / FPS
-            im = self.frame(T)
-            if any(abs(T - m) < 0.5 / FPS for m in marks):
-                out.append(im.resize((360, 640)))
-            if T > max(marks):
-                break
-        s = Image.new("RGB", (360 * len(out), 640), WHITE)
+        if self.long:   # long videos: play only each mark's own scene
+            out = [self.still(m).resize((tw, th)) for m in sorted(marks)]
+        else:
+            n = int(self.total * FPS)
+            for i in range(n):
+                T = i / FPS
+                im = self.frame(T)
+                if any(abs(T - m) < 0.5 / FPS for m in marks):
+                    out.append(im.resize((tw, th)))
+                if T > max(marks):
+                    break
+        if self.long and len(out) > 3:   # 2 rows
+            cols = (len(out) + 1) // 2
+            s = Image.new("RGB", (tw * cols, th * 2), WHITE)
+            for i, im in enumerate(out):
+                s.paste(im, ((i % cols) * tw, (i // cols) * th))
+            p = self.dir / "renders" / "sheet.png"; p.parent.mkdir(exist_ok=True); s.save(p)
+            print(json.dumps({"event": "sheet", "file": str(p)})); return
+        s = Image.new("RGB", (tw * len(out), th), WHITE)
         for i, im in enumerate(out):
-            s.paste(im, (i * 360, 0))
+            s.paste(im, (i * tw, 0))
         p = self.dir / "renders" / "sheet.png"; p.parent.mkdir(exist_ok=True); s.save(p)
         print(json.dumps({"event": "sheet", "file": str(p)}))
+
+
+def _render_part(job):
+    ep_dir, out, f0, f1, ev = job
+    Episode(ep_dir).render(out, f0, f1, ev, quiet=True)
+    return out
 
 
 if __name__ == "__main__":
     ep = Episode(sys.argv[1])
     if len(sys.argv) > 3 and sys.argv[2] == "--sheet":
         ep.sheet([float(x) for x in sys.argv[3].split(",")])
+    elif len(sys.argv) > 3 and sys.argv[2] == "--workers":
+        ep.render_parallel(max(1, int(sys.argv[3])))
     else:
         ep.render()
