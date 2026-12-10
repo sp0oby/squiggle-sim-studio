@@ -202,7 +202,8 @@ def cmd_publish(ep, now_flag):
     e["stage"] = "scheduled" if (publish_at and not locked) else ("locked_private" if locked else "posted")
     e.setdefault("history", []).append({"t": now, "msg": f"Uploaded to YouTube ({e['stage']}): {url}"})
     epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")
-    if not (ep / "renders" / "thumbnail.jpg").exists():   # every upload gets a thumbnail
+    jpg, pkgf = ep / "renders" / "thumbnail.jpg", ep / "package.json"
+    if not jpg.exists() or (pkgf.exists() and pkgf.stat().st_mtime > jpg.stat().st_mtime):   # missing or made before the headline
         subprocess.run([sys.executable, str(Path(__file__).with_name("thumbnail.py")), str(ep)], capture_output=True)
     tr = set_thumbnail(api, ep, vid)          # best effort: never fails the upload
     if tr["ok"]:

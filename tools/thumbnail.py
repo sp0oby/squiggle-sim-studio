@@ -157,7 +157,7 @@ def make(ep):
     ep = Path(ep).resolve()
     pkg = json.loads((ep / "package.json").read_text(encoding="utf-8")) if (ep / "package.json").exists() else {}
     spec = pkg.get("thumbnail") or {}
-    headline = (spec.get("headline") or pkg.get("title") or ep.name).strip().upper()
+    headline = (spec.get("headline") or pkg.get("title") or ep.name.split("-", 1)[-1].replace("-", " ")).strip().upper()
     D.BOIL = 0
     art = art_from_scene(ep)
     if art is None:
