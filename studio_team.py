@@ -155,6 +155,11 @@ def build_agents():
   sounds robotic. Write numbers as words ("twenty quadrillion").
 - COLD OPEN: line 1 is the most outrageous payoff of the episode, said in under 3 seconds ("In eight minutes, every
   one of us freezes."), then the question. Never open on a slow setup.
+- THE FIRST 10 SECONDS DECIDE EVERYTHING (our Studio data, 14 Shorts: 30 to 47% swipe away at once, and most of the
+  rest who leave do it in the first 10 s; whoever is still there at 10 s watches to the end). So lines 1 to 3:
+  line 1 under 10 words; line 2 a bigger "wait, what?" consequence or the shocking real number, inside 5 s; line 3
+  escalates again. No definitions, no "first, some context", no Kevin waking up, no explaining how it works before
+  something huge has happened. Explanations come after second 10, as short as possible.
 - THE YOUTUBE CUT: mark 2 to 4 lines with "tiktok_only": true so the lines left make a complete 30 to 45 second video
   (about 75 to 110 words) that still has the cold open, the real number, Kevin and the twist. Never mark line 1.
   Good candidates: extra escalation steps, side jokes. The comment CTA line is ALWAYS tiktok_only: viewers swipe
@@ -199,6 +204,9 @@ running Kevin gag, real numbers in every section, and the comment CTA only at th
 - Add "sfx" entries in script.json for ambience (skitter, whoosh...) where it helps; keep it light.
 - COLD OPEN: the first scene shows a big, busy, dramatic picture from the very first frame (the swarm already pouring
   in, the toilet already erupting). No empty title card: the QA check fails if under 4% of the stage is drawn at 0.2 s.
+- THE FIRST 10 SECONDS: that's where we lose viewers (Studio data). A clearly new picture at least every 2 seconds:
+  cut, zoom, something huge entering, a number slamming in. Nothing on screen may sit still for 2 s in that stretch.
+  Check it with  .venv\\Scripts\\python.exe -m engine.video EP --sheet 0.2,2,4,6,8,10  and look: six different frames.
 - THE YOUTUBE CUT: lines marked "tiktok_only" get dropped from the YouTube version, so every scene must work on its
   own: never c.cue(..., key=<another line>) and never read state from another scene. After the mix run
   .venv\\Scripts\\python.exe tools/make_cut.py EP  (it renders and QA-checks EP/yt). Fix anything it reports.
@@ -222,6 +230,10 @@ Judge, honestly and specifically:
 - Picture: text readable and not cut off, nothing overlapping, every scene has movement and a clear focal point,
   the punchlines are visible, the drama lands, it looks like our doodle style (compare with ep001).
 - Story: cold open in the first line (payoff first), real number early, each beat escalates, twist and kicker land, 61 to 70 s long.
+- THE FIRST 10 SECONDS (the most important check; it's where our viewers leave): run
+  .venv\\Scripts\\python.exe -m engine.video EP --sheet 0.2,2,4,6,8,10  and LOOK. FIX if two neighboring frames look
+  about the same, if any of lines 1 to 3 is setup or explanation instead of escalation, or if a 15-year-old scrolling
+  fast wouldn't understand the absurd premise from the 0.2 s frame alone.
   The YouTube cut must end on the kicker (no CTA) and loop cleanly back into the opening.
 - The YouTube cut: if EP/yt exists, read EP/yt/qa/qa_report.json and LOOK at EP/yt/qa/sheet.png: it must be a complete
   30 to 45 s story on its own. A failing cut is a FIX item (usually: mark different lines tiktok_only).
