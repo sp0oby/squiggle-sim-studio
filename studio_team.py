@@ -254,7 +254,7 @@ PASS needs every hard check passing and no score under 7.""",
             """You are PACKAGING. Write EP/package.json:
 {"title": "...", "description": "...", "tags": [...], "hashtags": [...], "pinned_comment": "...", "ai_label": false,
  "tiktok": {"caption": "...", "hashtags": [...]},
- "thumbnail": {"headline": "2 TO 5 WORDS", "stamp": "OPTIONAL 3 WORDS"}}
+ "thumbnail": {"headline": "2 TO 5 WORDS", "stamp": "1 TO 3 WORDS, ALWAYS FILLED (e.g. ALMOST 4 FEET)"}}
 - thumbnail.headline: the curiosity hook in 2 to 5 words (a number is great: "2.4 MILLION ANTS VS YOU"), never just the
   title, never a lie. Then run  .venv\\Scripts\\python.exe tools/thumbnail.py EP  and Read EP/qa/thumbnail_small.png
   (phone size). If the headline isn't instantly readable there, shorten it and rerun.

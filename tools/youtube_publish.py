@@ -237,6 +237,14 @@ def cmd_publish(ep, now_flag):
     if not jpg.exists() or (pkgf.exists() and pkgf.stat().st_mtime > jpg.stat().st_mtime):   # missing or made before the headline
         subprocess.run([sys.executable, str(Path(__file__).with_name("thumbnail.py")), str(ep)], capture_output=True)
     tr = set_thumbnail(api, ep, vid)          # best effort: never fails the upload
+    if tr["ok"] and not long_form:
+        # Shorts: YouTube sometimes swaps a thumbnail set right after processing back to an auto frame (ep015).
+        # Setting it again a couple of minutes later makes it stick.
+        import time
+        time.sleep(150)
+        tr2 = set_thumbnail(api, ep, vid, wait_s=60)
+        if not tr2["ok"]:
+            notes.append("thumbnail (2nd set): " + tr2["msg"])
     if tr["ok"]:
         e["thumbnail_set"] = datetime.datetime.now().isoformat(timespec="seconds")
     else:
