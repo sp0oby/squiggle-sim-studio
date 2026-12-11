@@ -314,6 +314,10 @@ async def api_schedule(request):
 
 async def api_youtube(request):
     b = await request.json() if request.method == "POST" else {}
+    if b.get("setup"):   # one-time playlist + long-video links (tools/channel_setup.py)
+        r = subprocess.run([PY, "tools/channel_setup.py"], cwd=ROOT, capture_output=True, text=True)
+        lines = [json.loads(l) for l in r.stdout.splitlines() if l.startswith("{")]
+        return JSONResponse({"ok": r.returncode == 0, "events": lines, "err": (r.stderr or "")[-400:]})
     if b.get("connect"):
         subprocess.Popen([PY, "tools/youtube_publish.py", "connect"], cwd=ROOT)
         return JSONResponse({"ok": True, "msg": "Your browser will open Google sign-in."})

@@ -529,6 +529,7 @@ async def weekly_pass(a, run_dir, budget):
             src = f" Source Short: episodes/{b[0]}/ ({b[1]:,} views, our best recent one)."
     a.weekly_brief = (f"WEEKLY run (process H). Format: {name.upper()}. {how}{src} Create the folder "
                       f"episodes/wk{num:03d}-<short-slug>/ (2 to 5 lowercase words, hyphens); weekly_format \"{fmt}\"."
+                      + (f" Also set \"source\": \"{b[0]}\" in its episode.json." if src else "")
                       + (f" Owner's note: {a.note}." if a.note else ""))
     resume = a.episode if a.episode.startswith("wk") and (EPISODES / a.episode).is_dir() else ""
     if resume:

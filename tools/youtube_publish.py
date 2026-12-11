@@ -242,6 +242,8 @@ def cmd_publish(ep, now_flag):
     else:
         notes.append("thumbnail: " + tr["msg"])
     epf.write_text(json.dumps(e, indent=2, ensure_ascii=False), encoding="utf-8")
+    if long_form and not locked:   # link the new long video from its source Short (description + comment)
+        subprocess.run([sys.executable, str(Path(__file__).with_name("channel_setup.py"))], capture_output=True)
     say(event="done", id=vid, url=url, stage=e["stage"], locked_private=locked, notes=notes, thumbnail=tr["ok"])
 
 
