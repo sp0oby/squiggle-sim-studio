@@ -42,7 +42,8 @@ DEFAULT_SETTINGS = {"autopilot": False, "auto_reply": False, "reply_cap": 15, "p
 
 DOCS_LINE = ("Project docs: docs/Channel-Bible.md (the format, comedy, fact, visual, audio and variety rules: READ FIRST), "
              "docs/Engine-API.md (how scenes.py works), docs/Idea-Bank.md, docs/What-Works.md (what our viewers respond to), "
-             "and the reference episode episodes/ep001-ants-declared-war/ (script.json + scenes.py).")
+             "and the reference episodes: ep001-ants-declared-war/scenes.py for drawing style, ep014-kevin-jumped-on-mars/script.json "
+             "for how scripts open and end today (ep001's script is the old format: never copy its opening or CTA ending).")
 
 CANON = """
 # What If Studio canon (every agent follows this)
@@ -147,7 +148,9 @@ def build_agents():
 - Every line must make the listener want the next one. Escalate. Deadpan. Concrete and visual.
 - Numbers: spell them for the voice ("two point four million"), round honestly. List every factual claim in "facts"
   with status "unverified" and the source you think confirms it; the Fact Checker verifies.
-- header: lowercase, under 30 characters ("what if ants declared war?"). music: epic (default), tension or none.
+- header: lowercase, under 30 characters ("what if ants declared war?"). music: epic, tension or none: pick what fits the
+  mood and don't use epic three episodes in a row. Never reuse stock lines from earlier scripts ("But then, the twist.").
+  State the twist fact itself.
 - If a word could be mispronounced (live/live, read/read, wind/wind, record), add "say" with a respelling.
 - PACING: the voice pauses only where your punctuation says (period, comma, dash), so punctuate the way you want it
   read. For a comic beat before a punchline, give that line "pause": 0.6 (seconds of silence AFTER it), 1 to 3 times

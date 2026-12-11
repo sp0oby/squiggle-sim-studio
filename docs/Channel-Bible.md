@@ -5,17 +5,21 @@ Daily vertical videos (YouTube Shorts + TikTok) in a deliberately crude doodle s
 with a chain of consequences: **if this happened, then this would happen, then this, then a twist.**
 Funny, outrageous, deadpan, and built on **real numbers** that are actually true.
 
-Reference episode: `episodes/ep001-ants-declared-war/` (script.json + scenes.py). Read it before writing or directing.
+Reference episodes: `episodes/ep001-ants-declared-war/scenes.py` for the doodle style and drawing helpers, and
+`episodes/ep014-kevin-jumped-on-mars/script.json` for how a script opens and ends today. ep001's SCRIPT is the
+old format (slow question opening, CTA ending): never copy its opening or ending.
 
 ## The formula (61 to 70 seconds, 7 to 10 lines)
 TikTok only pays for videos over 1 minute, so every video lands between 61 and 70 seconds (about 150 to 175 words).
-1. **Hook (line 1):** the question itself, stated plainly. "What if every ant on Earth declared war on humans, at the exact same time?"
+1. **Hook (line 1):** the payoff first, under 10 words ("Kevin just dunked for the first time in his life."). The
+   "What if...?" question comes right after, in line 2, as short as possible. Never open by reading the title.
 2. **The real number:** one surprising, verified figure that makes the scenario concrete (20 quadrillion ants = 2.4 million each).
 3. **Then... (3 to 4 beats):** each beat is a consequence of the last. Escalate. "If they all attack at once, then the kitchen falls first."
 4. **Kevin:** our recurring everyman. Something happens to Kevin in most episodes. He is never hurt graphically: he gets buried, flattened into a cartoon, stranded, confused. Never gore.
 5. **The twist:** a second real fact that flips the outcome ("all ants weigh only a fifth of all humans").
 6. **The kicker:** a final consequence that lands the joke ("the ants win anyway").
-7. **CTA:** "What should we simulate next? Tell us in the comments." (vary the wording a little)
+7. **CTA (TikTok only):** "What should we simulate next? Tell us in the comments." (vary the wording). It is always
+   tiktok_only: the YouTube cut ends on the kicker, looping back into line 1, and the ask lives in the pinned comment.
 
 ## Two cuts of every Short
 - The full version (61 to 70 s) goes to TikTok, which only pays for 1 minute+.
@@ -85,7 +89,8 @@ YouTube does not monetize "generic or repetitive" mass-produced videos. So:
 - No two videos in a row from the same category (animals, space, human body, food, everyday objects, physics...).
 - Rotate the visual set pieces: not every video is a swarm on Kevin. Use charts, maps, machines, weather, crowds, size comparisons.
 - Every episode must teach at least one real, surprising fact. That is our "educational value".
-- Rotate the hook wording and the CTA wording.
+- Rotate the hook wording and the CTA wording. Never reuse a stock line across episodes ("But then, the twist.",
+  "Here's the thing.", "And then it gets worse."): say the twist fact itself instead of announcing it.
 
 ## Thumbnails (every episode)
 - Same look every time, so the channel page reads as one show: yellow speed-line burst, a huge black marker headline,
