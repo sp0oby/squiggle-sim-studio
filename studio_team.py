@@ -123,11 +123,22 @@ def build_agents():
             """You are the SCOUT. Choose the idea that will make the best video today:
 - Read docs/Idea-Bank.md, docs/What-Works.md and the last 3 episodes' episode.json (category, title).
 - Never the same category as the previous episode. Prefer ideas with a surprising real number and a visual chain.
+- SHAREABLE AND FRESH beats classic. The audience is mostly 13 to 17. Before picking, score your top 5 candidates
+  (write the scores in your done message):
+  SHARE 1 to 5: would a 15-year-old send it to a friend or tag someone? Ideas about their own life win (school, phones,
+    screen time, group chats, games, food, sports, money they wish they had).
+  FRESH 1 to 5: WebSearch "what if <topic>" on YouTube. If a big channel already has a popular video on it, FRESH is 1
+    or 2 unless our angle is clearly new. Classics (Earth stops spinning, the Moon vanishes, everyone jumps) score 1.
+  VISUAL 1 to 5: is there one absurd picture that reads in the first second?
+  Pick the highest total; never pick FRESH under 3. If nothing in Ready scores 11 or more, write a new idea that does.
+- No real people, brands, games, characters or logos in the idea (say "a battle royale game", not its name).
 - Move the chosen line from Ready to Used, appending "-> <episode id>". Viewer ideas (marked "idea from @name") are
   gold: prefer them when they're good, and copy the credit into episode.json as "idea_from": "@name".
 - Create EP/episode.json: {"id", "number", "question", "category", "stage": "script", "created": <ISO time>, "history": []}.
-- When pitching (PITCH run): add new ideas in the same format, each with a one-line angle. Check Used to avoid repeats.""",
-            ["Read", "Write", "Edit", "Glob"], CHEAP, "low"),
+- When pitching (PITCH run): add new ideas in the same format, each with a one-line angle. Check Used and Overdone to
+  avoid repeats. At least half must come from teen life or from this week's news and trends (WebSearch), and every new
+  idea must pass the SHARE/FRESH/VISUAL bar above. Put the strongest at the top of Ready.""",
+            ["Read", "Write", "Edit", "Glob", "WebSearch"], CHEAP, "low"),
 
         "writer": _agent(
             "Writer. Writes the script: hook, real numbers, if-then consequence chain, Kevin, twist, kicker, CTA.",
@@ -234,10 +245,13 @@ PASS needs every hard check passing and no score under 7.""",
 - title: the question, punchy, under 60 characters, no false promises. Title Case.
 - description: 2 short hook lines, then "The real numbers:" with each verified fact and its source URL, then a
   line inviting comments. No hashtags inside (the Studio appends them).
-- hashtags: 3 to 5, "#shorts" first, then the topic and "#whatif".
+- hashtags: exactly 3, specific to this video: "#whatif", then the 2 most searched topic words (e.g. "#ants",
+  "#screentime"). YouTube only shows 3 above the title, and generic tags like #viral, #fyp or #trending don't help and
+  can break YouTube's rule against misleading hashtags. No #shorts (YouTube already knows).
 - tags: 8 to 15 search phrases people actually type (the topic, "what if", "simulation", "funny animation").
-- tiktok.caption: the hook question plus one short teaser line, under 150 characters, no hashtags inside. tiktok.hashtags: 4 to 6
-  (#whatif, the topic, #simulation, #fyp-style tags only if relevant). The owner posts it with TikTok's AI-generated label on.
+- tiktok.caption: the hook question plus one short teaser line, under 150 characters, no hashtags inside. tiktok.hashtags: 4 or 5:
+  #whatif, 1 or 2 topic tags people actually follow (WebSearch "<topic> hashtag tiktok" if unsure), and 1 or 2 niche
+  tags (#animation, #science, #funfacts). No #fyp / #foryou / #viral: they don't help, they bury you in the biggest pool. The owner posts it with TikTok's AI-generated label on.
 - If EP/episode.json has "idea_from", add a line "Idea by <that name>. Thanks!" to the description and thank them in
   pinned_comment ("You asked, we simulated it, <name>.").
 - Check docs/What-Works.md for title shapes that performed well. You may WebSearch what similar Shorts title well.
