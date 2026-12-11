@@ -22,13 +22,29 @@ def device():
     return "cuda:0" if torch.cuda.is_available() else "cpu"
 
 
+def _ffmpeg_for_pydub():
+    """pydub (used by omnivoice to read audio) can't find ffmpeg on Windows; point it at the bundled one."""
+    try:
+        import imageio_ffmpeg
+        from pydub import AudioSegment
+        AudioSegment.converter = imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        pass
+
+
 def model():
     if "m" not in _M:
+        import os
         import torch
         from omnivoice import OmniVoice
+        os.environ.setdefault("USE_HUB_KERNELS", "0")
+        _ffmpeg_for_pydub()
         dev = device()
-        _M["m"] = OmniVoice.from_pretrained(MODEL_ID, device_map=dev,
-                                            dtype=torch.float16 if dev.startswith("cuda") else torch.float32)
+        kw = dict(device_map=dev, dtype=torch.float16 if dev.startswith("cuda") else torch.float32)
+        try:   # Hub "kernels" speed-ups need Triton, which doesn't exist on Windows: never use them
+            _M["m"] = OmniVoice.from_pretrained(MODEL_ID, use_kernels=False, **kw)
+        except TypeError:
+            _M["m"] = OmniVoice.from_pretrained(MODEL_ID, **kw)
     return _M["m"]
 
 

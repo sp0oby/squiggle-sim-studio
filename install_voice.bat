@@ -12,6 +12,8 @@ if %errorlevel%==0 (
 if errorlevel 1 goto fail
 .venv\Scripts\python.exe -m pip install omnivoice
 if errorlevel 1 goto fail
+REM "kernels" speed-ups need Triton, which does not exist on Windows; without the package nothing tries to load them
+.venv\Scripts\python.exe -m pip uninstall -y kernels >nul 2>&1
 echo.
 echo Making test voices (the first run downloads the voice model, a few minutes)...
 .venv\Scripts\python.exe tools\voice_test.py
