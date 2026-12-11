@@ -28,7 +28,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SECRETS = ROOT / "secrets"
 CLIENT, TOKEN = SECRETS / "youtube_client_secret.json", SECRETS / "youtube_token.json"
 SETTINGS = ROOT / "brand" / "settings.json"
-SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl"]
+ANALYTICS_SCOPE = "https://www.googleapis.com/auth/yt-analytics.readonly"
+SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.force-ssl",
+          ANALYTICS_SCOPE]   # asked for on (re)connect; an older token without analytics keeps working for uploads
 
 
 def say(**kw):
@@ -45,13 +47,13 @@ def settings():
 def creds(interactive=False):
     from google.auth.transport.requests import Request
     from google.oauth2.credentials import Credentials
-    c = Credentials.from_authorized_user_file(str(TOKEN), SCOPES) if TOKEN.exists() else None
+    c = Credentials.from_authorized_user_file(str(TOKEN)) if TOKEN.exists() else None   # the token's own scopes
     if c and c.expired and c.refresh_token:
         try:
             c.refresh(Request()); TOKEN.write_text(c.to_json(), encoding="utf-8")
         except Exception:
             c = None
-    if (not c or not c.valid) and interactive:
+    if interactive and (not c or not c.valid or not has_analytics(c)):   # (re)connect also adds the analytics permission
         from google_auth_oauthlib.flow import InstalledAppFlow
         flow = InstalledAppFlow.from_client_secrets_file(str(CLIENT), SCOPES)
         c = flow.run_local_server(port=0, prompt="consent", access_type="offline",
@@ -66,6 +68,34 @@ def yt(c):
     return build("youtube", "v3", credentials=c, cache_discovery=False)
 
 
+def has_analytics(c):
+    return ANALYTICS_SCOPE in (getattr(c, "scopes", None) or [])
+
+
+def analytics_rows(c, vids):
+    """Watch-time numbers per video from the YouTube Analytics API: {video_id: {...}}. Empty without the scope."""
+    if not vids or not has_analytics(c):
+        return {}
+    from googleapiclient.discovery import build
+    ya = build("youtubeAnalytics", "v2", credentials=c, cache_discovery=False)
+    end = datetime.date.today().isoformat()
+    out = {}
+    for metrics in ("views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained",
+                    "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,shares,subscribersGained"):
+        try:
+            for i in range(0, len(vids), 50):
+                r = ya.reports().query(ids="channel==MINE", startDate="2020-01-01", endDate=end, metrics=metrics,
+                                       dimensions="video", filters="video==" + ",".join(vids[i:i + 50])).execute()
+                cols = [h["name"] for h in r.get("columnHeaders", [])]
+                for row in r.get("rows", []):
+                    d = dict(zip(cols, row)); out[d.pop("video")] = d
+            return out
+        except Exception as err:   # engagedViews isn't available everywhere: retry without it
+            last = err
+    say(event="warning", msg=f"analytics query failed: {str(last)[:200]}")
+    return out
+
+
 def cmd_status():
     out = {"client_secret": CLIENT.exists(), "connected": False, "channel": None}
     if CLIENT.exists() and TOKEN.exists():
@@ -73,7 +103,8 @@ def cmd_status():
             c = creds()
             if c:
                 it = (yt(c).channels().list(part="snippet", mine=True).execute().get("items") or [{}])[0]
-                out.update(connected=True, channel={"id": it.get("id"), "title": it.get("snippet", {}).get("title")})
+                out.update(connected=True, analytics=has_analytics(c),
+                           channel={"id": it.get("id"), "title": it.get("snippet", {}).get("title")})
         except Exception as e:
             out["error"] = str(e)[:300]
     say(**out)
@@ -277,6 +308,12 @@ def cmd_stats():
         say(event="error", msg="YouTube isn't connected."); sys.exit(1)
     api = yt(c)
     rows = []
+    vids = []
+    for epf in sorted((ROOT / "episodes").glob("*/episode.json")):
+        v = (json.loads(epf.read_text(encoding="utf-8")).get("youtube") or {}).get("id")
+        if v:
+            vids.append(v)
+    an = analytics_rows(c, vids)
     for epf in sorted((ROOT / "episodes").glob("*/episode.json")):
         e = json.loads(epf.read_text(encoding="utf-8"))
         vid = (e.get("youtube") or {}).get("id")
@@ -289,6 +326,13 @@ def cmd_stats():
         stat = {k: int(s.get(k, 0)) for k in ("viewCount", "likeCount", "commentCount")}
         stat["privacy"] = items[0]["status"].get("privacyStatus")
         stat["checked"] = datetime.datetime.now().isoformat(timespec="seconds")
+        a = an.get(vid)
+        if a:
+            stat["avg_view_seconds"] = round(float(a.get("averageViewDuration", 0)), 1)
+            stat["avg_percent_viewed"] = round(float(a.get("averageViewPercentage", 0)), 1)
+            stat["shares"] = int(a.get("shares", 0)); stat["subs_gained"] = int(a.get("subscribersGained", 0))
+            if a.get("views") and a.get("engagedViews") is not None:   # Shorts: share of views that didn't swipe away
+                stat["stayed_percent"] = round(100.0 * float(a["engagedViews"]) / float(a["views"]), 1)
         e["stats"] = stat
         if stat["privacy"] == "public" and e.get("stage") in ("scheduled", "locked_private"):
             e["stage"] = "posted"
@@ -297,7 +341,8 @@ def cmd_stats():
     with open(ROOT / "brand" / "stats_history.jsonl", "a", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r) + "\n")
-    say(event="stats", videos=len(rows), rows=rows)
+    say(event="stats", videos=len(rows), rows=rows, analytics=bool(an),
+        note=None if has_analytics(c) else "No watch-time data: reconnect YouTube in the Studio to allow analytics.")
 
 
 def main():

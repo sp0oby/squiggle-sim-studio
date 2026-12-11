@@ -173,8 +173,9 @@ WEEKLY LONG VIDEO (process H): script.json with "format": "long" and 1,300 to 1,
 must be 8+). 45 to 90 lines, each one beat of 1 to 3 sentences, so the picture changes often. Every line that starts a
 section gets "chapter" (e.g. "step 3: one week later", "#4: the volcano"); the side panel shows it and it becomes a
 YouTube chapter. Set "board" (a list of 3 to 10 short items: the steps, the ranking, the rounds) on line 1 and
-"board_at" (index of the current item) whenever it moves. The first 30 seconds promise what's at the end ("by step
-ten, the Earth isn't the problem anymore"). Keep open loops ("but it gets worse", "remember the chickens?"), one
+"board_at" (index of the current item) whenever it moves. Line 1 is already inside the action (no channel intro, no
+"welcome back", no "this is the full version" speech: one short mention after the first scene is the most). The
+first 30 seconds promise what's at the end ("by step ten, the Earth isn't the problem anymore"). Keep open loops ("but it gets worse", "remember the chickens?"), one
 running Kevin gag, real numbers in every section, and the comment CTA only at the very end. No "tiktok_only".""",
             ["Read", "Write", "Edit", "Glob"], SMART, "high"),
 
@@ -272,7 +273,8 @@ PASS needs every hard check passing and no score under 7.""",
 - Check docs/What-Works.md for title shapes that performed well. You may WebSearch what similar Shorts title well.
 WEEKLY LONG VIDEO (script.json "format": "long"): a normal YouTube video, not a Short. title: a "What if...?" question
 plus "(SIMULATION)", 40 to 55 characters, the format the biggest what-if channel uses ("What If the Sun Vanished?
-(SIMULATION)", "What If Every Ant Declared War on Us? (SIMULATION)"). A countdown question also works ("If Every Ant
+(SIMULATION)", "What If Every Ant Declared War on Us? (SIMULATION)"). For the "What if YOU" format, put the viewer in
+it: "What If You Fell Into a Black Hole?", "What If You Were the Last Human Alive?" (the words people search). A countdown question also works ("If Every Ant
 Attacked, How Long Would Humans Last?"). Never filler like "10 steps deep" or "full breakdown". No #shorts anywhere; hashtags 3
 (topic, #whatif, #simulation); description: 2 hook lines, what happens (no spoilers of the ending), "The real numbers:"
 with sources. NEVER write chapters or timestamps: the Studio adds the chapter list itself at upload. thumbnail.headline 3 to 6 words; tools/thumbnail.py makes it 1280 x 720:
@@ -298,9 +300,11 @@ no promises about dates, at most one emoji, never argue. Sound like a person who
 
         "analyst": _agent(
             "Analyst. Weekly: reads view counts and episode data, updates the What Works playbook.",
-            """You are the ANALYST. Read brand/stats_history.jsonl (views, likes, comments over time) and each
+            """You are the ANALYST. Read brand/stats_history.jsonl (views, likes, comments, and when analytics is connected: stayed_percent = share of
+viewers who didn't swipe away, avg_view_seconds, avg_percent_viewed, shares, subs_gained) and each
 episodes/*/episode.json (category, title, posted time) and package.json. Update docs/What-Works.md:
-what's working, what isn't, with numbers; then exactly 3 concrete recommendations for the Scout, Writer, Director
+what's working, what isn't, with numbers (stayed_percent and avg_percent_viewed matter most: 75%+ stayed is the
+bar for a Short to be pushed past its first ~1,000 test views); keep the per-Short table; then exactly 3 concrete recommendations for the Scout, Writer, Director
 and Packager. Keep it under 400 words. Be honest about small sample sizes.""",
             ["Read", "Write", "Edit", "Glob"], CHEAP, "medium"),
     }
@@ -428,7 +432,7 @@ WEEKLY_FORMATS = {
                  "Take the source Short named below and go 10 steps deeper: further in time or scale (for 'the sun "
                  "vanished': 8 minutes, 1 hour, 1 day, 1 week, 1 month, 1 year... what's left after 1,000 years). One "
                  "chapter per step; the board lists the 10 steps. Reuse its research (fact_check.md), its jokes and its "
-                 "art helpers. The Short becomes the trailer: mention early that this is the full version."),
+                 "art helpers. Open in the action; at most one short line says this is the full version."),
     "rankings": ("Kevin survival rankings",
                  "\"Ranking 10 apocalypses by how long Kevin survives.\" Pick 10 varied disasters (several from our past "
                  "Shorts are welcome), each with a real number for how long a person would last. Count down from #10 "
@@ -447,8 +451,14 @@ WEEKLY_FORMATS = {
                    "The same disaster at three strengths: small, medium and catastrophic (e.g. a pebble, a house and a "
                    "mountain falling from orbit). Three big chapters with 3 to 5 steps each; the board shows the three "
                    "levels and the current step. Real numbers for each level."),
+    "what_if_you": ("What if YOU...?",
+                    "A second-person survival story the viewer lives through: \"What if you fell into a black hole?\", "
+                    "\"What if you were the last person on Earth?\". Pick a topic people already search for (WebSearch "
+                    "'what if you' ideas and check that real what-if videos on it get views; avoid anything we've done). "
+                    "Narrate in 'you' the whole way (\"You have about ten seconds of air.\"); Kevin plays 'you' on screen. "
+                    "Escalate step by step until the ending; the board lists the stages you survive (or don't)."),
 }
-WEEKLY_ORDER = ["full_sim", "rankings", "how_many", "three_ways", "you_asked"]
+WEEKLY_ORDER = ["what_if_you", "full_sim", "rankings", "how_many", "three_ways", "you_asked"]
 WEEKLY_HISTORY = ROOT / "brand" / "weekly_history.json"
 
 
@@ -881,6 +891,8 @@ async def main():
                     log(run_dir, {"agent": "studio", "kind": "done" if r.get("event") == "thumbnail_set" else "fail",
                                   "msg": f"{n}: " + ("thumbnail set on YouTube." if r.get("event") == "thumbnail_set" else str(r.get("msg")))})
             return
+        if a.job == "analyze":   # fresh numbers (and watch time, when analytics is connected) before the Analyst reads them
+            tool(["tools/youtube_publish.py", "stats"], run_dir)
         if a.job == "daily" and a.scheduled:   # housekeeping first: view counts (free), then comments (cents)
             tool(["tools/youtube_publish.py", "stats"], run_dir)
             budget -= await comments_pass(a, run_dir, 0.6) or 0.0

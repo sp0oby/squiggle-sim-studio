@@ -197,7 +197,7 @@ pre { white-space: pre-wrap; font-family: Hand; font-size: 17px; background: #ff
       <h2>idea bank <span class="hand" id="ideaCount"></span></h2>
       <ul class="ideas" id="ideas"></ul>
       <div class="add"><input id="newIdea" placeholder="What if... (add your own)"><button class="btn small" onclick="addIdea()">add</button></div>
-      <div class="actions"><select id="wkFmt" title="which weekly format"><option value="">next weekly format</option><option value="full_sim">the full simulation</option><option value="rankings">Kevin survival rankings</option><option value="you_asked">you asked, we simulated</option><option value="how_many">how many would it take?</option><option value="three_ways">one what-if, three ways</option></select><button class="btn small" onclick="if(confirm('Make a long video now? It uses up to $' + (S.settings.weekly_cap ?? 20) + ' of AI and takes a few hours.')) start('weekly',{theme:$('#wkFmt').value})">make a long video (AI)</button><button class="btn small" onclick="start('pitch')">refill ideas (AI)</button><button class="btn small" onclick="start('thumbs')">thumbnails for old videos (AI)</button><button class="btn small" onclick="start('analyze')">analyze views (AI)</button></div>
+      <div class="actions"><select id="wkFmt" title="which weekly format"><option value="">next weekly format</option><option value="what_if_you">what if YOU...?</option><option value="full_sim">the full simulation</option><option value="rankings">Kevin survival rankings</option><option value="you_asked">you asked, we simulated</option><option value="how_many">how many would it take?</option><option value="three_ways">one what-if, three ways</option></select><button class="btn small" onclick="if(confirm('Make a long video now? It uses up to $' + (S.settings.weekly_cap ?? 20) + ' of AI and takes a few hours.')) start('weekly',{theme:$('#wkFmt').value})">make a long video (AI)</button><button class="btn small" onclick="start('pitch')">refill ideas (AI)</button><button class="btn small" onclick="start('thumbs')">thumbnails for old videos (AI)</button><button class="btn small" onclick="start('analyze')">analyze views (AI)</button></div>
     </section>
   </div>
   <section class="sketch tilt-l shadow" style="margin-top:26px">
@@ -282,7 +282,7 @@ function render() {
   const sc = S.schedule;
   $("#sched").innerHTML = sc.installed ? `daily at <b>${esc(st.daily_time)}</b>${st.paused ? " · paused" : ""}` : `daily run: <b>not installed</b>`;
   const y = S.youtube || {};
-  $("#yt").innerHTML = y.connected ? `youtube: <b>${esc((y.channel || {}).title || "connected")}</b>` : (y.client_secret === false ? `youtube: <b>key file missing</b>` : `youtube: <b>connect</b>`);
+  $("#yt").innerHTML = y.connected ? `youtube: <b>${esc((y.channel || {}).title || "connected")}</b>${y.analytics === false ? " <b style=\"color:#c0392b\">(click to allow analytics)</b>" : ""}` : (y.client_secret === false ? `youtube: <b>key file missing</b>` : `youtube: <b>connect</b>`);
   $("#yt").title = y.connected ? "Connected. Click to re-check." : "Click to sign in to YouTube and pick the Squiggle Sim channel";
   $("#spend").innerHTML = `AI <b>$${S.spend.today.toFixed(2)}</b> today · $${S.spend.week.toFixed(2)} week`;
 
@@ -401,7 +401,7 @@ async function epAction(id, action) {
 }
 async function ytClick() {
   const y = (S && S.youtube) || {};
-  if (y.connected) { toast("Checking YouTube..."); await api("/api/youtube"); return refresh(); }
+  if (y.connected && y.analytics !== false) { toast("Checking YouTube..."); await api("/api/youtube"); return refresh(); }
   if (y.client_secret === false) return toast("secrets\\youtube_client_secret.json is missing. See docs/YouTube-Connect.md.");
   connectYT();
 }
