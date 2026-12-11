@@ -84,19 +84,44 @@ def _words_aligned(lines, wav_path):
             out.append({"w": w, "s": round(time_at(dc[i]), 3), "e": round(time_at(dc[i + 1]), 3), "key": ln["key"]})
     return out
 
+def _voice_engine():
+    """brand/settings.json "voice": {"engine": "omnivoice"} switches the narrator; Kokoro (am_michael) otherwise,
+    or when OmniVoice isn't installed yet."""
+    try:
+        v = json.loads((ROOT / "brand" / "settings.json").read_text(encoding="utf-8")).get("voice") or {}
+    except Exception:
+        v = {}
+    if v.get("engine") == "omnivoice":
+        try:
+            import omnivoice  # noqa: F401
+            return "omnivoice"
+        except Exception:
+            print(json.dumps({"event": "warning", "msg": "voice engine is omnivoice but it isn't installed: using Kokoro"}), flush=True)
+    return "kokoro"
+
+
 LINE_GAP = 0.28   # silence between lines (tools/make_cut.py uses the same); a line can ask for more with "pause"
 
 
 def make_voice(ep_dir):
     ep_dir = Path(ep_dir)
     sc = json.loads((ep_dir / "script.json").read_text(encoding="utf-8"))
-    k = _kokoro()
-    voice, speed = sc.get("voice", "am_michael"), float(sc.get("speed", 1.12))
+    engine = _voice_engine()
+    if engine == "omnivoice":
+        from engine.tts_omnivoice import Narrator
+        nar = Narrator()
+        speak = lambda txt: nar.say(txt, SR)
+    else:
+        k = _kokoro()
+        voice, speed = sc.get("voice", "am_michael"), float(sc.get("speed", 1.12))
+        def speak(txt):
+            s, sr = k.create(txt, voice=voice, speed=speed, lang="en-us")
+            assert sr == SR
+            return s
     parts, lines, t = [], [], 0.0
     for ln in sc["lines"]:
         gap = np.zeros(int(float(ln.get("pause", LINE_GAP)) * SR), np.float32)
-        s, sr = k.create(ln.get("say") or ln["text"], voice=voice, speed=speed, lang="en-us")
-        assert sr == SR
+        s = speak(ln.get("say") or ln["text"])
         s = s.astype(np.float32); dur = len(s) / SR
         lines.append({"key": ln["key"], "text": ln["text"], "start": round(t, 3), "end": round(t + dur, 3)})
         parts += [s, gap]; t += dur + len(gap) / SR
@@ -109,7 +134,7 @@ def make_voice(ep_dir):
         words = [w for ln in lines for w in _words_proportional(ln["text"], ln["key"], ln["start"], ln["end"])]
     tl = {"lines": lines, "words": words, "total": round(t, 3), "timing": method}
     (ep_dir / "audio" / "timeline.json").write_text(json.dumps(tl, indent=1), encoding="utf-8")
-    print(json.dumps({"event": "voice", "seconds": round(t, 2), "timing": method}), flush=True)
+    print(json.dumps({"event": "voice", "engine": engine, "seconds": round(t, 2), "timing": method}), flush=True)
 
 
 # ================================================================== SYNTH HELPERS
