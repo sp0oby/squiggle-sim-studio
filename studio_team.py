@@ -608,8 +608,10 @@ def render_only(a, run_dir):
     epd = EPISODES / a.episode; rel = f"episodes/{a.episode}"
     sc = read_json(epd / "script.json", {}) or {}
     voice = epd / "audio" / "voice.wav"
-    if not voice.exists() or (epd / "script.json").stat().st_mtime > voice.stat().st_mtime:
-        log(run_dir, {"agent": "studio", "kind": "work", "msg": "The script changed: making the voice again..."})
+    ref = ROOT / "brand" / "voice" / "ref.wav"   # a newly picked narrator counts as a change too
+    newer = max([(epd / "script.json").stat().st_mtime] + ([ref.stat().st_mtime] if ref.exists() else []))
+    if not voice.exists() or newer > voice.stat().st_mtime:
+        log(run_dir, {"agent": "studio", "kind": "work", "msg": "The script or the narrator changed: making the voice again..."})
         r = tool(["-m", "engine.audio", "voice", rel], run_dir)
         if r.get("event") == "error":
             log(run_dir, {"agent": "studio", "kind": "fail", "msg": f"Voice failed: {str(r.get('msg'))[:300]}"}); return

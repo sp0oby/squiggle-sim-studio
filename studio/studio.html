@@ -431,6 +431,7 @@ async function openEp(id) {
   const post = e.stage === "ready" && r.video && !yt.id ? `<div class="decide" style="background:#e9f7e4">
       <h3>ready to post</h3><p>It passed the critic and every check.</p>
       <div class="actions"><button class="btn red" onclick="hide('epModal');epAction('${id}','publish_now')">publish now</button><button class="btn" onclick="hide('epModal');epAction('${id}','schedule')">schedule (${whenLabel()})</button></div>
+      <p class="muted" style="margin:8px 0">Changed something (voice, script, scenes)? <button class="btn small" ${S.running ? "disabled" : ""} onclick="hide('epModal');start('render',{episode:'${id}'})">re-render (no AI)</button></p>
     </div>` : "";
   const recentShorts = S.episodes.filter(x => !x.long && (x.youtube || {}).id).slice(0, 7);
   const linkBox = s.format === "long" && yt.id ? `<div class="decide" style="background:#eef3ff">
