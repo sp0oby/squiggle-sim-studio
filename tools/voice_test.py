@@ -70,8 +70,12 @@ def make_tests(speed):
 
 
 def pick(n):
+    """n = 0 clones the current Kokoro voice (Michael's sound, OmniVoice's phrasing); 1+ = a designed voice."""
     idx = json.loads((OUT / "index.json").read_text(encoding="utf-8"))
-    v = next(x for x in idx["voices"] if x["n"] == n)
+    if n == 0:
+        v = {"file": "00_kokoro_michael_current.wav", "instruct": "clone of Kokoro am_michael", "seed": None}
+    else:
+        v = next(x for x in idx["voices"] if x["n"] == n)
     vd = ROOT / "brand" / "voice"
     shutil.copy(OUT / v["file"], vd / "ref.wav")
     (vd / "ref.txt").write_text(idx["text"], encoding="utf-8")
@@ -80,6 +84,21 @@ def pick(n):
                    "speed": idx.get("speed")}
     save_settings(st)
     print(json.dumps({"event": "picked", **st["voice"]}), flush=True)
+    preview(idx["text"])
+
+
+def preview(text):
+    """Read the test lines the way a real episode does (one line at a time, same gaps) with the picked narrator."""
+    import re
+    from engine.audio import LINE_GAP, SR
+    from engine.tts_omnivoice import Narrator
+    nar = Narrator()
+    parts = []
+    for line in [x for x in re.split(r"(?<=[.?!])\s+", text) if x.strip()]:
+        parts += [nar.say(line, SR), np.zeros(int(LINE_GAP * SR), np.float32)]
+    out = OUT / "PREVIEW_picked_voice_like_a_real_episode.wav"
+    sf.write(out, np.concatenate(parts), SR)
+    print(json.dumps({"event": "preview", "file": str(out)}), flush=True)
 
 
 def back_to_kokoro():
@@ -97,7 +116,7 @@ if __name__ == "__main__":
     a = ap.parse_args()
     if a.kokoro:
         back_to_kokoro()
-    elif a.pick:
+    elif a.pick is not None:
         pick(a.pick)
     else:
         make_tests(a.speed)
