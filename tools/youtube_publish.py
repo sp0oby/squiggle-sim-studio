@@ -191,7 +191,7 @@ def cmd_publish(ep, now_flag):
         chapters = youtube_chapters(ep, sc)
         if chapters:
             desc = desc.rstrip() + "\n\nChapters:\n" + chapters
-    site = st.get("website", "https://squigglesim.xyz")
+    site = st.get("website", "https://www.squigglesim.xyz")
     if site and site not in desc:   # every video links back to the website (traffic + search)
         desc = desc.rstrip() + f"\n\nMore simulations, the what-if machine and merch: {site}"
     if pkg.get("hashtags"):

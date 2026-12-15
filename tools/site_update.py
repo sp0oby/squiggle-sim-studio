@@ -2,9 +2,11 @@
 
 After every upload, youtube_publish.py runs this. It:
   1. downloads the website's data file, page and build script from GitHub,
-  2. adds every uploaded episode the site doesn't list yet (thumbnail, title, date, short description),
-  3. runs the site's build.py (episode cards, structured data, sitemap),
-  4. commits the changed files to GitHub in one commit. Vercel sees the push and redeploys.
+  2. adds every uploaded episode the site doesn't list yet (thumbnail, title, date, short description,
+     the narration, the fact sources and, for full simulations, the chapters),
+  3. runs the site's build.py (episode cards, one page per episode, structured data, video sitemap),
+  4. commits the changed files to GitHub in one commit. Vercel sees the push and redeploys,
+  5. tells Bing, Yandex and other IndexNow search engines about the new pages (Google reads the sitemap).
 
 Uses the GitHub API, so this PC needs no git. One-time setup: a fine-grained GitHub token with
 "Contents: Read and write" on the website repo, saved as secrets/github_token.txt.
@@ -91,6 +93,42 @@ def short_desc(ep_dir, title):
     return first
 
 
+def script_bits(ep_dir):
+    """Narration lines, fact sources and chapters from script.json, for the episode's own page."""
+    p = ep_dir / "script.json"
+    if not p.exists():
+        return {}
+    sc = json.loads(p.read_text(encoding="utf-8"))
+    out = {"story": [ln["text"] for ln in sc.get("lines", []) if ln.get("text")]}
+    seen = []
+    for f in sc.get("facts", []):
+        u = (f.get("source") or "").strip()
+        if u.startswith("http") and "youtube.com" not in u and "youtu.be" not in u and u not in seen:
+            seen.append(u)
+    out["sources"] = seen[:12]
+    ch = [ln["chapter"] for ln in sc.get("lines", []) if ln.get("chapter")]
+    if ch:
+        out["chapters"] = ch
+    return out
+
+
+def ping_indexnow(site, key, urls):
+    if not key or not urls:
+        return
+    host = site.split("//", 1)[-1].split("/")[0]
+    body = json.dumps({"host": host, "key": key, "keyLocation": f"{site}/{key}.txt", "urlList": urls}).encode()
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow", data=body,
+                               headers={"Content-Type": "application/json; charset=utf-8"}), timeout=20)
+        say(event="indexnow", sent=len(urls))
+    except Exception as ex:   # never fail the upload over this
+        say(event="indexnow_skip", msg=str(ex)[:200])
+
+
+def page_url(site, title):
+    return f"{site}/what-if/{slug(title)}"
+
+
 def thumb_webp(ep_dir, size):
     from PIL import Image
     src = ep_dir / "renders" / "thumbnail.jpg"
@@ -128,7 +166,8 @@ def main():
         if not img:
             continue
         rel = f"img/{slug(title)}.webp" if long_form else f"img/eps/{slug(title)}.webp"
-        entry = {"id": y["id"], "title": title, "date": when(y), "description": short_desc(ef.parent, title), "thumb": rel}
+        entry = {"id": y["id"], "title": title, "date": when(y), "description": short_desc(ef.parent, title), "thumb": rel,
+                 **script_bits(ef.parent)}
         if long_form:
             tl = ef.parent / "audio" / "timeline.json"
             if tl.exists():
@@ -154,13 +193,22 @@ def main():
         r = subprocess.run([sys.executable, str(t / "build.py")], capture_output=True, text=True, cwd=t)
         if r.returncode != 0:
             say(event="error", msg="build.py failed", detail=r.stderr[-600:]); sys.exit(1)
-        for name in ("index.html", "sitemap.xml", "robots.txt", "site.webmanifest", "data/episodes.json"):
-            new_files[f"{wdir}/{name}"] = (t / name).read_bytes()
+        for f in sorted(t.rglob("*")):   # everything build.py made: home page, episode pages, sitemap, 404, ...
+            if f.is_file() and f.name != "build.py" and "__pycache__" not in f.parts:
+                new_files[f"{wdir}/{f.relative_to(t).as_posix()}"] = f.read_bytes()
 
     if a.dry:
         say(event="dry_run", would_add=added, files=sorted(new_files)); return
     sha = gh.commit(new_files, "Website: add " + ", ".join(added) + "\n\n(automatic, from the Squiggle Sim studio)")
     say(event="site_updated", added=added, commit=sha[:7])
+    site = data["site"].rstrip("/")
+    now = datetime.datetime.now(datetime.timezone.utc)
+    fresh = [page_url(site, e["title"]) for e in data["episodes"] + data.get("long", [])
+             if e["title"] in added and datetime.datetime.fromisoformat(e["date"]) <= now]
+    if fresh:
+        import time
+        time.sleep(90)   # give Vercel time to deploy before the search engines come looking
+        ping_indexnow(site, data.get("indexnow_key"), [site + "/"] + fresh)
 
 
 if __name__ == "__main__":
