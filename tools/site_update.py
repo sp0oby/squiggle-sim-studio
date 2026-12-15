@@ -108,7 +108,7 @@ def main():
     a = ap.parse_args()
     st = settings()
     repo, branch, wdir = st.get("website_repo", "sp0oby/squiggle-sim-studio"), st.get("website_branch", "main"), st.get("website_dir", "website")
-    if not TOKEN_FILE.exists():
+    if not TOKEN_FILE.exists() or not TOKEN_FILE.read_text(encoding="utf-8").strip():
         say(event="skip", msg="No GitHub token yet (secrets/github_token.txt), so the website wasn't updated."); return
     gh = GitHub(repo, branch, TOKEN_FILE.read_text(encoding="utf-8").strip())
 
