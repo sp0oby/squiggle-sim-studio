@@ -1,5 +1,5 @@
 {
- "site": "https://squigglesim.xyz",
+ "site": "https://www.squigglesim.xyz",
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
@@ -8,7 +8,25 @@
    "title": "What If Every Gift Opened at Once?",
    "date": "2026-12-15T12:12:32-05:00",
    "description": "Christmas morning just lasted one second. What if every gift on Earth was opened at the same moment?",
-   "thumb": "img/eps/what-if-every-gift-opened-at-once.webp"
+   "thumb": "img/eps/what-if-every-gift-opened-at-once.webp",
+   "story": [
+    "Christmas morning just lasted one second.",
+    "What if every gift got unwrapped at once? Britain alone throws out enough wrapping paper to circle the planet nine times.",
+    "That's one country. Over two billion people celebrate Christmas. For one second, the sky is mostly wrapping paper.",
+    "Americans already make about twenty-five million tons of trash between Thanksgiving and New Year's, a quarter more than usual. Every garbage truck in the country just called in sick.",
+    "Kevin waited all December for one present. He opened it in one second. It was batteries.",
+    "Meanwhile, the new robots, drones and race cars lie on the floor, silent. Batteries not included.",
+    "Americans buy up to forty percent of their batteries in the last three months of the year, and on Christmas Day, the big stores are closed.",
+    "Now Kevin owns the only batteries on the block, and kids are offering their whole Christmas for them. Not bad, for a Christmas morning that lasted one second."
+   ],
+   "sources": [
+    "https://packagingscotland.com/2014/12/tis-the-season-to-be-wasteful-britain-throws-out-around-227000-miles-of-wrapping-paper/",
+    "https://en.wikipedia.org/wiki/Circumference_of_Earth",
+    "https://www.pewresearch.org/religion/2025/06/09/how-the-global-religious-landscape-changed-from-2010-to-2020/",
+    "https://www.audubon.org/news/tip-holiday-greenness",
+    "https://thrivemarket.com/blog/staggering-statistic-its-the-most-wonderful-time-of-the-year-for-batteries",
+    "https://fortune.com/2025/12/22/stores-open-and-closed-christmas-day-2025/"
+   ]
   },
   {
    "n": 18,
@@ -16,7 +34,28 @@
    "title": "What If Everyone Farted At Once?",
    "date": "2026-12-14T13:49:50-05:00",
    "description": "All 8 billion of us let one go in the same second. The twist: the real gas giant on Earth isn't us.",
-   "thumb": "img/eps/what-if-everyone-farted-at-once.webp"
+   "thumb": "img/eps/what-if-everyone-farted-at-once.webp",
+   "story": [
+    "All of Earth just farted at the same second.",
+    "What if eight billion people let one go together? Over a hundred Olympic pools of gas, in one second.",
+    "Normally, humanity needs an hour and forty minutes for that many farts. We each do about fourteen a day.",
+    "Eight billion people blamed the person next to them, and for once, every single one of them was right.",
+    "Kevin was in a packed elevator. For the first time in his life, nobody looked at Kevin.",
+    "The smelly part is under one percent of it, but your nose catches it at half a part per billion. A quarter teaspoon in an Olympic pool.",
+    "Dogs smell at least ten thousand times better than you. Every dog on Earth just had the best second of its life.",
+    "But the cows aren't impressed. Every day, the world's cattle make hundreds of times more gas, and about ninety percent comes out the front.",
+    "So Earth's real gas giant is a burping cow, and it didn't even flinch when all of Earth just farted at the same second.",
+    "What should Kevin's elevator survive next? Tell us in the comments, and whatever happens, blame the cow."
+   ],
+   "sources": [
+    "https://www.niddk.nih.gov/health-information/digestive-diseases/gas-digestive-tract/symptoms-causes",
+    "https://pubmed.ncbi.nlm.nih.gov/1648028/",
+    "https://en.wikipedia.org/wiki/Flatulence",
+    "https://en.wikipedia.org/wiki/Hydrogen_sulfide",
+    "https://www.pbs.org/wgbh/nova/article/dogs-sense-of-smell/",
+    "https://beef.unl.edu/understanding-and-mitigating-methane-emissions-cattle",
+    "https://fieldreport.caes.uga.edu/publications/B1453/"
+   ]
   },
   {
    "n": 17,
@@ -24,7 +63,27 @@
    "title": "What If Every Tap Poured Energy Drink?",
    "date": "2026-12-13T13:17:17-05:00",
    "description": "What if every tap on Earth poured energy drink for one day? Bees, sewer rats and a very sticky Kevin.",
-   "thumb": "img/eps/what-if-every-tap-poured-energy-drink.webp"
+   "thumb": "img/eps/what-if-every-tap-poured-energy-drink.webp",
+   "story": [
+    "Kevin just showered in two hundred cups of coffee.",
+    "What if every tap on Earth poured energy drink? About four trillion cans, in a single day.",
+    "Kevin's shower also dumped fifteen pounds of sugar on him. He isn't clean. He's glazed.",
+    "Each toilet flush sends about twenty-four cans down the drain. Somewhere, a sewer rat hasn't blinked since breakfast.",
+    "A small can has about eighty milligrams of caffeine, so five glasses of tap water max out an adult's whole day. And the coffee is made with it too.",
+    "Then the bees arrive. Bees on caffeine are three times likelier to remember a flower. The stickiest flower in town is Kevin.",
+    "At midnight, the taps go back to water. But your body clears only about half its caffeine every five hours.",
+    "So at five a.m., the whole planet is still wide awake, and the bees are back, because last night Kevin showered in two hundred cups of coffee."
+   ],
+   "sources": [
+    "http://www.fao.org/aquastat/en/overview/methodology/water-use/index.html",
+    "https://www.efsa.europa.eu/en/topics/topic/caffeine",
+    "https://www.redbull.com/us-en/energydrink/red-bull-energy-drink-ingredients-list",
+    "https://home-water-works.org/indoor-use/showers",
+    "https://www.mayoclinic.org/healthy-lifestyle/nutrition-and-healthy-eating/in-depth/caffeine/art-20049372",
+    "https://www.epa.gov/watersense/residential-toilets",
+    "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
+    "https://www.science.org/doi/10.1126/science.1228806"
+   ]
   },
   {
    "n": 16,
@@ -32,7 +91,26 @@
    "title": "What If Everyone Rage-Quit at Once?",
    "date": "2026-12-12T14:34:47-05:00",
    "description": "What happens when 3.4 billion gamers rage-quit in the same second? Every controller on Earth is in the air.",
-   "thumb": "img/eps/what-if-everyone-rage-quit-at-once.webp"
+   "thumb": "img/eps/what-if-everyone-rage-quit-at-once.webp",
+   "story": [
+    "Every controller on Earth is in the air.",
+    "What if everyone rage-quit at once? Three point four billion gamers just did.",
+    "At half a pound each, that's over eight hundred thousand tons of gadgets. More than two Empire State Buildings, airborne.",
+    "Kevin wore the wrist strap. So when his controller flew, Kevin flew with it.",
+    "Those straps are real. In two thousand six, one video game company replaced three point two million of them, after remotes went flying into TVs. Kevin's strap held perfectly.",
+    "Ten minutes later, everyone starts a new game and microwaves a snack on the loading screen. Same second.",
+    "In nineteen ninety, after one soccer game, so many Brits put the kettle on at once that power demand jumped twenty-eight hundred megawatts.",
+    "That was one country and one soccer game. Now it's the whole planet, and somewhere, a power grid operator rage-quits too.",
+    "Power grids crash, every screen goes black mid-game, and nobody saved. That's why every controller on Earth is in the air."
+   ],
+   "sources": [
+    "https://gameworldobserver.com/2024/08/13/pc-game-revenue-to-outpace-mobile-console-growth-in-2024-newzoo",
+    "https://en.wikipedia.org/wiki/DualSense",
+    "https://www.esbnyc.com/about/facts-figures",
+    "https://www.cbc.ca/news/nintendo-to-replace-3-2-million-wii-game-controller-straps-1.623567",
+    "https://en.wikipedia.org/wiki/TV_pickup",
+    "https://en.wikipedia.org/wiki/Utility_frequency"
+   ]
   },
   {
    "n": 15,
@@ -40,7 +118,26 @@
    "title": "What If Homework Paid Minimum Wage?",
    "date": "2026-12-11T12:03:08-05:00",
    "description": "Homework at minimum wage would cost $65 billion a year, and the child labor laws get weird fast.",
-   "thumb": "img/eps/what-if-homework-paid-minimum-wage.webp"
+   "thumb": "img/eps/what-if-homework-paid-minimum-wage.webp",
+   "story": [
+    "Every third grader in America just got fired. What if homework paid minimum wage?",
+    "Fifty million public school kids. One hour a night, at seven twenty-five an hour. That's sixty-five billion dollars a year.",
+    "In one-dollar bills, that's about six Eiffel Towers of cash, delivered to schools by dump truck.",
+    "Kevin is fourteen, and he's paid by the hour, not by the answer. So one worksheet now takes him six hours.",
+    "Then the school finds the fine print. Workers under twenty can be paid just four twenty-five an hour for their first ninety days. Kevin is a trainee until Thanksgiving.",
+    "But federal law lets fourteen-year-olds work only three hours on a school day, and never after seven p.m.",
+    "So at seven sharp, Kevin's pencil goes legally off duty, halfway through a word. His dog eats the rest, for free.",
+    "And most kids under fourteen can't legally be hired at all. That's why every third grader in America just got fired."
+   ],
+   "sources": [
+    "https://www.dol.gov/agencies/whd/minimum-wage",
+    "https://nces.ed.gov/programs/coe/indicator/cga",
+    "https://nces.ed.gov/programs/statereform/tab5_14.asp",
+    "https://www.pewresearch.org/short-reads/2019/02/25/the-way-u-s-teens-spend-their-time-is-changing-but-differences-between-boys-and-girls-persist/",
+    "https://frbservices.org/resources/financial-services/cash/faq/coin-currency.html",
+    "https://www.toureiffel.paris/en/the-monument/key-figures",
+    "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture"
+   ]
   },
   {
    "n": 14,
@@ -48,7 +145,26 @@
    "title": "What If Kevin Jumped on Mars?",
    "date": "2026-12-10T10:05:05-05:00",
    "description": "Kevin just dunked for the first time in his life. On Mars. Here's how a regular jump turns into a slam dunk.",
-   "thumb": "img/eps/what-if-kevin-jumped-on-mars.webp"
+   "thumb": "img/eps/what-if-kevin-jumped-on-mars.webp",
+   "story": [
+    "Kevin just dunked for the first time in his life. What if he jumped on Mars, with his Earth muscles?",
+    "Mars has just thirty-eight percent of Earth's gravity. So Kevin's eighteen-inch jump becomes almost four feet.",
+    "And the scale says sixty-eight pounds. Kevin just lost a hundred and twelve, without eating one salad.",
+    "The rim is ten feet up. Kevin reaches seven and a half. Add four feet of Mars, and Kevin dunks.",
+    "The long jump world record, about twenty-nine feet, would fly about seventy-five on Mars. Longer than a bowling lane.",
+    "And Kevin hangs in the air over two and a half times longer, about a second and a half. Long enough to check his phone.",
+    "But here's the twist. The trip is seven months of floating, and astronauts lose about a third of their calf power in six.",
+    "So the whole way there, Kevin jogs on a space treadmill, held down by bungee cords. That's how Kevin just dunked for the first time in his life."
+   ],
+   "sources": [
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+    "https://en.wikipedia.org/wiki/Vertical_jump",
+    "https://en.wikipedia.org/wiki/Basketball_court",
+    "https://en.wikipedia.org/wiki/Long_jump",
+    "https://www.nasa.gov/directorates/smd/how-long-does-it-take-to-get-to-the-moon-mars-jupiter-we-asked-a-nasa-expert-episode-51/",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC2988519/",
+    "https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/"
+   ]
   },
   {
    "n": 13,
@@ -56,7 +172,26 @@
    "title": "What If Every Pigeon Went on Strike?",
    "date": "2026-12-09T11:32:05-05:00",
    "description": "Every pigeon on Earth just walked out. Kevin tried to cross the picket line. Turns out the city pigeons have a real grievance.",
-   "thumb": "img/eps/what-if-every-pigeon-went-on-strike.webp"
+   "thumb": "img/eps/what-if-every-pigeon-went-on-strike.webp",
+   "story": [
+    "Every pigeon on Earth just went on strike. What if all the pigeons formed a union?",
+    "There are up to a hundred and twenty million wild and feral pigeons. That's one for every seventy humans.",
+    "Demand number one, back pay. Thirty-two pigeons have won a medal for bravery in war. Zero got a pension.",
+    "One racing pigeon sold for one point six million euros. She got a bag of corn.",
+    "So they walk out. Nobody eats the crumbs, and in one week, every sidewalk is carpeted in french fries.",
+    "Kevin tried to cross the picket line with a sandwich. They didn't take the sandwich. They took his bench, his hat and his parking spot.",
+    "But here's the twist. City pigeons aren't wild. Humans bred them for thousands of years to carry our mail, win our wars, and be our dinner.",
+    "Then we got phones and left them on the street. They aren't loitering. They're waiting for back pay, and that's why every pigeon on Earth just went on strike."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Rock_dove",
+    "https://en.wikipedia.org/wiki/World_population",
+    "https://en.wikipedia.org/wiki/Dickin_Medal",
+    "https://www.euronews.com/2020/11/15/belgian-pigeon-sells-for-1-6m-at-high-stakes-bird-auction",
+    "https://en.wikipedia.org/wiki/Feral_pigeon",
+    "https://en.wikipedia.org/wiki/Domestic_pigeon",
+    "https://www.army.mil/article/74924/cecom_history_is_for_the_birds_hero_pigeons"
+   ]
   },
   {
    "n": 12,
@@ -64,7 +199,26 @@
    "title": "What If Gravity Switched Off for 5 Seconds?",
    "date": "2026-12-08T12:15:16-05:00",
    "description": "Every city on Earth jumps four hundred feet. We simulated 5 seconds without gravity, with real physics.",
-   "thumb": "img/eps/what-if-gravity-switched-off-for-5-seconds.webp"
+   "thumb": "img/eps/what-if-gravity-switched-off-for-5-seconds.webp",
+   "story": [
+    "Every city on Earth jumps four hundred feet. What if gravity switched off for exactly five seconds?",
+    "Earth's own weight crushes its core to about three and a half million atmospheres. Without gravity, it springs out like a mattress.",
+    "In five seconds, the ground rises four hundred feet, and hits a hundred and ten miles an hour.",
+    "Oceans, cows, the whole sky, all shoved upward together. It's the biggest elevator ride in history.",
+    "Kevin rides it up holding a hot coffee. He doesn't spill a drop.",
+    "The ground pushes him up exactly as hard as gravity pulled. Einstein figured out you can't feel the difference.",
+    "Astronauts don't notice either. Up there, gravity is still about ninety percent as strong. They were never floating, just falling.",
+    "Meanwhile, the Sun's surface puffs up a couple of miles. We'd see it eight minutes late.",
+    "Gravity comes back, and the ground drops right back down. Only Kevin's GPS logged that every city on Earth just jumped four hundred feet."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Earth%27s_inner_core",
+    "https://en.wikipedia.org/wiki/Gravity_of_Earth",
+    "https://www.hitachi.com/en/press/articles/2019/09/0927/",
+    "https://en.wikipedia.org/wiki/Equivalence_principle",
+    "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
+    "https://science.nasa.gov/sun/facts/"
+   ]
   },
   {
    "n": 11,
@@ -72,7 +226,25 @@
    "title": "What If a Penny Doubled Every Day for a Month?",
    "date": "2026-12-07T10:34:35-05:00",
    "description": "One penny. Thirty-one days. Over ten million dollars. Half of it arrives on the very last day.",
-   "thumb": "img/eps/what-if-a-penny-doubled-every-day-for-a-month.webp"
+   "thumb": "img/eps/what-if-a-penny-doubled-every-day-for-a-month.webp",
+   "story": [
+    "One penny. Thirty-one days. Ten million dollars. What if Kevin doubled a penny every day for a month?",
+    "December first, Kevin has one cent. Then two. Then four. After a whole week, sixty-four cents. His friends laugh.",
+    "By day fourteen, eighty-one dollars. That's eight thousand pennies. Kevin upgrades from a piggy bank to a bucket.",
+    "Day twenty-one, ten thousand dollars. That's over a million pennies, and Kevin's floor starts to creak.",
+    "Then it gets silly. Day twenty-eight, a millionaire. Day thirty, five point four million. Day thirty-one, ten point seven million dollars.",
+    "That's over a billion pennies, stacked about four times higher than the Space Station. Kevin does not own a ladder.",
+    "But then, the twist. Half the money arrived on the very last day. If Kevin had picked February, he'd stop at one point three million.",
+    "Kevin picked the right month. But the pile weighs as much as ten Statues of Liberty, so all he can lift is one penny."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Power_of_two",
+    "https://en.wikipedia.org/wiki/Wheat_and_chessboard_problem",
+    "https://www.timeanddate.com/calendar/months/",
+    "https://www.usmint.gov/learn/coin-specifications",
+    "https://www.space.com/topics/international-space-station",
+    "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
+   ]
   },
   {
    "n": 10,
@@ -80,7 +252,24 @@
    "title": "What If Every Human Ever Came to One Party?",
    "date": "2026-12-06T13:58:10-05:00",
    "description": "The bathroom line reaches Mars. Kevin is hosting 117 billion guests, everyone who ever lived, at one party.",
-   "thumb": "img/eps/what-if-every-human-ever-came-to-one-party.webp"
+   "thumb": "img/eps/what-if-every-human-ever-came-to-one-party.webp",
+   "story": [
+    "The line for the bathroom reaches Mars. What if everyone who ever lived came to one party?",
+    "Demographers estimate about a hundred and seventeen billion people have ever been born. Only one in fourteen is alive. The rest are fashionably late.",
+    "Where do you even put them? Packed four to a square meter, every human who ever lived fits inside Belgium. Belgium was not asked.",
+    "Kevin is hosting. He greets every guest, one second each. He finishes in about three thousand seven hundred years.",
+    "Small talk is rough. The living alone speak over seven thousand languages. Kevin knows one. He just points at the snacks.",
+    "But then, the twist. There's one bathroom. Single file, half a meter apart, that line is fifty-eight and a half million kilometers. A little farther than Mars at its closest.",
+    "And Kevin, after thirty-seven centuries of handshakes, really has to go. He joins the line dead last, right next to Mars."
+   ],
+   "sources": [
+    "https://www.prb.org/articles/how-many-people-have-ever-lived-on-earth/",
+    "https://news.un.org/en/story/2024/07/1151971",
+    "https://www.gkstill.com/Support/crowd-density/CrowdDensity-1.html",
+    "https://en.wikipedia.org/wiki/Belgium",
+    "https://science.nasa.gov/missions/hubble/mars-closest-encounter/",
+    "https://ethnologue.com/insights/how-many-languages"
+   ]
   },
   {
    "n": 9,
@@ -88,7 +277,26 @@
    "title": "What If the Ocean Turned Into Fresh Water?",
    "date": "2026-12-05T16:00:38-05:00",
    "description": "Every country on Earth, buried under forty stories of salt. What if the ocean suddenly turned into fresh river water?",
-   "thumb": "img/eps/what-if-the-ocean-turned-into-fresh-water.webp"
+   "thumb": "img/eps/what-if-the-ocean-turned-into-fresh-water.webp",
+   "story": [
+    "Every country on Earth, buried under forty stories of salt. What if the ocean turned into fresh river water?",
+    "Seawater is three and a half percent salt. That's about fifty quadrillion tons, around six million tons for every person alive.",
+    "It has to go somewhere. So it lands on us, a hundred and sixty meters deep.",
+    "Kevin always asks for no salt on his fries. He now lives inside it.",
+    "Meanwhile, most sea fish can't handle fresh water. Their bodies are saltier than it, so water floods in faster than they can pee it out.",
+    "Then Europe gets nervous. The currents that keep it mild run on heat and salt, and half that recipe just left.",
+    "But then, the twist. River water is the main reason the ocean is salty. Every year, rivers wash about four billion tons of salt from the land into the sea.",
+    "Rivers alone would need about twelve million years to put it all back. Until then, Kevin keeps digging, under forty stories of salt.",
+    "What should we do to the planet next? Tell us below."
+   ],
+   "sources": [
+    "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+    "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+    "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+    "https://news.un.org/en/story/2024/07/1151971",
+    "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html",
+    "https://oceanservice.noaa.gov/facts/riversnotsalty.html"
+   ]
   },
   {
    "n": 8,
@@ -96,7 +304,27 @@
    "title": "What If AI Could Crack Every Password?",
    "date": "2026-12-04T11:54:25-05:00",
    "description": "What if an AI cracked every secret code on Earth overnight? Real AI can't, but something else might.",
-   "thumb": "img/eps/what-if-ai-could-crack-every-password.webp"
+   "thumb": "img/eps/what-if-ai-could-crack-every-password.webp",
+   "story": [
+    "What if an AI could crack every secret code on Earth, overnight?",
+    "Nearly everything online hides behind math locks. One of them, AES two fifty-six, has a number of possible keys seventy-eight digits long.",
+    "But this AI just knows. At nine a.m., every lock pops open.",
+    "Kevin's secrets go first. Bank balance: four dollars. Search history: can a toaster get lonely?",
+    "Then no card payment can be trusted. Banks hand out cash in buckets. Spies whisper in parks.",
+    "But then, the twist. Real AI can't do this. If all eight billion of us guessed a billion keys a second, one lock would take more than a trillion trillion trillion times the age of the universe.",
+    "The real threat is quantum computers. A recent estimate says a million qubits could crack RSA twenty forty-eight in under a week. So the locks are already being changed.",
+    "Not that Kevin cares. His password is one two three four five six. Most popular password on Earth."
+   ],
+   "sources": [
+    "https://csrc.nist.gov/pubs/fips/197/final",
+    "https://en.wikipedia.org/wiki/Advanced_Encryption_Standard",
+    "https://science.nasa.gov/universe/overview/",
+    "https://www.un.org/development/desa/pd/world-population-prospects-2024",
+    "https://www.ncsc.gov.uk/whitepaper/next-steps-preparing-for-post-quantum-cryptography",
+    "https://arxiv.org/abs/2505.15917",
+    "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
+    "https://nordpass.com/most-common-passwords-list/"
+   ]
   },
   {
    "n": 7,
@@ -104,7 +332,27 @@
    "title": "What If the Ocean Turned Into Soda?",
    "date": "2026-12-03T12:36:27-05:00",
    "description": "What if every drop of ocean turned into soda overnight? Kevin goes for a swim. It gets sticky, then fizzy.",
-   "thumb": "img/eps/what-if-the-ocean-turned-into-soda.webp"
+   "thumb": "img/eps/what-if-the-ocean-turned-into-soda.webp",
+   "story": [
+    "What if every drop of ocean on Earth turned into soda overnight?",
+    "The ocean holds about one point three billion cubic kilometers of water. That's four hundred sixty billion cans of soda for every person alive.",
+    "Each can has about ten teaspoons of sugar. Humanity would need eight hundred million years to make that much sugar.",
+    "Then Kevin goes for a swim. He comes out sticky. He sticks to his towel, then the sand, then a seagull.",
+    "Then the sun gets to work. Evaporation leaves the sugar behind, like salt. So rain stays plain water, and the sea gets sweeter.",
+    "But then, the twist. Cola is nearly as acidic as lemon juice. Seashells start fizzing away like antacid tablets.",
+    "Then the bubbles escape. That's nearly three thousand times more carbon dioxide than our whole atmosphere holds. Earth burps.",
+    "And we're left with the biggest glass of warm, flat soda ever. Kevin is still stuck to the seagull."
+   ],
+   "sources": [
+    "https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth",
+    "https://www.un.org/development/desa/pd/world-population-prospects-2024",
+    "https://www.cdc.gov/healthy-weight-growth/rethink-your-drink/index.html",
+    "https://apps.fas.usda.gov/psdonline/circulars/2026/11/sugar.pdf",
+    "https://www.usgs.gov/special-topics/water-science-school/science/why-ocean-salty",
+    "https://www.epa.gov/goldrush/what-ph",
+    "https://www.pmel.noaa.gov/co2/story/What+is+Ocean+Acidification%3F",
+    "https://ask.ifas.ufl.edu/publication/fs379"
+   ]
   },
   {
    "n": 6,
@@ -112,7 +360,25 @@
    "title": "What If the Sun Vanished for 8 Minutes?",
    "date": "2026-12-02T10:19:35-05:00",
    "description": "What if the Sun vanished for 8 minutes and 20 seconds? Kevin is tanning under a ghost. Here is why nobody would notice.",
-   "thumb": "img/eps/what-if-the-sun-vanished-for-8-minutes.webp"
+   "thumb": "img/eps/what-if-the-sun-vanished-for-8-minutes.webp",
+   "story": [
+    "What if the Sun vanished for eight minutes and twenty seconds, then came right back?",
+    "The Sun holds over ninety-nine point eight percent of the solar system's mass. It's the only thing keeping Earth from flying away.",
+    "Poof. The Sun is gone. Kevin, at the beach, notices nothing. Still warm. Still bright. Lovely day.",
+    "Here's the catch. Sunlight takes about eight minutes and twenty seconds to reach us. The Sun is already gone. Kevin is tanning under a ghost.",
+    "And gravity is no faster. It travels at the speed of light too. So Earth keeps politely circling an empty spot.",
+    "Then the lights go out. The Moon goes dark too. It was only ever a mirror. And with nothing holding it, Earth flies off in a straight line.",
+    "Eight minutes and twenty seconds later, the Sun grabs us back. Damage report: Earth is about seven hundred and forty meters off course.",
+    "Kevin missed all of it. He was inside, getting sunscreen. He steps back out. Lovely day."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Solar_System",
+    "https://science.nasa.gov/sun/facts/",
+    "https://en.wikipedia.org/wiki/Astronomical_unit",
+    "https://www.ligo.caltech.edu/news/ligo20171016",
+    "https://science.nasa.gov/moon/facts/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+   ]
   },
   {
    "n": 5,
@@ -120,7 +386,26 @@
    "title": "What If Every Chicken Crossed the Road at Once?",
    "date": "2026-12-01T04:31:18-05:00",
    "description": "25 billion chickens. Every road on Earth. One very bad day for Kevin. The twist at the end involves a T. rex.",
-   "thumb": "img/eps/what-if-every-chicken-crossed-the-road-at-once.webp"
+   "thumb": "img/eps/what-if-every-chicken-crossed-the-road-at-once.webp",
+   "story": [
+    "What if every chicken on Earth crossed the road, at the exact same time?",
+    "There are over twenty-five billion chickens alive right now. More than three for every human.",
+    "Earth has about sixty-four million kilometers of road. Spread them out: a chicken every couple of meters, on every road on Earth.",
+    "Kevin was driving to work. Then every chicken stepped off the curb. Kevin is no longer driving to work.",
+    "Good news: a chicken sprints about nine miles an hour, so a two-lane road takes it about two seconds.",
+    "Bad news: the other side has another road. So they cross that too. The traffic report is now just a chicken.",
+    "Then, the twist. Scientists tested proteins from a real T. rex bone, and the closest living match was the chicken. This isn't a crossing. It's a dinosaur migration.",
+    "People have asked why the chicken crossed the road since at least 1847. Now we know. There was always another road."
+   ],
+   "sources": [
+    "https://www.fao.org/poultry-production-products/production/poultry-species/chicken/",
+    "https://www.unfpa.org/data/world-population/WORLD",
+    "https://www.indexmundi.com/world/roadways.html",
+    "https://www.cuteness.com/article/how-fast-does-chicken-run",
+    "https://safety.fhwa.dot.gov/geometric/pubs/mitigationstrategies/chapter3/3_lanewidth.cfm",
+    "https://news.harvard.edu/gazette/story/2008/04/molecular-analysis-confirms-t-rexs-evolutionary-link-to-birds/",
+    "https://en.wikipedia.org/wiki/Why_did_the_chicken_cross_the_road%3F"
+   ]
   },
   {
    "n": 4,
@@ -128,7 +413,26 @@
    "title": "What If a SpaceX Share Were Worth $1 Million?",
    "date": "2026-11-30T11:15:35-05:00",
    "description": "What if the SpaceX share promised to every US kid were worth a million dollars? A doodle what-if, with real numbers and a Mars twist.",
-   "thumb": "img/eps/what-if-a-spacex-share-were-worth-1-million.webp"
+   "thumb": "img/eps/what-if-a-spacex-share-were-worth-1-million.webp",
+   "story": [
+    "What if the SpaceX share every American kid was promised were worth one million dollars?",
+    "This part is real. Elon Musk pledged one SpaceX share to every American kid. One share is worth about a hundred forty dollars.",
+    "At a million dollars, SpaceX is suddenly worth about seven thousand times more.",
+    "Elon Musk owns about six point four billion shares. That's six point four quadrillion dollars. More wealth than exists on Earth.",
+    "Kevin is thirty-four, so he gets nothing. His son, eight, is now a millionaire. Kevin asks him for allowance.",
+    "Then space explodes. A rocket launches every hour. There's a city on Mars. Kids vote on which planet to move to.",
+    "Then, the twist. Seventy-two million kids sell on the same day, to buy a pony. The price crashes back to Earth.",
+    "Kevin's son never sold. He's the last millionaire, on Mars. Mars has no WiFi.",
+    "Reality check: if any link asks you to pay to claim your share, be very careful."
+   ],
+   "sources": [
+    "https://www.newsweek.com/elon-musk-pledges-spacex-share-for-every-child-in-america-what-theyre-worth-12586874",
+    "https://www.heygotrade.com/en/news/spacex-spcx-stock-news-november-19-2026/",
+    "https://techcrunch.com/2026/05/21/who-will-benefit-most-from-spacex-ipo-mostly-elon-and-a-few-from-his-inner-circle/",
+    "https://www.ubs.com/global/en/media/display-page-ndp/en-20250618-gwr-2025.html",
+    "https://www.census.gov/newsroom/press-releases/2026/vintage-2025-pop-estimates.html",
+    "https://science.nasa.gov/mission/mars-relay-network/"
+   ]
   },
   {
    "n": 3,
@@ -136,7 +440,26 @@
    "title": "What If Every Human Jumped At Once?",
    "date": "2026-12-01T16:05:29-05:00",
    "description": "What if all 8 billion of us jumped at the exact same moment? Earth barely notices. Kevin, however, is a second late.",
-   "thumb": "img/eps/what-if-every-human-jumped-at-once.webp"
+   "thumb": "img/eps/what-if-every-human-jumped-at-once.webp",
+   "story": [
+    "Everybody on Earth. One countdown. One jump. What actually happens?",
+    "There are about eight point two billion of us. Together we weigh roughly four hundred million tonnes. That's about seventy Great Pyramids, going up.",
+    "First problem: it's night on half the planet. So billions of people set an alarm, get out of bed, and jump in their pajamas.",
+    "Then everyone kicks off at once. Four hundred million tonnes of people shove the planet, and Earth moves less than a thousandth of the width of one atom.",
+    "Then we all land. Thud. About a trillion joules hit the ground. The sun beams more than that onto Earth every ten-thousandth of a second.",
+    "But then, the twist. We live all over a ball. People on one side push Earth one way, people on the far side push it right back. It mostly cancels out.",
+    "So Earth barely notices. Kevin does. Kevin missed the countdown and jumped one second late. Alone. In a library. Final score: Earth, zero damage. Kevin, banned for life."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/World_population",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3408371",
+    "https://bmcpublichealth.biomedcentral.com/articles/10.1186/1471-2458-12-439",
+    "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "https://en.wikipedia.org/wiki/Terminator_(solar",
+    "https://what-if.xkcd.com/8/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "https://what-if.xkcd.com/8/"
+   ]
   },
   {
    "n": 2,
@@ -144,7 +467,24 @@
    "title": "What If Everyone Flushed at Once?",
    "date": "2026-11-29T12:13:23-05:00",
    "description": "Eight billion flushes in one second. Kevin was in the shower. How much water is that, and would the pipes survive?",
-   "thumb": "img/eps/what-if-everyone-flushed-at-once.webp"
+   "thumb": "img/eps/what-if-everyone-flushed-at-once.webp",
+   "story": [
+    "What if all eight billion people on Earth flushed the toilet in the exact same second?",
+    "A modern toilet uses about six liters a flush. Times eight point two billion people, that's nearly fifty billion liters.",
+    "That's as much water as Niagara Falls pours in five hours. Hitting the sewers in one second.",
+    "Then eight billion tanks refill at once, and the water pressure drops. Kevin was in the shower. Kevin is now just standing there. Soapy.",
+    "Then every tank fills up and snaps shut at the same moment. Plumbers call that water hammer. Every pipe on Earth goes bang.",
+    "But then, the twist. A city sort of tested this. In twenty ten, during a hockey final, a Canadian city's water use spiked at every break, and the water company saw each one on its charts.",
+    "The utility said the system was fine. Every city has its own pipes, so the whole planet is just one giant halftime. We'd be fine. Except Kevin. Still soapy."
+   ],
+   "sources": [
+    "https://www.un.org/development/desa/pd/world-population-prospects-2024",
+    "https://www.epa.gov/watersense/residential-toilets",
+    "https://en.wikipedia.org/wiki/Niagara_Falls",
+    "https://en.wikipedia.org/wiki/Water_hammer",
+    "https://www.theglobeandmail.com/amp/news/national/bathroom-breaks-could-wait-during-gold-medal-match/article4316809/",
+    "https://www.epa.gov/dwreginfo/information-about-public-water-systems"
+   ]
   }
  ],
  "long": [
@@ -154,7 +494,104 @@
    "date": "2026-12-04T16:25:01-05:00",
    "description": "20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.",
    "thumb": "img/what-if-every-ant-declared-war-full-simulation.webp",
-   "duration": "PT9M6S"
+   "duration": "PT9M6S",
+   "story": [
+    "In a hundred years, we beg the ants to come back.",
+    "Because first, every ant on Earth declares war on humans. All of them. At the exact same time.",
+    "Maybe you saw our one-minute version. That was the trailer. This is the full simulation: ten steps, from the first second to one million years later.",
+    "By step ten, we will lose a war we already won. And Kevin will finally reach the one place on Earth with no ants. It does not go how he thinks.",
+    "One second in. The declaration goes out the way ants say everything: by smell. Ants talk mostly with chemicals called pheromones.",
+    "Split them between eight point two billion people, and every one of us gets about two point four million ants. Including you.",
+    "They're on every continent on Earth except one. Antarctica. Too cold. Zero ants.",
+    "This is Kevin. Kevin knows this fact. Kevin is already booking a flight to Antarctica. Remember that. It matters later.",
+    "One minute in. The kitchen falls first. Honestly, they've been scouting it for years.",
+    "And every ant that walks the trail adds more scent. The busier the road gets, the louder it smells.",
+    "Carrying the loot is not a problem, because ants are absurdly strong. A weaver ant has been photographed holding about a hundred times its own body weight. Upside down.",
+    "For a person, that's like hanging from the ceiling, holding an elephant.",
+    "So Kevin's sandwich leaves the kitchen. Kevin watches it go. Kevin's sandwich is not coming back. Or is it? Step eight.",
+    "One hour in. The lights start going out. And this part isn't even made up.",
+    "Fire ants and crazy ants already love electrical gear. They crawl into switches, traffic lights and air conditioners, and short them out.",
+    "When one ant gets zapped, it gives off an alarm smell. So more ants rush in to help. They get zapped too. And they call more ants.",
+    "Somewhere, a traffic light is now just ants.",
+    "Fire ants already cost the United States billions of dollars a year. And that's when we're at peace.",
+    "Bad news for Kevin: airports run on electricity too. Flight to Antarctica: delayed. Then cancelled. Then carried away.",
+    "One day in. Every human on Earth is now face to face with their own two point four million ants. Alone.",
+    "Kevin runs. Bad idea. The Saharan silver ant covers more than a hundred of its own body lengths every second.",
+    "If Kevin could do that, he'd be running almost seven hundred kilometers an hour. He can't. He's doing about nine.",
+    "In the trailer, we simulated this, and it did not go well for Kevin. So today we ran it again, slower, in case we missed something.",
+    "We did not miss anything. Kevin is still under there. He's fine. He's just extremely itchy.",
+    "Meanwhile, the professionals arrive. A single colony of African driver ants can hold over twenty million ants. They march in huge columns and eat almost anything too slow to move.",
+    "And Dracula ants snap their jaws shut at up to ninety meters a second. It's the fastest animal appendage scientists have ever measured.",
+    "So far, the ants are winning every round. But hold that thought. Because in step six, somebody finally does the math.",
+    "One week in. The ants get organized. There are more than fourteen thousand known kinds of ants, and for once, they all agree on something.",
+    "It helps that a lot of them were already on the same team.",
+    "In southern Europe, Argentine ants built a supercolony that runs thousands of kilometers along the coast. Nests everywhere. One giant family.",
+    "Then scientists put Argentine ants from Europe, California and Japan together. They didn't fight. They acted like they'd known each other forever.",
+    "So the ants already have one army on three continents. Humans can't even agree on which way the toilet paper goes.",
+    "Kevin, now dug out and still itchy, gives up on flying. He buys a boat. Kevin has never been on a boat.",
+    "One month in. Humanity finally does the thing it should have done on day one. Somebody weighs the ants.",
+    "Scientists actually did this, in twenty twenty-two. All the ants on Earth together weigh only about one fifth as much as all the humans.",
+    "So your personal two point four million ants weigh about a fifth of you. You outweigh your whole army of enemies five to one.",
+    "The plan writes itself. Everybody sits on their ants. Eight point two billion people, one giant sit.",
+    "The ants have a plan for almost everything. They do not have a plan for being sat on.",
+    "One of you told us in the comments we'd lose this one. We checked again. Still five to one. Please sit.",
+    "Kevin sits. It is the proudest moment of his life. And the ants... surrender.",
+    "One year later. The ants don't just surrender. They leave. All twenty quadrillion. Tiny suitcases.",
+    "Where do they go? Nobody knows. Probably Kevin's attic.",
+    "This is where the trailer ended. No ants means nobody digs the soil, nobody spreads the seeds, nobody cleans the forest floor. Now let's find out what that actually means.",
+    "Start with the seeds. More than eleven thousand kinds of plants, nearly one in twenty of all flowering plants, use ants to plant their seeds.",
+    "They glue a tiny snack to each seed. An ant carries it home, eats the snack, and dumps the seed in its trash pile, which happens to be great soil.",
+    "No ants, no delivery. Those seeds just drop and stay put. Year one, nothing looks different. That's the scary part.",
+    "Kevin's boat, meanwhile, has made it all the way to the end of the pier.",
+    "Ten years later. Here's a job nobody ever thanked the ants for. Cleaning.",
+    "In one rainforest study in Borneo, ants did about half of all the cleanup on the forest floor. Dead bugs, fallen fruit, dropped seeds, gone.",
+    "With no ants, it all starts piling up. Dead beetles. Old fruit. And, found in an empty ant nest, one very old sandwich. Kevin's. Nobody wants it.",
+    "Underground, nobody is digging either. Ants tunnel through the soil on every continent but one. Now every one of those ant tunnels sits empty.",
+    "Twenty quadrillion tiny shovels, all put down at the same time. Nobody picks them back up.",
+    "All those tunnels let air and rain into the ground. Without them, in many places the soil gets harder, and the rain just runs off the top.",
+    "Give it a few decades, and those ant-planted flowers start fading from places they used to grow.",
+    "Kevin is still at the end of the pier. He waves at every boat that passes. None of them stop.",
+    "A hundred years later. Now the other bugs notice. Because ants were never just the cleaners. They were security.",
+    "Ants hunt and eat enormous numbers of other insects. Caterpillars, beetles, termites. With the ants gone, all of them get the day off. Forever.",
+    "Farmers figured this out a long time ago. In southern China, by the year three hundred and four, people were putting weaver ant nests in their citrus trees to eat the pests.",
+    "It's the oldest known written example of hiring animals to guard crops. Ant security. More than seventeen hundred years ago.",
+    "So the crop-eaters move in. Orchards, fields, gardens. Kevin's tomato plant has never had so many visitors.",
+    "And that's how, a hundred years later, we beg the ants to come back.",
+    "The ants agree, on three conditions. One: the kitchen is theirs. Two: every picnic is theirs. Three: nobody sits on anybody. Ever again.",
+    "Humanity signs. Kevin signs for everyone. Then the pen gets carried away.",
+    "One million years later. And here's the last twist. The ants were never in a hurry.",
+    "Ants have been on Earth for more than a hundred million years. They walked around with the dinosaurs.",
+    "Then the asteroid hit, and the dinosaurs were gone. The ants? Still here. They just carried on carrying.",
+    "Some ants farm fungus. Some build bridges out of their own bodies. A million years is nothing to them.",
+    "Humans have been around for about three hundred thousand years. Squeeze the whole history of ants into one day, and we showed up less than five minutes ago.",
+    "That's how you lose a war you already won. We beat them five to one. They just waited.",
+    "And Kevin? Kevin finally made it to Antarctica, the one continent with no ants. It took him a million years. He still can't steer a boat.",
+    "He sat down on the ice. He opened his lunch. Inside, there was one ant.",
+    "It looked at Kevin. Kevin looked at it. And Kevin finally understood. They were never fighting us. They were just letting us stay.",
+    "That was the full simulation. What should we simulate all the way next? Tell us in the comments, and the best idea gets made."
+   ],
+   "sources": [
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC9546634",
+    "https://www.cbsnews.com/news/ants-earth-20-quadrillion-science-study",
+    "https://en.wikipedia.org/wiki/Ant",
+    "https://www.sciencenews.org/article/how-weaver-ants-get-grip",
+    "https://www.livescience.com/37720-crazy-ants-invade-electronics.html",
+    "https://population.un.org/wpp/"
+   ],
+   "chapters": [
+    "intro: the full simulation",
+    "step 1: 1 second, war declared",
+    "step 2: 1 minute, the kitchen",
+    "step 3: 1 hour, lights out",
+    "step 4: 1 day, kevin vs 2.4 million",
+    "step 5: 1 week, the supercolony",
+    "step 6: 1 month, the big sit",
+    "step 7: 1 year, the ants leave",
+    "step 8: 10 years, the mess",
+    "step 9: 100 years, the deal",
+    "step 10: 1 million years, the last ant"
+   ]
   }
- ]
+ ],
+ "indexnow_key": "73d6b3d0acd935742034f3ae6c6d61b4"
 }

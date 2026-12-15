@@ -1,28 +1,257 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
-    <loc>https://squigglesim.xyz/</loc>
+    <loc>https://www.squigglesim.xyz/</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
-    <image:image><image:loc>https://squigglesim.xyz/img/what-if-every-ant-declared-war-full-simulation.webp</image:loc><image:title>What If Every Ant Declared War on Us? (SIMULATION)</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-every-gift-opened-at-once.webp</image:loc><image:title>What If Every Gift Opened at Once?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-everyone-farted-at-once.webp</image:loc><image:title>What If Everyone Farted At Once?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-every-tap-poured-energy-drink.webp</image:loc><image:title>What If Every Tap Poured Energy Drink?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-everyone-rage-quit-at-once.webp</image:loc><image:title>What If Everyone Rage-Quit at Once?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-homework-paid-minimum-wage.webp</image:loc><image:title>What If Homework Paid Minimum Wage?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-kevin-jumped-on-mars.webp</image:loc><image:title>What If Kevin Jumped on Mars?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-every-pigeon-went-on-strike.webp</image:loc><image:title>What If Every Pigeon Went on Strike?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-gravity-switched-off-for-5-seconds.webp</image:loc><image:title>What If Gravity Switched Off for 5 Seconds?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-a-penny-doubled-every-day-for-a-month.webp</image:loc><image:title>What If a Penny Doubled Every Day for a Month?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-every-human-ever-came-to-one-party.webp</image:loc><image:title>What If Every Human Ever Came to One Party?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-the-ocean-turned-into-fresh-water.webp</image:loc><image:title>What If the Ocean Turned Into Fresh Water?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-ai-could-crack-every-password.webp</image:loc><image:title>What If AI Could Crack Every Password?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-the-ocean-turned-into-soda.webp</image:loc><image:title>What If the Ocean Turned Into Soda?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-the-sun-vanished-for-8-minutes.webp</image:loc><image:title>What If the Sun Vanished for 8 Minutes?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-every-chicken-crossed-the-road-at-once.webp</image:loc><image:title>What If Every Chicken Crossed the Road at Once?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-a-spacex-share-were-worth-1-million.webp</image:loc><image:title>What If a SpaceX Share Were Worth $1 Million?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-every-human-jumped-at-once.webp</image:loc><image:title>What If Every Human Jumped At Once?</image:title></image:image>
-    <image:image><image:loc>https://squigglesim.xyz/img/eps/what-if-everyone-flushed-at-once.webp</image:loc><image:title>What If Everyone Flushed at Once?</image:title></image:image>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/og.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-ant-declared-war-on-us-simulation</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/what-if-every-ant-declared-war-full-simulation.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/what-if-every-ant-declared-war-full-simulation.webp</video:thumbnail_loc>
+      <video:title>What If Every Ant Declared War on Us? (SIMULATION)</video:title>
+      <video:description>20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/mm40SGizp6c</video:player_loc>
+      <video:publication_date>2026-12-04T16:25:01-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-gift-opened-at-once</loc>
+    <lastmod>2026-12-15</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-gift-opened-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-gift-opened-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Every Gift Opened at Once?</video:title>
+      <video:description>Christmas morning just lasted one second. What if every gift on Earth was opened at the same moment?</video:description>
+      <video:player_loc>https://www.youtube.com/embed/lViEv4Qb2fU</video:player_loc>
+      <video:publication_date>2026-12-15T12:12:32-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-everyone-farted-at-once</loc>
+    <lastmod>2026-12-14</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-everyone-farted-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-everyone-farted-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Everyone Farted At Once?</video:title>
+      <video:description>All 8 billion of us let one go in the same second. The twist: the real gas giant on Earth isn&#x27;t us.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/yRNtINB-Y98</video:player_loc>
+      <video:publication_date>2026-12-14T13:49:50-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-tap-poured-energy-drink</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-tap-poured-energy-drink.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-tap-poured-energy-drink.webp</video:thumbnail_loc>
+      <video:title>What If Every Tap Poured Energy Drink?</video:title>
+      <video:description>What if every tap on Earth poured energy drink for one day? Bees, sewer rats and a very sticky Kevin.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/-U1y1GPhI_0</video:player_loc>
+      <video:publication_date>2026-12-13T13:17:17-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-everyone-rage-quit-at-once</loc>
+    <lastmod>2026-12-12</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-everyone-rage-quit-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-everyone-rage-quit-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Everyone Rage-Quit at Once?</video:title>
+      <video:description>What happens when 3.4 billion gamers rage-quit in the same second? Every controller on Earth is in the air.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/lMJEA-sKDTU</video:player_loc>
+      <video:publication_date>2026-12-12T14:34:47-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-homework-paid-minimum-wage</loc>
+    <lastmod>2026-12-11</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-homework-paid-minimum-wage.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-homework-paid-minimum-wage.webp</video:thumbnail_loc>
+      <video:title>What If Homework Paid Minimum Wage?</video:title>
+      <video:description>Homework at minimum wage would cost $65 billion a year, and the child labor laws get weird fast.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/mydBaRSLk38</video:player_loc>
+      <video:publication_date>2026-12-11T12:03:08-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-kevin-jumped-on-mars</loc>
+    <lastmod>2026-12-10</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-kevin-jumped-on-mars.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-kevin-jumped-on-mars.webp</video:thumbnail_loc>
+      <video:title>What If Kevin Jumped on Mars?</video:title>
+      <video:description>Kevin just dunked for the first time in his life. On Mars. Here&#x27;s how a regular jump turns into a slam dunk.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/YrPWBpzjEHQ</video:player_loc>
+      <video:publication_date>2026-12-10T10:05:05-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-pigeon-went-on-strike</loc>
+    <lastmod>2026-12-09</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-pigeon-went-on-strike.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-pigeon-went-on-strike.webp</video:thumbnail_loc>
+      <video:title>What If Every Pigeon Went on Strike?</video:title>
+      <video:description>Every pigeon on Earth just walked out. Kevin tried to cross the picket line. Turns out the city pigeons have a real grievance.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/2ASgoKq4dV8</video:player_loc>
+      <video:publication_date>2026-12-09T11:32:05-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-gravity-switched-off-for-5-seconds</loc>
+    <lastmod>2026-12-08</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-gravity-switched-off-for-5-seconds.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-gravity-switched-off-for-5-seconds.webp</video:thumbnail_loc>
+      <video:title>What If Gravity Switched Off for 5 Seconds?</video:title>
+      <video:description>Every city on Earth jumps four hundred feet. We simulated 5 seconds without gravity, with real physics.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/I5eawN_eDDE</video:player_loc>
+      <video:publication_date>2026-12-08T12:15:16-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-a-penny-doubled-every-day-for-a-month</loc>
+    <lastmod>2026-12-07</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-a-penny-doubled-every-day-for-a-month.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-a-penny-doubled-every-day-for-a-month.webp</video:thumbnail_loc>
+      <video:title>What If a Penny Doubled Every Day for a Month?</video:title>
+      <video:description>One penny. Thirty-one days. Over ten million dollars. Half of it arrives on the very last day.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/Ok0ir4t5R0M</video:player_loc>
+      <video:publication_date>2026-12-07T10:34:35-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-human-ever-came-to-one-party</loc>
+    <lastmod>2026-12-06</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-ever-came-to-one-party.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-ever-came-to-one-party.webp</video:thumbnail_loc>
+      <video:title>What If Every Human Ever Came to One Party?</video:title>
+      <video:description>The bathroom line reaches Mars. Kevin is hosting 117 billion guests, everyone who ever lived, at one party.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/j0uQNChLx3s</video:player_loc>
+      <video:publication_date>2026-12-06T13:58:10-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-the-ocean-turned-into-fresh-water</loc>
+    <lastmod>2026-12-05</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-the-ocean-turned-into-fresh-water.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-the-ocean-turned-into-fresh-water.webp</video:thumbnail_loc>
+      <video:title>What If the Ocean Turned Into Fresh Water?</video:title>
+      <video:description>Every country on Earth, buried under forty stories of salt. What if the ocean suddenly turned into fresh river water?</video:description>
+      <video:player_loc>https://www.youtube.com/embed/eXSFx7Qali8</video:player_loc>
+      <video:publication_date>2026-12-05T16:00:38-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-ai-could-crack-every-password</loc>
+    <lastmod>2026-12-04</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-ai-could-crack-every-password.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-ai-could-crack-every-password.webp</video:thumbnail_loc>
+      <video:title>What If AI Could Crack Every Password?</video:title>
+      <video:description>What if an AI cracked every secret code on Earth overnight? Real AI can&#x27;t, but something else might.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/M6xwJsi1BpI</video:player_loc>
+      <video:publication_date>2026-12-04T11:54:25-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-the-ocean-turned-into-soda</loc>
+    <lastmod>2026-12-03</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-the-ocean-turned-into-soda.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-the-ocean-turned-into-soda.webp</video:thumbnail_loc>
+      <video:title>What If the Ocean Turned Into Soda?</video:title>
+      <video:description>What if every drop of ocean turned into soda overnight? Kevin goes for a swim. It gets sticky, then fizzy.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/UcDkU9PHvW4</video:player_loc>
+      <video:publication_date>2026-12-03T12:36:27-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-the-sun-vanished-for-8-minutes</loc>
+    <lastmod>2026-12-02</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-the-sun-vanished-for-8-minutes.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-the-sun-vanished-for-8-minutes.webp</video:thumbnail_loc>
+      <video:title>What If the Sun Vanished for 8 Minutes?</video:title>
+      <video:description>What if the Sun vanished for 8 minutes and 20 seconds? Kevin is tanning under a ghost. Here is why nobody would notice.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/BJRWXEMMmKA</video:player_loc>
+      <video:publication_date>2026-12-02T10:19:35-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-chicken-crossed-the-road-at-once</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-chicken-crossed-the-road-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-chicken-crossed-the-road-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Every Chicken Crossed the Road at Once?</video:title>
+      <video:description>25 billion chickens. Every road on Earth. One very bad day for Kevin. The twist at the end involves a T. rex.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/L9sSDYJrac0</video:player_loc>
+      <video:publication_date>2026-12-01T04:31:18-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-a-spacex-share-were-worth-1-million</loc>
+    <lastmod>2026-11-30</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-a-spacex-share-were-worth-1-million.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-a-spacex-share-were-worth-1-million.webp</video:thumbnail_loc>
+      <video:title>What If a SpaceX Share Were Worth $1 Million?</video:title>
+      <video:description>What if the SpaceX share promised to every US kid were worth a million dollars? A doodle what-if, with real numbers and a Mars twist.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/EeZ7-lygXjQ</video:player_loc>
+      <video:publication_date>2026-11-30T11:15:35-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-human-jumped-at-once</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-jumped-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-jumped-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Every Human Jumped At Once?</video:title>
+      <video:description>What if all 8 billion of us jumped at the exact same moment? Earth barely notices. Kevin, however, is a second late.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/bgoCOS0uZsk</video:player_loc>
+      <video:publication_date>2026-12-01T16:05:29-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-everyone-flushed-at-once</loc>
+    <lastmod>2026-11-29</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-everyone-flushed-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-everyone-flushed-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Everyone Flushed at Once?</video:title>
+      <video:description>Eight billion flushes in one second. Kevin was in the shower. How much water is that, and would the pipes survive?</video:description>
+      <video:player_loc>https://www.youtube.com/embed/oGFK-elp_wY</video:player_loc>
+      <video:publication_date>2026-11-29T12:13:23-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
   </url>
 </urlset>
