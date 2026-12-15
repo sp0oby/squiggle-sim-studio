@@ -216,7 +216,7 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
 .kevin .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:40px;align-items:center}
 .kevin h2{font-size:clamp(52px,8vw,100px)}
 .kevin p{font-size:21px;max-width:46ch}
-.fig{width:min(100%,360px);justify-self:center;overflow:visible}
+.fig{width:min(100%,360px);justify-self:center;overflow:visible;cursor:pointer}
 .file{list-style:none;padding:0;margin:20px 0 26px;display:grid;gap:10px}
 .file li{background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:10px 16px;font-size:19px;box-shadow:4px 4px 0 var(--ink)}
 .file li b{font:400 24px/1 "Brush",cursive;color:var(--red);margin-right:8px}
@@ -224,15 +224,23 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
 </style>
 <section class="kevin" id="kevin">
   <div class="wrap">
-    <svg class="fig" id="kfig" viewBox="0 0 240 400" role="img" aria-label="Kevin, a stick figure, waving">
+    <svg class="fig" id="kfig" viewBox="0 0 270 400" role="img" aria-label="Kevin, a stick figure, waving hello. Hover or tap him to startle him.">
       <g fill="none" stroke="#141414" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="120" cy="80" r="52" fill="#fff"/>
-        <circle cx="102" cy="74" r="7" fill="#141414" stroke="none"/><circle cx="140" cy="74" r="7" fill="#141414" stroke="none"/>
-        <path d="M100 104 Q120 120 142 102"/>
-        <path d="M120 132 V270"/>
-        <path d="M120 170 L60 220"/>
-        <g id="wave"><path d="M120 170 L182 116"/></g>
-        <path d="M120 270 L80 370 M120 270 L160 370"/>
+        <g id="kbody">
+          <path d="M120 132 V270"/>
+          <path d="M120 170 L66 226"/>
+          <path d="M120 270 L80 370 M120 270 L160 370"/>
+          <path d="M120 170 L190 146"/>
+          <g id="forearm"><path d="M190 146 L214 86"/><circle cx="217" cy="76" r="11" fill="#fff"/></g>
+          <g id="waveLines" stroke-width="5"><path d="M238 52 l12 -9 M243 72 l15 0 M238 92 l12 9"/></g>
+        </g>
+        <g id="khead">
+          <circle cx="120" cy="80" r="52" fill="#fff"/>
+          <g id="keyes"><circle cx="102" cy="74" r="7" fill="#141414" stroke="none"/><circle cx="140" cy="74" r="7" fill="#141414" stroke="none"/></g>
+          <path id="ksmile" d="M100 104 Q120 120 142 102"/>
+          <ellipse id="kshock" cx="121" cy="110" rx="9" ry="12" fill="#141414" stroke="none" opacity="0"/>
+          <g id="kwide" opacity="0" stroke-width="5"><circle cx="100" cy="72" r="13" fill="#fff"/><circle cx="142" cy="72" r="13" fill="#fff"/><circle cx="101" cy="73" r="4.5" fill="#141414" stroke="none"/><circle cx="141" cy="73" r="4.5" fill="#141414" stroke="none"/></g>
+        </g>
       </g>
     </svg>
     <div>
@@ -508,7 +516,27 @@ if (!calm && window.gsap) {
   document.querySelectorAll(".draw").forEach(p => { const L = p.getTotalLength(); gsap.fromTo(p, {strokeDasharray: L, strokeDashoffset: L}, {strokeDashoffset: 0, duration: 1.2, ease: "power2.inOut", scrollTrigger: {trigger: p, start: "top 85%"}}); });
   gsap.from(".step .n", {scrollTrigger: {trigger: ".steps", start: "top 75%"}, scale: 0, rotation: -90, stagger: 0.15, duration: 0.6, delay: 0.4, ease: "back.out(3)"});
   gsap.from("#kfig", {scrollTrigger: {trigger: "#kevin", start: "top 75%"}, x: -200, rotation: -30, opacity: 0, duration: 1, ease: "back.out(1.4)"});
-  gsap.to("#wave", {rotation: -22, transformOrigin: "120px 170px", duration: 0.35, yoyo: true, repeat: -1, ease: "sine.inOut"});
+  // Kevin waves from the elbow, bobs his head, blinks, and gets a fright on hover/tap
+  const wave = gsap.timeline({repeat: -1, repeatDelay: 1.2});
+  wave.to("#forearm", {rotation: 24, svgOrigin: "190 146", duration: 0.18, ease: "sine.inOut"})
+      .to("#forearm", {rotation: -6, svgOrigin: "190 146", duration: 0.26, ease: "sine.inOut", yoyo: true, repeat: 4})
+      .to("#forearm", {rotation: 0, svgOrigin: "190 146", duration: 0.2, ease: "sine.out"});
+  gsap.to("#waveLines", {opacity: 0.15, duration: 0.26, yoyo: true, repeat: -1, ease: "steps(1)"});
+  gsap.to("#khead", {rotation: 5, svgOrigin: "120 132", duration: 0.52, yoyo: true, repeat: -1, ease: "sine.inOut"});
+  const blink = () => { gsap.timeline().to("#keyes", {scaleY: 0.1, svgOrigin: "120 74", duration: 0.07}).to("#keyes", {scaleY: 1, svgOrigin: "120 74", duration: 0.09});
+    gsap.delayedCall(gsap.utils.random(2, 4.5), blink); };
+  gsap.delayedCall(2, blink);
+  const kfig = document.getElementById("kfig");
+  const fright = on => {
+    gsap.to("#ksmile", {opacity: on ? 0 : 1, duration: 0.1});
+    gsap.to("#kshock", {opacity: on ? 1 : 0, attr: {ry: on ? 17 : 12}, duration: 0.12});
+    gsap.to("#keyes", {opacity: on ? 0 : 1, duration: 0.08});
+    gsap.to("#kwide", {opacity: on ? 1 : 0, duration: 0.08});
+    if (on) gsap.fromTo(kfig, {y: 0}, {y: -26, duration: 0.14, yoyo: true, repeat: 1, ease: "power2.out"});
+  };
+  kfig.addEventListener("pointerenter", () => fright(true));
+  kfig.addEventListener("pointerleave", () => fright(false));
+  kfig.addEventListener("click", () => { fright(true); gsap.delayedCall(1.1, () => fright(false)); });
   gsap.from(".file li", {scrollTrigger: {trigger: ".file", start: "top 85%"}, x: 80, opacity: 0, stagger: 0.12, duration: 0.6, ease: "back.out(2)"});
   gsap.from(".item", {scrollTrigger: {trigger: "#merch", start: "top 85%"}, y: 100, rotation: (i) => [-8, 3, 7, -5, 6, -3][i], opacity: 0, stagger: 0.14, duration: 0.9, ease: "back.out(1.5)"});
   gsap.from(".tv", {scrollTrigger: {trigger: "#full", start: "top 80%"}, x: -120, rotation: -8, opacity: 0, duration: 0.9, ease: "back.out(1.6)"});
