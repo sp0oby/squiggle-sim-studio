@@ -7,13 +7,15 @@ To add a new episode: put its thumbnail in img/eps/<slug>.webp, add it to the to
 data/episodes.json, run this script, then commit. Vercel redeploys on push.
 """
 import html, json, re
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 D = json.loads((ROOT / "data/episodes.json").read_text(encoding="utf-8"))
 SITE, YT = D["site"].rstrip("/"), D["youtube"]
 E = lambda s: html.escape(str(s), quote=True)
+NOW = datetime.now(timezone.utc)
+live = lambda e: datetime.fromisoformat(e["date"]) <= NOW   # scheduled videos stay hidden until they go public
 
 MERCH = [("tee", "the shocked tee", "img/merch/tee.webp", "Yellow Squiggle Sim t-shirt with Kevin's shocked doodle face"),
          ("hoodie", "the what if? hoodie", "img/merch/hoodie.webp", "Black hoodie with a doodle face and the words what if?"),
@@ -40,11 +42,13 @@ FAQ = [
 
 def cards():
     out = []
+    first_live = next((x["id"] for x in D["episodes"] if live(x)), None)
     for i, e in enumerate(D["episodes"]):
         url = f"https://www.youtube.com/shorts/{e['id']}"
-        out.append(f'''<a class="card" href="{E(url)}" target="_blank" rel="noopener" data-n="{e['n']}" data-id="{E(e['id'])}" data-title="{E(e['title'])}">
+        later = "" if live(e) else f' hidden data-at="{E(e["date"])}"'
+        out.append(f'''<a class="card" href="{E(url)}" target="_blank" rel="noopener" data-n="{e['n']}" data-id="{E(e['id'])}" data-title="{E(e['title'])}"{later}>
   <div class="pic"><img src="{E(e['thumb'])}" alt="{E(e['title'])} thumbnail" loading="{'eager' if i < 5 else 'lazy'}" width="432" height="768"></div>
-  <p>{E(e['title'])}<small>{'newest' if i == 0 else 'episode ' + str(e['n'])}</small></p></a>''')
+  <p>{E(e['title'])}<small>{'newest' if e['id'] in (first_live, None) and live(e) else 'episode ' + str(e['n'])}</small></p></a>''')
     return "\n".join(out)
 
 
@@ -65,7 +69,7 @@ def jsonld():
     site = {"@type": "WebSite", "@id": SITE + "/#website", "name": "Squiggle Sim", "url": SITE + "/",
             "description": "One ridiculous what-if a day, simulated with real numbers, in doodles.", "publisher": {"@id": SITE + "/#org"}, "inLanguage": "en"}
     vids = []
-    for e in D.get("long", []) + D["episodes"]:
+    for e in [x for x in D.get("long", []) + D["episodes"] if live(x)]:
         v = {"@type": "VideoObject", "name": e["title"], "description": e["description"],
              "thumbnailUrl": [SITE + "/" + e["thumb"]], "uploadDate": e["date"],
              "contentUrl": f"https://www.youtube.com/watch?v={e['id']}", "embedUrl": f"https://www.youtube.com/embed/{e['id']}",
@@ -93,9 +97,9 @@ def main():
     s = fill(s, "JSONLD", jsonld())
     p.write_text(s, encoding="utf-8")
 
-    newest = max(datetime.fromisoformat(e["date"]) for e in D["episodes"]).date().isoformat()
+    newest = max(datetime.fromisoformat(e["date"]) for e in D["episodes"] if live(e)).date().isoformat()
     imgs = "".join(f"\n    <image:image><image:loc>{E(SITE + '/' + e['thumb'])}</image:loc><image:title>{E(e['title'])}</image:title></image:image>"
-                   for e in D.get("long", []) + D["episodes"])
+                   for e in D.get("long", []) + D["episodes"] if live(e))
     (ROOT / "sitemap.xml").write_text(f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>

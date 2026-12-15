@@ -468,7 +468,8 @@ const SOCIAL = {
   instagram: ""
 };
 // episode list comes from the cards in the page (written by build.py, so search engines see them too)
-const EPS = [...document.querySelectorAll("#strip .card")].map(a => [a.dataset.n, a.dataset.id, a.dataset.title]);
+document.querySelectorAll("#strip .card[data-at]").forEach(c => { if (Date.now() >= Date.parse(c.dataset.at)) c.hidden = false; });
+const EPS = [...document.querySelectorAll("#strip .card:not([hidden])")].map(a => [a.dataset.n, a.dataset.id, a.dataset.title]);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -483,7 +484,7 @@ document.querySelectorAll("[data-social]").forEach(a => {
 // episodes strip + ticker
 const strip = document.getElementById("strip");
 
-const step = () => strip.querySelector(".card").getBoundingClientRect().width + 26;
+const step = () => strip.querySelector(".card:not([hidden])").getBoundingClientRect().width + 26;
 document.getElementById("prev").onclick = () => strip.scrollBy({left: -step() * 2, behavior: "smooth"});
 document.getElementById("next").onclick = () => strip.scrollBy({left: step() * 2, behavior: "smooth"});
 strip.addEventListener("keydown", e => { if (e.key === "ArrowRight") strip.scrollBy({left: step()}); if (e.key === "ArrowLeft") strip.scrollBy({left: -step()}); });
