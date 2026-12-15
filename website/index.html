@@ -133,9 +133,9 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
 .arrows button:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--ink)}
 .arrows button:active{transform:translate(3px,4px);box-shadow:2px 2px 0 var(--ink)}
 .arrows button:disabled{background:var(--paper);color:#9a8a40;cursor:default;transform:none;box-shadow:3px 3px 0 var(--ink)}
-.track{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:14px;font-size:17px}
-.track div{flex:1;height:12px;border:3px solid var(--ink);border-radius:8px;background:var(--paper);overflow:hidden}
-.track i{display:block;height:100%;width:20%;background:var(--ink);border-radius:4px}
+.track{width:min(460px,100% - 40px);margin:0 auto;display:flex;align-items:center;gap:12px;font-size:16px}
+.track div{flex:1;height:16px;border:3px solid var(--ink);border-radius:10px;background:var(--paper);overflow:hidden;padding:2px}
+.track i{display:block;height:100%;width:20%;background:var(--red);border-radius:6px;transition:margin-left .15s}
 .strip{display:flex;gap:26px;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(24px,calc((100vw - 1240px)/2 + 24px)) 34px;scroll-padding-inline:max(24px,calc((100vw - 1240px)/2 + 24px));scrollbar-width:none}
 .strip::-webkit-scrollbar{display:none}
 .card{flex:none;width:clamp(200px,24vw,260px);scroll-snap-align:start;text-decoration:none;display:block}
@@ -155,11 +155,11 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
   <div class="track" aria-hidden="true"><span>newest</span><div><i id="bar"></i></div><span>first episode</span></div>
 </section>
 <style>
-.long{padding:10px 0 90px}
+.long{padding:50px 0 90px}
 .long .wrap{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:40px;align-items:center}
 .tv{position:relative;display:block;border:5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:10px 12px 0 var(--ink);transform:rotate(-1.2deg);transition:transform .2s}
 .tv:hover{transform:rotate(0) scale(1.015)}
-.tv img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.tv img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
 .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:96px;height:96px;border-radius:50%;background:var(--red);border:5px solid var(--ink);display:grid;place-items:center;box-shadow:5px 6px 0 var(--ink)}
 .play svg{width:40px;height:40px;margin-left:6px}
 .runtime{position:absolute;right:14px;bottom:14px;background:var(--ink);color:var(--yel);font:400 22px/1 "Brush",cursive;padding:6px 12px;border-radius:8px}
