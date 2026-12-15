@@ -51,25 +51,32 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
 </nav>
 
 <style>
-.hero{position:relative;overflow:hidden;min-height:calc(100svh - 76px);display:grid;place-items:center;padding:40px 0 70px}
-.burst{position:absolute;inset:-40%;width:180%;height:180%;left:-40%;top:-40%;pointer-events:none}
-.hero::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(ellipse 46% 58% at 28% 52%,var(--yel) 55%,transparent 100%);pointer-events:none}
-.hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center;width:100%}
-.hero h1{font-size:clamp(64px,11vw,150px);letter-spacing:-1px}
+.hero{position:relative;overflow:hidden;padding:56px 0 96px}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center}
+.hero h1{font-size:clamp(70px,10vw,138px);letter-spacing:-1px;margin-left:-4px}
 .hero h1 .q{color:var(--red);display:inline-block}
-.ask{font:400 clamp(30px,4.4vw,52px)/1.08 "Brush",cursive;min-height:2.3em;margin:10px 0 6px;background:var(--paper);border:4px solid var(--ink);border-radius:20px 26px 18px 30px/26px 18px 30px 20px;padding:14px 20px;box-shadow:7px 8px 0 var(--ink);max-width:620px;position:relative}
-.ask::after{content:"";position:absolute;left:60px;bottom:-26px;border:14px solid transparent;border-top:18px solid var(--ink)}
-.ask .caret{display:inline-block;width:4px;height:.85em;background:var(--red);margin-left:4px;vertical-align:-4px;animation:blink 1s steps(2) infinite}
+.ask{display:flex;align-items:center;font:400 clamp(28px,3.3vw,42px)/1.08 "Brush",cursive;min-height:2.6em;margin:18px 0 0;background:var(--paper);border:4px solid var(--ink);border-radius:20px 26px 18px 30px/26px 18px 30px 20px;padding:12px 22px;box-shadow:7px 8px 0 var(--ink);position:relative}
+.ask::after{content:"";position:absolute;right:-30px;top:44%;border:13px solid transparent;border-left:26px solid var(--ink)}
+.ask .caret{display:inline-block;flex:none;width:4px;height:.85em;background:var(--red);margin-left:4px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-.lede{font-size:22px;max-width:34ch;margin:34px 0 22px}
-.lede b{font-weight:400;background:var(--paper);padding:0 6px;border:2px solid var(--ink);border-radius:6px}
-.row{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
-.kface{width:min(100%,520px);justify-self:center;overflow:visible;cursor:pointer}
-.when{margin-top:22px;font-size:19px}
-@media(max-width:820px){.hero::before{background:radial-gradient(ellipse 90% 40% at 50% 72%,var(--yel) 60%,transparent 100%)}.hero .wrap{grid-template-columns:1fr}.kface{width:min(78vw,380px);order:-1}.lede{max-width:none}}
+.lede{font-size:22px;margin:26px 0 24px;max-width:none}
+.lede b{font-weight:400;background:linear-gradient(transparent 62%,#fff 62%,#fff 92%,transparent 92%);padding:0 2px}
+.row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.also{display:flex;align-items:center;gap:10px;font-size:18px}
+.also .btn{min-height:46px;padding:6px 12px;font-size:19px;gap:7px;box-shadow:4px 4px 0 var(--ink)}
+.also .soon{font-size:13px;padding:3px 6px}
+.also .btn svg{width:22px;height:22px}
+.when{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:18px}
+.when svg{width:22px;height:22px}
+.hero .wrap>div:first-child{position:relative;z-index:3;background:var(--yel);box-shadow:0 0 50px 44px var(--yel);border-radius:40px}
+.stage{position:relative;z-index:1;aspect-ratio:1;width:min(100%,560px);justify-self:center}
+.burst{position:absolute;left:50%;top:50%;width:260%;height:260%;translate:-50% -50%;pointer-events:none;z-index:0}
+.kface{position:relative;z-index:1;width:100%;height:100%;overflow:visible;cursor:pointer}
+.pop{position:absolute;z-index:2;font:400 26px/1 "Brush",cursive;background:var(--paper);border:3px solid var(--ink);border-radius:12px;padding:6px 12px;box-shadow:4px 4px 0 var(--ink);white-space:nowrap}
+.pop.a{left:-2%;top:8%;rotate:-8deg}.pop.b{right:-4%;bottom:10%;rotate:6deg;background:var(--red);color:#fff}
+@media(max-width:860px){.hero .wrap>div:first-child{box-shadow:0 0 30px 22px var(--yel)}.hero{padding:24px 0 80px}.hero .wrap{grid-template-columns:1fr;gap:10px}.stage{width:min(76vw,360px);order:-1}.ask::after{right:auto;left:46px;top:auto;bottom:-28px;border:13px solid transparent;border-top:20px solid var(--ink)}.ask{margin-top:14px}.pop{font-size:20px}}
 </style>
 <header class="hero" id="top">
-  <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rays" stroke="#141414" stroke-linecap="round"></g></svg>
   <div class="wrap">
     <div>
       <h1 id="title"><span class="w">what</span> <span class="w">if</span><span class="q">?</span></h1>
@@ -77,12 +84,13 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
       <p class="lede">One ridiculous question a day. We find the <b>real numbers</b>, then simulate what would actually happen, in doodles. Kevin suffers so you don't have to.</p>
       <div class="row">
         <a class="btn red" data-social="youtube" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>watch on youtube</a>
-        <a class="btn" data-social="tiktok" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.4 1.3V6.6a4.5 4.5 0 0 1-4.4-4.6Z"/></svg>tiktok</a>
-        <a class="btn" data-social="instagram" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8c0-1.6-.5-3-1.6-4.2C19.2 2.6 17.7 2.1 16 2.1H8C6.3 2.1 4.8 2.6 3.7 3.8 2.6 4.9 2.1 6.4 2.1 8v8c0 1.7.5 3.1 1.6 4.2 1.1 1.1 2.6 1.6 4.3 1.6h8c1.6 0 3.1-.5 4.2-1.6 1.1-1.1 1.6-2.5 1.6-4.2V8Zm-2.1 8.6c-.2.6-.6 1.1-1 1.5-.5.4-1 .8-1.6.9-1.5.4-7 .4-8.4 0-.6-.1-1.2-.5-1.6-.9-.5-.4-.8-.9-1-1.5-.4-1.5-.4-7.7 0-9.2.2-.6.6-1.1 1-1.5.4-.4 1-.8 1.6-.9 1.4-.4 6.9-.4 8.4 0 .6.1 1.1.5 1.6.9.4.4.8.9 1 1.5.4 1.5.4 7.7 0 9.2Z"/></svg>instagram</a>
+        <div class="also"><a class="btn" data-social="tiktok" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.4v13.6a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.3a6.3 6.3 0 1 0 5.4 6.3V8.7a8 8 0 0 0 4.4 1.3V6.6a4.5 4.5 0 0 1-4.4-4.6Z"/></svg>tiktok</a><a class="btn" data-social="instagram" href="#"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 7.3A4.7 4.7 0 1 0 12 16.7 4.7 4.7 0 0 0 12 7.3Zm0 7.7a3 3 0 1 1 0-6 3 3 0 0 1 0 6Zm6-7.9a1.1 1.1 0 1 1-2.2 0 1.1 1.1 0 0 1 2.2 0ZM21.9 8c0-1.6-.5-3-1.6-4.2C19.2 2.6 17.7 2.1 16 2.1H8C6.3 2.1 4.8 2.6 3.7 3.8 2.6 4.9 2.1 6.4 2.1 8v8c0 1.7.5 3.1 1.6 4.2 1.1 1.1 2.6 1.6 4.3 1.6h8c1.6 0 3.1-.5 4.2-1.6 1.1-1.1 1.6-2.5 1.6-4.2V8Zm-2.1 8.6c-.2.6-.6 1.1-1 1.5-.5.4-1 .8-1.6.9-1.5.4-7 .4-8.4 0-.6-.1-1.2-.5-1.6-.9-.5-.4-.8-.9-1-1.5-.4-1.5-.4-7.7 0-9.2.2-.6.6-1.1 1-1.5.4-.4 1-.8 1.6-.9 1.4-.4 6.9-.4 8.4 0 .6.1 1.1.5 1.6.9.4.4.8.9 1 1.5.4 1.5.4 7.7 0 9.2Z"/></svg>instagram</a></div>
       </div>
-      <p class="when">New Short every day at 4:30 PM ET.</p>
+      <p class="when"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="#fff" stroke="#141414" stroke-width="2.5"/><path d="M12 6.5V12l3.5 2.5" fill="none" stroke="#E61E28" stroke-width="2.5" stroke-linecap="round"/></svg>New Short every day at 4:30 PM ET</p>
     </div>
-    <svg class="kface" id="kevin-face" viewBox="0 0 400 400" role="img" aria-label="Kevin, the Squiggle Sim mascot, looking shocked">
+    <div class="stage">
+      <svg class="burst" viewBox="-100 -100 200 200" aria-hidden="true"><g id="rays" stroke="#141414" stroke-linecap="round"></g></svg>
+      <svg class="kface" id="kevin-face" viewBox="0 0 400 400" role="img" aria-label="Kevin, the Squiggle Sim mascot, looking shocked">
       <g class="wobble">
         <path id="head" d="M200 50 C290 46 352 110 350 200 C356 290 292 352 200 348 C110 352 46 292 50 200 C44 110 108 52 200 50Z" fill="#fff" stroke="#141414" stroke-width="13" stroke-linejoin="round"/>
         <g id="eyes">
@@ -96,6 +104,9 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
       <text id="qmark" x="340" y="88" font-family="Brush, cursive" font-size="120" fill="#E61E28" transform="rotate(14 340 60)">?</text>
       <ellipse id="sweat" cx="356" cy="238" rx="8" ry="12" fill="#5AAAFF" stroke="#141414" stroke-width="3"/>
     </svg>
+      <span class="pop a" aria-hidden="true">real numbers</span>
+      <span class="pop b" aria-hidden="true">real chaos</span>
+    </div>
   </div>
 </header>
 
@@ -200,7 +211,8 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
 .store{background:var(--ink);color:var(--yel);padding:90px 0 100px;border-top:4px solid var(--ink)}
 .store h2{font-size:clamp(52px,8vw,100px)}
 .store .intro{font-size:21px;max-width:52ch;color:#fff6cc}
-.merch{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:36px 0 30px}
+.merch{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:28px;margin:36px 0 30px}
+.item{grid-column:span 2}.item:nth-child(4){grid-column:2/span 2}
 .item{background:var(--paper);color:var(--ink);border:4px solid var(--yel);border-radius:20px;overflow:hidden;position:relative}
 .item img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-bottom:4px solid var(--ink)}
 .item div{padding:14px 18px 18px;display:flex;justify-content:space-between;align-items:center;gap:10px}
@@ -209,7 +221,7 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
 .stamp{position:absolute;top:16px;right:-8px;font:400 24px/1 "Brush",cursive;background:var(--yel);color:var(--ink);border:3px solid var(--ink);padding:6px 16px;transform:rotate(8deg)}
 .note{font-size:15px;color:#d9c77a;margin:0 0 26px}
 .store .btn{color:var(--ink)}
-@media(max-width:820px){.merch{grid-template-columns:1fr}}
+@media(max-width:820px){.merch{grid-template-columns:1fr}.item,.item:nth-child(4){grid-column:auto}}
 </style>
 <section class="store" id="store">
   <div class="wrap">
@@ -269,7 +281,9 @@ const EPS = [
 const MERCH = [
   ["tee","the shocked tee","img/merch/tee.webp"],
   ["hoodie","the what if? hoodie","img/merch/hoodie.webp"],
-  ["mug","the kevin mug","img/merch/mug.webp"]
+  ["mug","the kevin mug","img/merch/mug.webp"],
+  ["plush","kevin plush","img/merch/plush.webp"],
+  ["toy","kevin figure","img/merch/toy.webp"]
 ];
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -303,7 +317,7 @@ document.getElementById("merch").innerHTML = MERCH.map(([k, t, src]) => `<articl
 const rays = document.getElementById("rays");
 let r = "";
 for (let i = 0; i < 64; i++) {
-  const a = (i / 64) * Math.PI * 2 + (i % 3) * 0.02, r0 = 26 + (i % 4) * 5, r1 = 160;
+  const a = (i / 64) * Math.PI * 2 + (i % 3) * 0.02, r0 = 30 + (i % 4) * 4, r1 = 160;
   r += `<line x1="${(Math.cos(a) * r0).toFixed(1)}" y1="${(Math.sin(a) * r0).toFixed(1)}" x2="${(Math.cos(a) * r1).toFixed(1)}" y2="${(Math.sin(a) * r1).toFixed(1)}" stroke-width="${i % 2 ? 0.8 : 1.4}"/>`;
 }
 rays.innerHTML = r;
@@ -353,8 +367,11 @@ if (!calm && window.gsap) {
        .from("#title .q", {scale: 0, rotation: -120, duration: 0.8, ease: "elastic.out(1,0.4)"}, "-=0.3")
        .from("#kevin-face", {scale: 0.2, rotation: -25, opacity: 0, duration: 1, ease: "elastic.out(1,0.5)"}, 0.2)
        .from(".ask", {y: 30, opacity: 0, duration: 0.5}, 0.6)
-       .from(".hero .lede, .hero .row .btn, .when", {y: 24, opacity: 0, stagger: 0.07, duration: 0.5}, 0.8);
-  gsap.to("#kevin-face", {y: -14, rotation: 2, duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut"});
+       .from(".hero .lede, .hero .row .btn, .when", {y: 24, opacity: 0, stagger: 0.07, duration: 0.5}, 0.8)
+       .from(".pop", {scale: 0, rotation: 30, stagger: 0.15, duration: 0.6, ease: "back.out(3)"}, 1.1);
+  gsap.to(".pop.a", {y: -10, duration: 1.6, yoyo: true, repeat: -1, ease: "sine.inOut"});
+  gsap.to(".pop.b", {y: 10, duration: 1.9, yoyo: true, repeat: -1, ease: "sine.inOut"});
+  gsap.to("#kevin-face", {y: -10, rotation: 2, duration: 1.8, yoyo: true, repeat: -1, ease: "sine.inOut"});
   gsap.to("#qmark", {rotation: 26, y: -8, duration: 0.6, yoyo: true, repeat: -1, ease: "sine.inOut", transformOrigin: "50% 90%"});
   gsap.to("#sweat", {y: 34, opacity: 0, duration: 1.4, repeat: -1, repeatDelay: 1.2, ease: "power1.in"});
   gsap.to("#mouth", {attr: {ry: 30, rx: 34}, duration: 0.9, yoyo: true, repeat: -1, ease: "sine.inOut"});
@@ -378,7 +395,7 @@ if (!calm && window.gsap) {
   gsap.from("#kfig", {scrollTrigger: {trigger: "#kevin", start: "top 75%"}, x: -200, rotation: -30, opacity: 0, duration: 1, ease: "back.out(1.4)"});
   gsap.to("#wave", {rotation: -22, transformOrigin: "120px 170px", duration: 0.35, yoyo: true, repeat: -1, ease: "sine.inOut"});
   gsap.from(".file li", {scrollTrigger: {trigger: ".file", start: "top 85%"}, x: 80, opacity: 0, stagger: 0.12, duration: 0.6, ease: "back.out(2)"});
-  gsap.from(".item", {scrollTrigger: {trigger: "#merch", start: "top 85%"}, y: 100, rotation: (i) => [-8, 3, 7][i], opacity: 0, stagger: 0.14, duration: 0.9, ease: "back.out(1.5)"});
+  gsap.from(".item", {scrollTrigger: {trigger: "#merch", start: "top 85%"}, y: 100, rotation: (i) => [-8, 3, 7, -5, 6][i], opacity: 0, stagger: 0.14, duration: 0.9, ease: "back.out(1.5)"});
   gsap.from(".stamp", {scrollTrigger: {trigger: "#merch", start: "top 70%"}, scale: 3, opacity: 0, stagger: 0.14, duration: 0.5, delay: 0.5, ease: "power4.in"});
 }
 }
