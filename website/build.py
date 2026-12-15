@@ -151,6 +151,7 @@ def short_link(u):
 
 def episode_page(e, prev_e, next_e, others):
     is_long = e in LONG
+    og_img = SITE + "/" + e.get("og", e["thumb"])
     url, ttl = page_url(e), e["title"]
     when = datetime.fromisoformat(e["date"])
     watch = f"https://www.youtube.com/watch?v={e['id']}" if is_long else f"https://www.youtube.com/shorts/{e['id']}"
@@ -183,9 +184,9 @@ def episode_page(e, prev_e, next_e, others):
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
 <meta property="og:type" content="video.other"><meta property="og:site_name" content="Squiggle Sim">
 <meta property="og:url" content="{E(url)}"><meta property="og:title" content="{E(ttl)}"><meta property="og:description" content="{E(desc)}">
-<meta property="og:image" content="{E(SITE + '/' + e['thumb'])}"><meta property="og:image:alt" content="{E(ttl)} thumbnail">
+<meta property="og:image" content="{E(og_img)}"><meta property="og:image:width" content="{1200 if e.get('og') else (960 if is_long else 432)}"><meta property="og:image:height" content="{630 if e.get('og') else (540 if is_long else 768)}"><meta property="og:image:alt" content="{E(ttl)}">
 <meta property="og:video" content="https://www.youtube.com/embed/{E(e['id'])}">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(ttl)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(SITE + '/' + e['thumb'])}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{E(ttl)}"><meta name="twitter:description" content="{E(desc)}"><meta name="twitter:image" content="{E(og_img)}">
 <link rel="preload" href="/fonts/CaveatBrush-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/PatrickHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <style>{PAGE_CSS}</style>

@@ -129,6 +129,50 @@ def page_url(site, title):
     return f"{site}/what-if/{slug(title)}"
 
 
+def og_card(thumb, title, font_bytes):
+    """1200x630 link-preview image (Discord, X, iMessage, WhatsApp): title on the left, the Short's thumbnail on the right."""
+    from PIL import Image, ImageDraw, ImageFont
+    W, H, INK, YEL, RED = 1200, 630, (20, 20, 20), (255, 214, 60), (230, 30, 40)
+    im = Image.new("RGB", (W, H), YEL)
+    d = ImageDraw.Draw(im)
+    th = thumb.convert("RGB")
+    long_form = th.width > th.height
+    tw, tht = (560, 315) if long_form else (304, 540)
+    th = th.resize((tw, tht), Image.LANCZOS)
+    x, y = W - tw - 60, (H - tht) // 2
+    d.rounded_rectangle((x + 12, y + 14, x + tw + 12, y + tht + 14), 22, fill=INK)
+    d.rounded_rectangle((x - 6, y - 6, x + tw + 6, y + tht + 6), 22, fill=INK)
+    mask = Image.new("L", (tw, tht), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw - 1, tht - 1), 17, fill=255)
+    im.paste(th, (x, y), mask)
+    font = lambda n: ImageFont.truetype(io.BytesIO(font_bytes), n)
+    left, maxw = 64, x - 64 - 50
+    for size in (92, 84, 76, 68, 60, 54, 48):
+        f, words, lines, cur = font(size), title.split(), [], ""
+        for w in words:
+            t = (cur + " " + w).strip()
+            if d.textlength(t, font=f) <= maxw:
+                cur = t
+            else:
+                lines.append(cur); cur = w
+        lines.append(cur)
+        if len(lines) * size * 1.08 <= 320:
+            break
+    ty = 135 + (320 - len(lines) * size * 1.08) / 2
+    for ln in lines:
+        d.text((left, ty), ln, font=f, fill=INK); ty += size * 1.08
+    sf = font(44)
+    d.text((left, 62), "squiggle sim", font=sf, fill=INK)
+    lab = "watch the simulation"
+    lw = d.textlength(lab, font=font(34))
+    d.rounded_rectangle((left, H - 112, left + lw + 48, H - 52), 16, fill=RED, outline=INK, width=5)
+    d.text((left + 24, H - 106), lab, font=font(34), fill=(255, 255, 255))
+    d.rectangle((0, 0, W - 1, H - 1), outline=INK, width=10)
+    buf = io.BytesIO()
+    im.save(buf, "JPEG", quality=84)
+    return buf.getvalue()
+
+
 def thumb_webp(ep_dir, size):
     from PIL import Image
     src = ep_dir / "renders" / "thumbnail.jpg"
@@ -152,7 +196,7 @@ def main():
 
     data = json.loads(gh.get_file(f"{wdir}/data/episodes.json"))
     have = {e["id"] for e in data["episodes"]} | {e["id"] for e in data.get("long", [])}
-    new_files, added = {}, []
+    new_files, added, font_bytes = {}, [], None
     for ef in sorted((ROOT / "episodes").glob("*/episode.json")):
         e = json.loads(ef.read_text(encoding="utf-8"))
         y = e.get("youtube") or {}
@@ -179,6 +223,14 @@ def main():
             entry = {"n": int(m.group(1)) if m else len(data["episodes"]) + 1, **entry}
             data["episodes"].insert(0, entry)
         new_files[f"{wdir}/{rel}"] = img
+        try:
+            from PIL import Image
+            font_bytes = font_bytes or gh.get_file(f"{wdir}/fonts/CaveatBrush-Regular.ttf")
+            og_rel = f"img/og/{slug(title)}.jpg"
+            new_files[f"{wdir}/{og_rel}"] = og_card(Image.open(io.BytesIO(img)), title, font_bytes)
+            entry["og"] = og_rel
+        except Exception as ex:
+            say(event="og_skip", msg=str(ex)[:200])
         added.append(title)
     if not added:
         say(event="site_up_to_date"); return
