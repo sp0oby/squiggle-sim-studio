@@ -260,6 +260,12 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(episode_page(e, prev_e, next_e, others), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
+    shop_urls = []
+    if (ROOT / "data/store.json").exists() and (ROOT / "shop.py").exists():
+        import sys
+        sys.path.insert(0, str(ROOT))
+        import shop
+        shop_urls = shop.build(ROOT, SITE, YT, PAGE_CSS, E, ld, NOW)
 
     newest = max(datetime.fromisoformat(e["date"]) for e in eps_live).date().isoformat()
     urls = [f'''  <url>
@@ -283,10 +289,12 @@ def main():
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>''')
+    for u in shop_urls:   # only once the shop is live
+        urls.append(f"  <url>\n    <loc>{E(u)}</loc>\n  </url>")
     (ROOT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                       'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" '
                                       'xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n' + "\n".join(urls) + "\n</urlset>\n", encoding="utf-8")
-    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
+    (ROOT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {SITE}/sitemap.xml\n", encoding="utf-8")
     (ROOT / "site.webmanifest").write_text(json.dumps({
         "name": "Squiggle Sim", "short_name": "Squiggle Sim", "start_url": "/", "display": "standalone",
         "background_color": "#FFD63C", "theme_color": "#FFD63C",

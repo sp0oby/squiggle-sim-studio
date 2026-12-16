@@ -184,6 +184,32 @@ def thumb_webp(ep_dir, size):
     return buf.getvalue()
 
 
+def build_site(gh, wdir, episodes=None, store=None):
+    """Run the website's build.py in a temp folder with the repo's sources; return {repo_path: bytes} of everything it made."""
+    out = {}
+    with tempfile.TemporaryDirectory() as td:
+        t = Path(td)
+        (t / "data").mkdir()
+        (t / "data" / "episodes.json").write_bytes(episodes or gh.get_file(f"{wdir}/data/episodes.json"))
+        sources = ["index.html", "build.py"]
+        for name in ("shop.py", "data/store.json"):   # the shop, if the repo has one
+            try:
+                (t / name).write_bytes(store if (name == "data/store.json" and store) else gh.get_file(f"{wdir}/{name}"))
+                sources.append(name)
+            except Exception:
+                pass
+        for name in ("index.html", "build.py"):
+            (t / name).write_bytes(gh.get_file(f"{wdir}/{name}"))
+        r = subprocess.run([sys.executable, str(t / "build.py")], capture_output=True, text=True, cwd=t)
+        if r.returncode != 0:
+            say(event="error", msg="build.py failed", detail=r.stderr[-600:]); sys.exit(1)
+        for f in sorted(t.rglob("*")):   # everything build.py made: pages, shop, sitemap, 404, ...
+            rel = f.relative_to(t).as_posix()
+            if f.is_file() and rel not in ("build.py", "shop.py") and "__pycache__" not in f.parts:
+                out[f"{wdir}/{rel}"] = f.read_bytes()
+    return out
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry", action="store_true")
@@ -236,18 +262,7 @@ def main():
         say(event="site_up_to_date"); return
     data["episodes"].sort(key=lambda x: x["date"], reverse=True)
 
-    with tempfile.TemporaryDirectory() as td:
-        t = Path(td)
-        (t / "data").mkdir()
-        (t / "data" / "episodes.json").write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
-        for name in ("index.html", "build.py"):
-            (t / name).write_bytes(gh.get_file(f"{wdir}/{name}"))
-        r = subprocess.run([sys.executable, str(t / "build.py")], capture_output=True, text=True, cwd=t)
-        if r.returncode != 0:
-            say(event="error", msg="build.py failed", detail=r.stderr[-600:]); sys.exit(1)
-        for f in sorted(t.rglob("*")):   # everything build.py made: home page, episode pages, sitemap, 404, ...
-            if f.is_file() and f.name != "build.py" and "__pycache__" not in f.parts:
-                new_files[f"{wdir}/{f.relative_to(t).as_posix()}"] = f.read_bytes()
+    new_files.update(build_site(gh, wdir, episodes=json.dumps(data, indent=1, ensure_ascii=False).encode()))
 
     if a.dry:
         say(event="dry_run", would_add=added, files=sorted(new_files)); return

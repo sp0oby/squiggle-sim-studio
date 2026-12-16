@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thanks for your order | Squiggle Sim</title>
+<meta name="description" content="Order received.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.squigglesim.xyz/shop/thanks">
+<meta name="theme-color" content="#FFD63C">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:site_name" content="Squiggle Sim"><meta property="og:title" content="Thanks for your order | Squiggle Sim"><meta property="og:description" content="Order received."><meta property="og:url" content="https://www.squigglesim.xyz/shop/thanks">
+<link rel="preload" href="/fonts/CaveatBrush-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/PatrickHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/shop/shop.css">
+
+</head>
+<body>
+<div class="ribbon">Preview: the shop isn't open yet, so checkout is switched off.</div>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="/"><img src="/img/icon-192.png" alt="" width="44" height="44">squiggle sim</a>
+<a class="btn" href="/shop" style="box-shadow:none;border-color:transparent;background:none">shop</a>
+<button class="navcart" type="button" data-open-cart aria-label="Open cart"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 4h2.6l2.3 11h10.4L21 7H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.7" fill="currentColor"/><circle cx="17" cy="19.5" r="1.7" fill="currentColor"/></svg>cart <b data-count>0</b></button></div></nav>
+<main>
+<div class="wrap" style="padding:90px 20px 120px;text-align:center"><h1 style="font-size:clamp(60px,9vw,110px)">order received!</h1>
+<p style="font-size:22px;max-width:46ch;margin:10px auto 30px">Kevin is already panicking about getting it printed. You'll get a receipt by email now, and tracking once it ships.</p>
+<div class="row" style="justify-content:center"><a class="btn red big" href="/">back to the simulations</a><a class="btn big" href="/shop">keep shopping</a></div></div>
+<script>try{localStorage.removeItem("ss-cart")}catch(e){}</script>
+</main>
+<div class="drawer" id="cart" aria-hidden="true">
+  <div class="shade" data-close-cart></div>
+  <aside role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <header><h2 id="cart-title">your cart</h2><button class="x" type="button" data-close-cart aria-label="Close cart">x</button></header>
+    <ul class="lines" id="lines"></ul>
+    <div class="foot">
+      <div class="sum"><span>subtotal</span><span id="subtotal">$0</span></div>
+      <small id="shipnote">Shipping and any tax are added at checkout.</small>
+      <button class="btn red big" type="button" id="checkout">check out</button>
+      <p class="note" id="cartnote" hidden></p>
+    </div>
+  </aside>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/shop">Shop</a><a href="https://www.youtube.com/@SquiggleSim" target="_blank" rel="noopener">YouTube</a><span>&copy; 2026 Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
+<script src="/shop/cart.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,203 @@
+{
+ "live": false,
+ "currency": "usd",
+ "shipping": {
+  "countries": [
+   "US"
+  ],
+  "standard_cents": 599,
+  "label": "Standard shipping (3 to 8 business days)",
+  "free_over_cents": 7500
+ },
+ "products": [
+  {
+   "slug": "shocked-tee",
+   "name": "the shocked tee",
+   "price_cents": 2800,
+   "blurb": "Kevin's face the second he realizes what we're about to simulate. Soft, lightweight cotton in Squiggle Sim yellow.",
+   "details": [
+    "Bella+Canvas 3001, 100% airlume combed cotton",
+    "Printed front, water-based ink",
+    "Unisex fit, true to size",
+    "Printed when you order, so nothing goes to waste"
+   ],
+   "images": [
+    "img/merch/tee.webp",
+    "img/shop/tee-front-art.webp"
+   ],
+   "printful": {
+    "find": "bella + canvas 3001",
+    "color": "Yellow",
+    "placement": "front",
+    "file": "print/tee-front.png"
+   },
+   "options": {
+    "size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "upcharge_cents": {
+    "2XL": 200
+   },
+   "size_chart": {
+    "unit": "inches",
+    "cols": [
+     "width",
+     "length"
+    ],
+    "rows": {
+     "S": [
+      18,
+      28
+     ],
+     "M": [
+      20,
+      29
+     ],
+     "L": [
+      22,
+      30
+     ],
+     "XL": [
+      24,
+      31
+     ],
+     "2XL": [
+      26,
+      32
+     ]
+    }
+   }
+  },
+  {
+   "slug": "what-if-hoodie",
+   "name": "the what if? hoodie",
+   "price_cents": 5200,
+   "blurb": "For asking the big questions in comfort. Heavyweight black hoodie with Kevin drawn in white chalk lines.",
+   "details": [
+    "Gildan 18500 heavy blend, 50% cotton 50% polyester",
+    "Front print, double-lined hood, front pouch pocket",
+    "Unisex fit, size up for a roomier feel",
+    "Printed when you order"
+   ],
+   "images": [
+    "img/merch/hoodie.webp",
+    "img/shop/hoodie-front-art.webp"
+   ],
+   "printful": {
+    "find": "gildan 18500",
+    "color": "Black",
+    "placement": "front",
+    "file": "print/hoodie-front.png"
+   },
+   "options": {
+    "size": [
+     "S",
+     "M",
+     "L",
+     "XL",
+     "2XL"
+    ]
+   },
+   "upcharge_cents": {
+    "2XL": 300
+   },
+   "size_chart": {
+    "unit": "inches",
+    "cols": [
+     "width",
+     "length"
+    ],
+    "rows": {
+     "S": [
+      20,
+      27
+     ],
+     "M": [
+      22,
+      28
+     ],
+     "L": [
+      24,
+      29
+     ],
+     "XL": [
+      26,
+      30
+     ],
+     "2XL": [
+      28,
+      31
+     ]
+    }
+   }
+  },
+  {
+   "slug": "kevin-mug",
+   "name": "the kevin mug",
+   "price_cents": 1700,
+   "blurb": "Kevin on both sides, so he's shocked at you whichever hand you drink with. Holds enough coffee for one full simulation.",
+   "details": [
+    "11 oz white ceramic, glossy finish",
+    "Dishwasher and microwave safe",
+    "Printed all the way around",
+    "Printed when you order"
+   ],
+   "images": [
+    "img/merch/mug.webp",
+    "img/shop/mug-wrap-art.webp"
+   ],
+   "printful": {
+    "find": "white glossy mug",
+    "variant": "11 oz",
+    "placement": "default",
+    "file": "print/mug-wrap.png"
+   },
+   "options": {}
+  },
+  {
+   "slug": "sticker-sheet",
+   "name": "sticker sheet",
+   "price_cents": 900,
+   "blurb": "Six Squiggle Sim stickers on one sheet: Kevin, the big red question mark, and a few things he'd say if he could stop screaming.",
+   "details": [
+    "Kiss-cut vinyl, peel each one off",
+    "Sheet is about 5.8 by 8.3 inches",
+    "Matte finish, water resistant",
+    "Printed when you order"
+   ],
+   "images": [
+    "img/merch/stickers.webp",
+    "img/shop/sticker-sheet-art.webp"
+   ],
+   "printful": {
+    "find": "kiss-cut sticker sheet",
+    "placement": "default",
+    "file": "print/sticker-sheet.png"
+   },
+   "options": {}
+  },
+  {
+   "slug": "kevin-plush",
+   "name": "kevin plush",
+   "later": true,
+   "blurb": "A squishy Kevin with a felt question mark. Coming as a limited drop.",
+   "images": [
+    "img/merch/plush.webp"
+   ]
+  },
+  {
+   "slug": "kevin-figure",
+   "name": "kevin figure",
+   "later": true,
+   "blurb": "Kevin in vinyl, mid-wave, on a Squiggle Sim base. Coming as a limited drop.",
+   "images": [
+    "img/merch/toy.webp"
+   ]
+  }
+ ]
+}
