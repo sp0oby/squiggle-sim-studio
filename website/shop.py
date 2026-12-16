@@ -14,29 +14,6 @@ SHOP_CSS = """
 .navcart{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:6px 16px;border:4px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;background:var(--paper);font:400 22px/1 "Brush",cursive;cursor:pointer;box-shadow:5px 6px 0 var(--ink);color:var(--ink)}
 .navcart b{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:15px;background:var(--red);color:#fff;font:400 18px/1 "Brush",cursive;border:3px solid var(--ink)}
 .navcart:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--ink)}
-.shophead{padding:56px 0 34px}.shophead h1{font-size:clamp(56px,9vw,112px);margin:0 0 10px}
-.shophead p{font-size:21px;max-width:52ch;margin:0}
-.perks{display:flex;flex-wrap:wrap;gap:12px 28px;margin:26px 0 0;padding:0;list-style:none;font-size:18px}
-.perks li{display:flex;align-items:center;gap:10px}.perks svg{width:28px;height:28px;flex:none}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:34px;padding:10px 0 80px}
-.prod{display:block;text-decoration:none;color:var(--ink)}
-.prod .ph{position:relative;border:4px solid var(--ink);border-radius:20px;overflow:hidden;background:var(--paper);box-shadow:8px 9px 0 var(--ink);transition:transform .2s,box-shadow .2s}
-.prod:nth-child(3n+1) .ph{transform:rotate(-1.2deg)}.prod:nth-child(3n+2) .ph{transform:rotate(.9deg)}
-.prod:hover .ph{transform:rotate(0) translateY(-6px);box-shadow:11px 14px 0 var(--ink)}
-.prod img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.prod .alt{position:absolute;inset:0;opacity:0;transition:opacity .25s}.prod:hover .alt{opacity:1}
-.prod h2{font-size:34px;margin:18px 4px 2px}.prod p{margin:0 4px;font-size:20px}
-.prod .soon{position:absolute;top:14px;right:-36px;transform:rotate(30deg);background:var(--ink);color:var(--yel);font:400 18px/1 "Brush",cursive;padding:8px 44px}
-.pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:54px;padding:30px 0 70px;align-items:start}
-.gal .main{border:5px solid var(--ink);border-radius:24px;overflow:hidden;background:var(--paper);box-shadow:10px 12px 0 var(--ink)}
-.gal .main img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
-.thumbs{display:flex;gap:14px;margin-top:22px}
-.thumbs button{width:92px;height:92px;padding:0;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);cursor:pointer;opacity:.6}
-.thumbs button[aria-pressed=true]{opacity:1;box-shadow:4px 5px 0 var(--ink)}
-.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
-.pp h1{font-size:clamp(52px,6.5vw,84px);margin:0 0 8px}
-.price{font:400 42px/1 "Brush",cursive;margin:0 0 18px}
-.pp .blurb{font-size:21px;margin:0 0 26px;max-width:46ch}
 fieldset{border:0;padding:0;margin:0 0 22px}
 legend{font-size:18px;margin-bottom:10px;display:flex;gap:14px;align-items:baseline}
 legend button{background:none;border:0;padding:0;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
@@ -52,15 +29,11 @@ legend button{background:none;border:0;padding:0;font:inherit;text-decoration:un
 .qty output{min-width:34px;text-align:center;font:400 26px/1 "Brush",cursive}
 .btn.big{min-height:58px;font-size:26px;padding:8px 28px;border-radius:16px 12px 18px 14px}
 .btn[disabled]{opacity:.55;cursor:not-allowed;transform:none!important}
-.facts{list-style:none;padding:0;margin:0 0 24px;font-size:18px}
-.facts li{padding-left:30px;position:relative;margin:0 0 8px}
-.facts li::before{content:"";position:absolute;left:4px;top:.55em;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
-.ship{border:4px dashed var(--ink);border-radius:16px;padding:14px 18px;font-size:17px;background:rgba(255,255,255,.55)}
 dialog.chart{border:5px solid var(--ink);border-radius:20px;padding:26px 30px;box-shadow:10px 12px 0 var(--ink);max-width:min(520px,92vw)}
 dialog.chart::backdrop{background:rgba(20,20,20,.55)}
 dialog.chart table{border-collapse:collapse;width:100%;font-size:19px;margin:12px 0 18px}
 dialog.chart th,dialog.chart td{border-bottom:3px solid var(--ink);padding:8px 10px;text-align:left}
-.drawer{position:fixed;inset:0;z-index:50;visibility:hidden}
+.drawer{position:fixed;inset:0;z-index:50;visibility:hidden;overflow:hidden}
 .drawer.open{visibility:visible}
 .drawer .shade{position:absolute;inset:0;background:rgba(20,20,20,.5);opacity:0;transition:opacity .25s}
 .drawer.open .shade{opacity:1}
@@ -81,20 +54,124 @@ dialog.chart th,dialog.chart td{border-bottom:3px solid var(--ink);padding:8px 1
 .foot small{display:block;font-size:15px;margin-bottom:14px}
 .foot .btn{width:100%;justify-content:center}
 .note{margin:14px 0 0;font-size:17px;padding:12px 14px;border:3px solid var(--ink);border-radius:12px;background:var(--yel)}
-.later{padding:60px 0 80px;border-top:4px solid var(--ink)}
-.later h2{font-size:clamp(40px,5vw,62px);margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:26px;translate:-50% 220%;visibility:hidden;background:var(--ink);color:var(--yel);font:400 24px/1 "Brush",cursive;padding:16px 24px;border-radius:16px;border:4px solid var(--yel);transition:translate .3s;z-index:60}
 .toast.on{translate:-50% 0;visibility:visible}
 .logo{white-space:nowrap}
 @media(max-width:480px){nav .wrap>a.btn{display:none}}
 @media(max-width:820px){.pp{grid-template-columns:1fr;gap:34px}.thumbs button{width:76px;height:76px}}
 @media (prefers-reduced-motion:reduce){.drawer aside,.prod .ph{transition:none}}
+
+/* ---------- hero ---------- */
+.shero{overflow:hidden;border-bottom:4px solid var(--ink);position:relative}
+.shero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:560px;padding-top:30px;padding-bottom:40px}
+.hand{font:400 34px/1 "Brush",cursive;color:var(--red);margin:0 0 4px;transform:rotate(-4deg);display:inline-block}
+.shero h1{font-size:clamp(84px,13vw,176px);line-height:.82;margin:0 0 22px;letter-spacing:-.01em}
+.shero .lede{font-size:22px;max-width:40ch;margin:0 0 28px}
+.sh-art{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center}
+.sh-art .rays{position:absolute;inset:-6%;width:112%;height:112%;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-tee{position:absolute;left:8%;top:14%;width:68%;height:auto;border:5px solid var(--ink);border-radius:26px;box-shadow:12px 14px 0 var(--ink);transform:rotate(-5deg);background:#fff}
+.kev{position:absolute;right:0;bottom:2%;width:42%;transform:rotate(8deg);animation:peek 3.2s ease-in-out infinite}
+@keyframes peek{50%{transform:rotate(3deg) translateY(-10px)}}
+.bubble{position:absolute;right:2%;top:2%;background:#fff;border:4px solid var(--ink);border-radius:22px;padding:12px 18px;font:400 26px/1.05 "Brush",cursive;box-shadow:6px 7px 0 var(--ink);transform:rotate(5deg);margin:0}
+.bubble::after{content:"";position:absolute;left:30px;bottom:-20px;border:12px solid transparent;border-top:14px solid var(--ink)}
+.star{position:absolute;width:46px;animation:twk 2.4s ease-in-out infinite}.star.s1{left:0;bottom:16%}.star.s2{left:62%;top:-2%;width:34px;animation-delay:-1.2s}
+@keyframes twk{50%{transform:scale(1.25) rotate(20deg)}}
+/* ---------- ticker band ---------- */
+.bandwrap{overflow:hidden;margin-top:-20px;padding:10px 0;position:relative;z-index:3}
+.sticker-band{background:var(--red);color:#fff;border-block:4px solid var(--ink);overflow:hidden;white-space:nowrap;transform:rotate(-1.4deg);margin:0 -10px}
+.sticker-band .tk{display:inline-block;padding:14px 0;font:400 28px/1 "Brush",cursive;animation:tick 26s linear infinite}
+.sticker-band span{margin:0 22px}.sticker-band i{font-style:normal;color:var(--yel)}
+@keyframes tick{to{transform:translateX(-50%)}}
+/* ---------- product drop (black band) ---------- */
+.drop{background:var(--ink);color:var(--yel);padding:90px 0 100px;margin-top:-30px}
+.dh{margin-bottom:40px}.dh h2{font-size:clamp(50px,7vw,92px);display:inline-block;position:relative}
+.squig{position:absolute;left:0;bottom:-14px;width:100%;height:20px}
+.dh p{font-size:21px;margin:18px 0 0;max-width:50ch}
+.drop .dh p{color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:32px}
+.grid.two{grid-template-columns:repeat(auto-fill,minmax(250px,340px))}
+.prod{display:flex;flex-direction:column;text-decoration:none;color:var(--ink);background:var(--paper);border:4px solid var(--ink);border-radius:22px;box-shadow:8px 9px 0 var(--yel);transition:transform .2s,box-shadow .2s}
+.prod:nth-child(odd){transform:rotate(-1deg)}.prod:nth-child(even){transform:rotate(.8deg)}
+a.prod:hover{transform:rotate(0) translateY(-8px);box-shadow:12px 15px 0 var(--red)}
+.prod .ph{position:relative;border-bottom:4px solid var(--ink);border-radius:18px 18px 0 0;overflow:hidden}
+.prod img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.prod .alt{position:absolute;inset:0;opacity:0;transition:opacity .25s}a.prod:hover .alt{opacity:1}
+.pricetag{position:absolute;left:14px;top:14px;background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:50px;padding:8px 16px;font:400 26px/1 "Brush",cursive;transform:rotate(-8deg);box-shadow:3px 4px 0 var(--ink)}
+.pricetag.soon{background:var(--yel);color:var(--ink)}
+.cb{padding:18px 20px 20px;display:flex;flex-direction:column;gap:6px;flex:1}
+.cb h3{font-size:34px}.cb p{margin:0;font-size:17px;line-height:1.35;flex:1}
+.go{display:inline-flex;align-items:center;gap:8px;font:400 22px/1 "Brush",cursive;color:var(--red);margin-top:8px}
+a.prod:hover .go svg{transform:translateX(5px)}.go svg{transition:transform .2s}
+/* ---------- perks ---------- */
+.perks2{padding:70px 0}
+.perks2 .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px}
+.perk{background:var(--paper);border:4px solid var(--ink);border-radius:18px 24px 16px 22px;padding:22px 24px;box-shadow:6px 7px 0 var(--ink)}
+.perk svg{width:46px;height:46px}.perk h3{font-size:32px;margin:8px 0 4px}.perk p{margin:0;font-size:18px}
+/* ---------- coming later ---------- */
+.later{background:var(--paper);border-top:4px solid var(--ink);padding:80px 0 90px}
+.soonitem{box-shadow:8px 9px 0 var(--ink);border-style:dashed}
+.soonitem img{filter:saturate(.85)}
+/* ---------- product page ---------- */
+.pwrap{position:relative}
+.crumbs{font-size:17px;margin:22px 0 0}
+.pp{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:50px;padding:24px 0 80px;align-items:start}
+.gal{position:sticky;top:96px}
+.gal .main{position:relative;border:5px solid var(--ink);border-radius:26px;background:var(--paper);box-shadow:12px 14px 0 var(--ink);transform:rotate(-1.2deg)}
+.gal .main img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:21px}
+.gal .star{right:-16px;top:-18px;left:auto;bottom:auto;width:56px}
+.thumbs{display:flex;gap:14px;margin-top:26px}
+.thumbs button{width:92px;height:92px;padding:0;border:4px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--paper);cursor:pointer;opacity:.6}
+.thumbs button[aria-pressed=true]{opacity:1;box-shadow:4px 5px 0 var(--ink)}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.info{background:var(--paper);border:5px solid var(--ink);border-radius:22px 28px 20px 26px;padding:34px 34px 30px;box-shadow:12px 14px 0 var(--ink)}
+.info h1{font-size:clamp(48px,5.6vw,74px);margin:0 0 12px}
+.price{margin:0 0 18px}.price span{display:inline-block;background:var(--red);color:#fff;border:4px solid var(--ink);border-radius:50px;padding:8px 20px;font:400 38px/1 "Brush",cursive;transform:rotate(-3deg);box-shadow:4px 5px 0 var(--ink)}
+.info .blurb{font-size:20px;margin:0 0 24px}
+.facts{list-style:none;padding:20px 0 0;margin:0 0 22px;font-size:17px;border-top:3px dashed var(--ink)}
+.facts li{padding-left:30px;position:relative;margin:0 0 8px}
+.facts li::before{content:"";position:absolute;left:4px;top:.5em;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+.ship{display:flex;gap:12px;align-items:center;background:var(--yel);border:3px solid var(--ink);border-radius:14px;padding:12px 16px;font-size:16px;margin:0}
+.ship svg{flex:none}
+.review{background:var(--yel);border-top:4px solid var(--ink);padding:60px 0}
+.review .wrap{display:flex;gap:34px;align-items:center;max-width:900px}
+.rk{width:150px;flex:none;transform:rotate(-8deg)}
+.review blockquote{margin:0;background:var(--paper);border:4px solid var(--ink);border-radius:24px;padding:24px 30px;box-shadow:8px 9px 0 var(--ink);position:relative}
+.review blockquote::before{content:"";position:absolute;left:-26px;top:40%;border:13px solid transparent;border-right:16px solid var(--ink)}
+.review p{font:400 clamp(26px,3vw,36px)/1.15 "Brush",cursive;margin:0 0 10px}
+.review cite{font-style:normal;font-size:17px}
+@media(max-width:860px){.shero .wrap{grid-template-columns:1fr;min-height:0}.sh-art{max-width:420px}.pp{grid-template-columns:1fr;gap:34px}.gal{position:static}.info{padding:26px 22px}}
+@media(max-width:560px){.review .wrap{flex-direction:column;text-align:center}.rk{width:110px}.review blockquote::before{display:none}.bubble{font-size:20px}}
+@media (prefers-reduced-motion:reduce){.sh-art .rays,.kev,.star,.sticker-band .tk{animation:none}}
 """
 
 CART_ICON = '<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M3 4h2.6l2.3 11h10.4L21 7H7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9.5" cy="19.5" r="1.7" fill="currentColor"/><circle cx="17" cy="19.5" r="1.7" fill="currentColor"/></svg>'
 PERKS = [('<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="none" stroke="#141414" stroke-width="2.4" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="#E61E28" stroke="#141414" stroke-width="1.6"/><circle cx="17" cy="18" r="2" fill="#E61E28" stroke="#141414" stroke-width="1.6"/>', "free US shipping over $75"),
          ('<path d="M12 3c4 3 6 6 6 10a6 6 0 0 1-12 0c0-4 2-7 6-10Z" fill="#fff" stroke="#141414" stroke-width="2.4"/><path d="M9 14c1 2 2 2.5 3 2.5" fill="none" stroke="#E61E28" stroke-width="2.4" stroke-linecap="round"/>', "printed when you order, nothing wasted"),
          ('<rect x="4" y="9" width="16" height="11" rx="2" fill="#fff" stroke="#141414" stroke-width="2.4"/><path d="M8 9V7a4 4 0 0 1 8 0v2" fill="none" stroke="#141414" stroke-width="2.4"/><circle cx="12" cy="14.5" r="1.8" fill="#E61E28"/>', "secure checkout by Stripe")]
+
+
+ARROW = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+STAR = '<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3 24 15 37 16 27 24 30 37 20 30 10 37 13 24 3 16 16 15Z" fill="#E61E28" stroke="#141414" stroke-width="3" stroke-linejoin="round"/></svg>'
+TRUCK = '<svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" fill="#fff" stroke="#141414" stroke-width="2.2" stroke-linejoin="round"/><circle cx="7" cy="18" r="2" fill="#E61E28" stroke="#141414" stroke-width="1.6"/><circle cx="17" cy="18" r="2" fill="#E61E28" stroke="#141414" stroke-width="1.6"/></svg>'
+KEVIN = '''<svg viewBox="0 0 400 400" aria-hidden="true"><path d="M200 50 C290 46 352 110 350 200 C356 290 292 352 200 348 C110 352 46 292 50 200 C44 110 108 52 200 50Z" fill="#fff" stroke="#141414" stroke-width="14" stroke-linejoin="round"/>
+<ellipse cx="148" cy="170" rx="44" ry="48" fill="#fff" stroke="#141414" stroke-width="10"/><ellipse cx="252" cy="170" rx="44" ry="48" fill="#fff" stroke="#141414" stroke-width="10"/>
+<circle class="pu" cx="160" cy="186" r="13" fill="#141414"/><circle class="pu" cx="264" cy="186" r="13" fill="#141414"/><ellipse cx="200" cy="272" rx="30" ry="40" fill="#141414"/>
+<path d="M330 40c18-18 52-8 46 18-4 16-24 18-24 36" fill="none" stroke="#E61E28" stroke-width="16" stroke-linecap="round"/><circle cx="352" cy="124" r="9" fill="#E61E28"/>
+<ellipse cx="362" cy="236" rx="9" ry="13" fill="#5AAAFF" stroke="#141414" stroke-width="3"/></svg>'''
+
+
+def _rays():
+    import math
+    out = []
+    for i in range(24):
+        a = i / 24 * 2 * math.pi
+        r1 = 98 if i % 2 else 80
+        out.append(f'<line x1="{38 * math.cos(a):.1f}" y1="{38 * math.sin(a):.1f}" x2="{r1 * math.cos(a):.1f}" y2="{r1 * math.sin(a):.1f}" stroke="#141414" stroke-width="{3 if i % 2 else 4.5}" stroke-linecap="round"/>')
+    return "".join(out)
+
+
+RAYS = _rays()
 
 
 def money(c):
@@ -182,24 +259,45 @@ def build(root, site, yt, page_css, E, ld, now):
 </html>
 '''
 
-    def card(p):
+    def tag(p):
+        if p.get("later"):
+            return '<span class="pricetag soon">soon</span>'
+        return f'<span class="pricetag">{"from " if p.get("upcharge_cents") else ""}{money(p["price_cents"])}</span>'
+
+    def card(p, small=False):
         imgs = p["images"]
         alt_img = f'<img class="alt" src="/{E(imgs[1])}" alt="" loading="lazy" width="1000" height="1000">' if len(imgs) > 1 else ""
-        price = "coming later" if p.get("later") else ("from " if p.get("upcharge_cents") else "") + money(p["price_cents"])
-        tag = '<span class="soon">soon</span>' if p.get("later") else ""
-        inner = f'''<div class="ph"><img src="/{E(imgs[0])}" alt="{E(p['name'])}" loading="lazy" width="640" height="640">{alt_img}{tag}</div>
-<h2>{E(p['name'])}</h2><p>{price}</p>'''
-        return f'<div class="prod">{inner}</div>' if p.get("later") else f'<a class="prod" href="/shop/{E(p["slug"])}">{inner}</a>'
+        inner = f'''<div class="ph"><img src="/{E(imgs[0])}" alt="{E(p['name'])}" loading="lazy" width="640" height="640">{alt_img}{tag(p)}</div>
+<div class="cb"><h3>{E(p['name'])}</h3><p>{E(p['blurb'].split('. ')[0].rstrip('.'))}.</p>{'' if p.get('later') else '<span class="go">see it ' + ARROW + '</span>'}</div>'''
+        cls = "prod soonitem" if p.get("later") else "prod"
+        return f'<div class="{cls}">{inner}</div>' if p.get("later") else f'<a class="{cls}" href="/shop/{E(p["slug"])}">{inner}</a>'
 
-    perks = "".join(f'<li><svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg>{t}</li>' for svg, t in PERKS)
     later = [p for p in prods if p.get("later")]
-    body = f'''<div class="wrap">
-<header class="shophead"><h1>the merch shop</h1>
-<p>Kevin's face, on things you can actually own. Everything is printed when you order it and shipped straight to you.</p>
-<ul class="perks">{perks}</ul></header>
-<div class="grid">{"".join(card(p) for p in sellable)}</div>
-</div>
-{f'<section class="later"><div class="wrap"><h2>coming as limited drops</h2><p style="font-size:20px;margin:0 0 30px">Kevin in plush and vinyl. These get made in one batch, so they will open for a short time only. <a href="{E(yt)}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> to hear first.</p><div class="grid" style="padding-bottom:0">{"".join(card(p) for p in later)}</div></div></section>' if later else ""}'''
+    tick = "".join(f"<span>{t}</span><i>*</i>" for t in ["printed when you order", "free US shipping over " + money(sh["free_over_cents"]), "kevin approved", "secure checkout by stripe", "nothing sits in a warehouse"]) * 2
+    perks = "".join(f'<div class="perk"><svg viewBox="0 0 24 24" aria-hidden="true">{svg}</svg><h3>{h}</h3><p>{t}</p></div>' for (svg, t), h in zip(PERKS, ["free shipping", "made fresh", "safe checkout"]))
+    body = f'''<header class="shero"><div class="wrap">
+  <div class="sh-copy">
+    <p class="hand">the official</p>
+    <h1>merch<br>shop</h1>
+    <p class="lede">Kevin's face, on things you can actually own. Everything is printed the moment you order it and shipped straight to your door.</p>
+    <div class="row"><a class="btn red big" href="#drop">shop the first drop</a><a class="btn big" href="#later">what's coming</a></div>
+  </div>
+  <div class="sh-art" aria-hidden="true">
+    <svg class="rays" viewBox="-100 -100 200 200">{RAYS}</svg>
+    <img class="hero-tee" src="/{E(sellable[0]['images'][0])}" alt="" width="640" height="640">
+    <div class="kev">{KEVIN}</div>
+    <p class="bubble">wait... is that<br>MY face?!</p>
+    <span class="star s1">{STAR}</span><span class="star s2">{STAR}</span>
+  </div>
+</div></header>
+<div class="bandwrap" aria-hidden="true"><div class="sticker-band"><div class="tk">{tick}</div></div></div>
+<section class="drop" id="drop"><div class="wrap">
+  <div class="dh"><h2>the first drop<svg class="squig" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M3 12 C40 2 60 20 100 10 S160 2 200 11 S260 18 297 7" fill="none" stroke="#E61E28" stroke-width="6" stroke-linecap="round"/></svg></h2>
+  <p>{len(sellable)} things. All of them have Kevin on them. That's the whole idea.</p></div>
+  <div class="grid">{"".join(card(p) for p in sellable)}</div>
+</div></section>
+<section class="perks2"><div class="wrap">{perks}</div></section>
+{f'<section class="later" id="later"><div class="wrap"><div class="dh"><h2>coming as limited drops</h2><p>Kevin in plush and vinyl. These get made in one batch, so they open for a short time only. <a href="{E(yt)}?sub_confirmation=1" target="_blank" rel="noopener">Subscribe on YouTube</a> to hear first.</p></div><div class="grid two">{"".join(card(p) for p in later)}</div></div></section>' if later else ""}'''
     (out / "index.html").write_text(page("Shop | Squiggle Sim", "Squiggle Sim merch: the shocked tee, the what if? hoodie, the Kevin mug and stickers.", "/shop", body), encoding="utf-8")
 
     for p in sellable:
@@ -212,7 +310,7 @@ def build(root, site, yt, page_css, E, ld, now):
             radios = "".join(f'<label><input type="radio" name="size" value="{E(v["sku"])}" data-price="{v["price_cents"]}"{" checked" if v["size"] == "M" else ""}><span>{E(v["size"])}</span></label>' for v in vs)
             sc = p.get("size_chart")
             chart_btn = '<button type="button" data-chart>size guide</button>' if sc else ""
-            sizes = f'<fieldset><legend>size {chart_btn}</legend><div class="sizes">{radios}</div></fieldset>'
+            sizes = f'<fieldset><legend>pick a size {chart_btn}</legend><div class="sizes">{radios}</div></fieldset>'
             if sc:
                 rows = "".join(f"<tr><td>{E(k)}</td>" + "".join(f"<td>{x}</td>" for x in v) + "</tr>" for k, v in sc["rows"].items())
                 chart = f'''<dialog class="chart" id="chart"><h2 style="font-size:40px">size guide</h2><p style="margin:4px 0 0">Measured flat, in {E(sc["unit"])}. Width is armpit to armpit.</p>
@@ -220,27 +318,29 @@ def build(root, site, yt, page_css, E, ld, now):
 <form method="dialog"><button class="btn" type="submit">got it</button></form></dialog>'''
         default = next((v for v in vs if v["size"] == "M"), vs[0])
         facts = "".join(f"<li>{E(d)}</li>" for d in p.get("details", []))
+        others = [o for o in prods if o is not p][:3]
         data = {"@context": "https://schema.org", "@type": "Product", "name": p["name"], "description": p["blurb"],
                 "image": [site + "/" + i for i in imgs], "brand": {"@type": "Brand", "name": "Squiggle Sim"}, "sku": default["sku"],
                 "offers": {"@type": "Offer", "priceCurrency": store["currency"].upper(), "price": f"{default['price_cents'] / 100:.2f}",
                            "availability": "https://schema.org/InStock" if live else "https://schema.org/PreOrder",
                            "url": f"{site}/shop/{p['slug']}"}}
-        body = f'''<div class="wrap">
-<p class="crumbs" style="font-size:17px;margin:22px 0 0"><a href="/shop">Shop</a> / {E(p["name"])}</p>
+        body = f'''<div class="pwrap"><div class="wrap">
+<p class="crumbs"><a href="/shop">Shop</a> / {E(p["name"])}</p>
 <div class="pp">
-  <div class="gal"><div class="main"><img id="mainimg" src="/{E(imgs[0])}" alt="{E(p['name'])}" width="1000" height="1000"></div><div class="thumbs">{thumbs}</div></div>
+  <div class="gal"><div class="main"><img id="mainimg" src="/{E(imgs[0])}" alt="{E(p['name'])}" width="1000" height="1000"><span class="star s1">{STAR}</span></div><div class="thumbs">{thumbs}</div></div>
   <form class="info" id="buy" data-sku="{E(default['sku'])}">
     <h1>{E(p["name"])}</h1>
-    <p class="price" id="price">{money(default["price_cents"])}</p>
+    <p class="price"><span id="price">{money(default["price_cents"])}</span></p>
     <p class="blurb">{E(p["blurb"])}</p>
     {sizes}
     <div class="buy"><div class="qty"><button type="button" data-q="-1" aria-label="One fewer">-</button><output id="q">1</output><button type="button" data-q="1" aria-label="One more">+</button></div>
     <button class="btn red big" type="submit">{CART_ICON}add to cart</button></div>
     <ul class="facts">{facts}</ul>
-    <p class="ship">Ships in 3 to 8 business days after printing. {money(sh["standard_cents"])} US shipping, free over {money(sh["free_over_cents"])}.</p>
+    <p class="ship">{TRUCK}<span>Printed when you order, then ships in 3 to 8 business days. {money(sh["standard_cents"])} US shipping, free over {money(sh["free_over_cents"])}.</span></p>
   </form>
-</div>
-</div>
+</div></div></div>
+<section class="review"><div class="wrap"><div class="rk">{KEVIN}</div><blockquote><p>&ldquo;{E(p.get("kevin", ""))}&rdquo;</p><cite>Kevin, professional simulation survivor &middot; &#9733;&#9733;&#9733;&#9733;&#9733;</cite></blockquote></div></section>
+<section class="drop"><div class="wrap"><div class="dh"><h2>more kevin</h2></div><div class="grid">{"".join(card(o) for o in others)}</div></div></section>
 {chart}'''
         d = out / p["slug"]
         d.mkdir(exist_ok=True)

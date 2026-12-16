@@ -71,7 +71,8 @@
       32
      ]
     }
-   }
+   },
+   "kevin": "I wore this through nineteen simulations. Ants, gravity, the soda ocean. Still soft."
   },
   {
    "slug": "what-if-hoodie",
@@ -134,7 +135,8 @@
       31
      ]
     }
-   }
+   },
+   "kevin": "Warm enough for the 8 minutes the sun vanished. I checked."
   },
   {
    "slug": "kevin-mug",
@@ -157,7 +159,8 @@
     "placement": "default",
     "file": "print/mug-wrap.png"
    },
-   "options": {}
+   "options": {},
+   "kevin": "My face, staring at you, every single morning. You're welcome."
   },
   {
    "slug": "sticker-sheet",
@@ -179,7 +182,8 @@
     "placement": "default",
     "file": "print/sticker-sheet.png"
    },
-   "options": {}
+   "options": {},
+   "kevin": "Put me on your laptop. I've survived worse."
   },
   {
    "slug": "kevin-plush",
@@ -188,7 +192,8 @@
    "blurb": "A squishy Kevin with a felt question mark. Coming as a limited drop.",
    "images": [
     "img/merch/plush.webp"
-   ]
+   ],
+   "kevin": "Squishy. Unlike the time I got flattened by a falling pigeon."
   },
   {
    "slug": "kevin-figure",
@@ -197,7 +202,8 @@
    "blurb": "Kevin in vinyl, mid-wave, on a Squiggle Sim base. Coming as a limited drop.",
    "images": [
     "img/merch/toy.webp"
-   ]
+   ],
+   "kevin": "Finally, a version of me that doesn't get launched into space."
   }
  ]
 }
