@@ -51,6 +51,12 @@ section h2{font-size:clamp(38px,5vw,60px);margin-bottom:20px}
 .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px}
 footer{border-top:4px solid var(--ink);padding:34px 0;font-size:17px}footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 .top.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+dialog.sug{border:5px solid var(--ink);border-radius:22px;padding:26px 28px;box-shadow:10px 12px 0 var(--ink);max-width:min(520px,92vw);background:var(--yel);color:var(--ink)}
+dialog.sug::backdrop{background:rgba(20,20,20,.55)}
+dialog.sug h2{font-size:44px;margin-bottom:6px}dialog.sug p{font-size:18px;margin:0 0 14px}
+dialog.sug textarea{width:100%;font:400 24px/1.25 "Hand",sans-serif;padding:12px 14px;border:4px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;margin-bottom:12px}
+dialog.sug .step{font-size:16px}dialog.sug .ok{margin:12px 0 0;font:400 22px/1 "Brush",cursive;color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.top,.top.wide{grid-template-columns:1fr}.player{max-width:340px;margin:0 auto;width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "VideoObject", "name": "What If Every Ant Declared War on Us? (SIMULATION)", "description": "20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.", "thumbnailUrl": ["https://www.squigglesim.xyz/img/what-if-every-ant-declared-war-full-simulation.webp"], "uploadDate": "2026-12-04T16:25:01-05:00", "contentUrl": "https://www.youtube.com/watch?v=mm40SGizp6c", "embedUrl": "https://www.youtube.com/embed/mm40SGizp6c", "publisher": {"@id": "https://www.squigglesim.xyz/#org"}, "inLanguage": "en", "url": "https://www.squigglesim.xyz/what-if/what-if-every-ant-declared-war-on-us-simulation", "duration": "PT9M6S"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Squiggle Sim", "item": "https://www.squigglesim.xyz/"}, {"@type": "ListItem", "position": 2, "name": "Simulations", "item": "https://www.squigglesim.xyz/#episodes"}, {"@type": "ListItem", "position": 3, "name": "What If Every Ant Declared War on Us? (SIMULATION)", "item": "https://www.squigglesim.xyz/what-if/what-if-every-ant-declared-war-on-us-simulation"}]}]}</script>
@@ -70,7 +76,7 @@ footer{border-top:4px solid var(--ink);padding:34px 0;font-size:17px}footer .wra
       <h1>What If Every Ant Declared War on Us? (SIMULATION)</h1>
       <p class="meta">Full simulation &middot; <time datetime="2026-12-04T16:25:01-05:00">December 4, 2026</time></p>
       <p class="lede">20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.</p>
-      <div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=mm40SGizp6c" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>watch on youtube</a><a class="btn" href="/#machine">suggest a what-if</a></div>
+      <div class="row"><a class="btn red" href="https://www.youtube.com/watch?v=mm40SGizp6c" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>watch on youtube</a><button class="btn" type="button" id="sugBtn">suggest a what-if</button></div>
     </div>
   </div>
 </div>
@@ -86,9 +92,22 @@ footer{border-top:4px solid var(--ink);padding:34px 0;font-size:17px}footer .wra
   <div class="pager"><span></span></div>
 </div></section>
 </main>
+<dialog class="sug" id="sug" aria-labelledby="sugT">
+  <h2 id="sugT">suggest a what-if</h2>
+  <p>Kevin reads every comment. If we simulate your idea, you get credited in the video.</p>
+  <label for="sugIn" class="vh">Your what-if</label>
+  <textarea id="sugIn" rows="3" maxlength="200">What if </textarea>
+  <p class="step"><b>1.</b> Hit the button: we copy your idea and open this video on YouTube.<br><b>2.</b> Paste it as a comment. Done.</p>
+  <div class="row"><a class="btn red" id="sugGo" href="https://www.youtube.com/watch?v=mm40SGizp6c" target="_blank" rel="noopener">copy it &amp; open YouTube</a><button class="btn" type="button" id="sugX">cancel</button></div>
+  <p class="ok" id="sugOk" aria-live="polite"></p>
+</dialog>
 <footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/#faq">FAQ</a><a href="https://www.youtube.com/@SquiggleSim" target="_blank" rel="noopener">YouTube</a><a href="https://www.tiktok.com/@squiggle.sim" target="_blank" rel="noopener">TikTok</a><a href="https://www.instagram.com/squigglesim/" target="_blank" rel="noopener">Instagram</a><span>&copy; 2026 Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
 <script>
 {const p=document.getElementById("player");p.querySelector("button").addEventListener("click",()=>{p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/mm40SGizp6c?autoplay=1&rel=0" title="What If Every Ant Declared War on Us? (SIMULATION)" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';});}
+{const d=document.getElementById("sug"),t=document.getElementById("sugIn"),ok=document.getElementById("sugOk");
+document.getElementById("sugBtn").addEventListener("click",()=>{d.showModal();t.focus();t.setSelectionRange(t.value.length,t.value.length);});
+document.getElementById("sugX").addEventListener("click",()=>d.close());
+document.getElementById("sugGo").addEventListener("click",()=>{let v=t.value.trim();if(v&&!/[?!.]$/.test(v))v+="?";if(v.length>8&&navigator.clipboard){navigator.clipboard.writeText(v).then(()=>{ok.textContent="Copied! Paste it in the comments.";},()=>{});}});}
 </script>
 </body>
 </html>

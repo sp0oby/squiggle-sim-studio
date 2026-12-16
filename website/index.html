@@ -370,6 +370,8 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
 .mrow .btn{color:var(--ink)}
 .mrow .btn.red{color:#fff}
 .copied{font-size:18px}
+.own{display:block;font:400 22px/1 "Brush",cursive;margin:18px 0 8px}
+.ownin{width:100%;font:400 22px/1.25 "Hand",sans-serif;padding:12px 14px;border:4px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;margin-bottom:6px}
 @media(max-width:700px){.reels{grid-template-columns:1fr}.reels b{font-size:34px}}
 </style>
 <section class="machine wavy" id="machine">
@@ -384,10 +386,11 @@ nav .btn{min-height:44px;font-size:20px;padding:6px 14px;box-shadow:4px 4px 0 va
         <div class="reel"><ul id="r2"></ul></div>
       </div>
       <p class="out" id="out" aria-live="polite">...press spin.</p>
+      <label class="own" for="own">...or write your own:</label>
+      <textarea id="own" class="ownin" rows="2" maxlength="200" placeholder="What if every dog could talk for one minute?"></textarea>
       <div class="mrow">
         <button class="btn red" id="spin" type="button">spin it</button>
-        <button class="btn" id="copy" type="button">copy my idea</button>
-        <a class="btn" id="send" href="https://www.youtube.com/shorts/lViEv4Qb2fU" target="_blank" rel="noopener">paste it in the comments</a>
+        <a class="btn" id="send" href="https://www.youtube.com/shorts/C_OuPLGHQGI" target="_blank" rel="noopener">copy it &amp; open YouTube</a>
         <span class="copied" id="copied"></span>
       </div>
     </div>
@@ -564,11 +567,17 @@ document.getElementById("spin").onclick = () => {
   out.textContent = "...";
   setTimeout(() => { out.textContent = idea(); if (window.gsap && !calm) gsap.from(out, {scale: 0.7, rotation: -3, duration: 0.5, ease: "back.out(3)"}); }, calm ? 0 : 2100);
 };
-document.getElementById("copy").onclick = async () => {
-  const t = out.textContent.startsWith("What if") ? out.textContent : idea();
-  try { await navigator.clipboard.writeText(t); document.getElementById("copied").textContent = "Copied. Now paste it under our latest Short."; }
-  catch { document.getElementById("copied").textContent = "Copy didn't work here: select the line above and copy it yourself."; }
-};
+const own = document.getElementById("own");
+own.addEventListener("input", () => { document.getElementById("copied").textContent = ""; });
+// one click: copy the idea (your own if you typed one, else the machine's) and open the newest Short to paste it
+document.getElementById("send").addEventListener("click", () => {
+  let t = own.value.trim();
+  if (t && !/^what if/i.test(t)) t = "What if " + t;
+  if (t && !/[?!.]$/.test(t)) t += "?";
+  if (!t) t = out.textContent.startsWith("What if") ? out.textContent : idea();
+  if (navigator.clipboard) navigator.clipboard.writeText(t).then(
+    () => { document.getElementById("copied").textContent = "Copied! Paste it as a comment. If we simulate it, you get credited."; }, () => {});
+});
 
 // burst rays (built once)
 const rays = document.getElementById("rays");

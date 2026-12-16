@@ -139,6 +139,12 @@ section h2{font-size:clamp(38px,5vw,60px);margin-bottom:20px}
 .pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px}
 footer{border-top:4px solid var(--ink);padding:34px 0;font-size:17px}footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
 .top.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+dialog.sug{border:5px solid var(--ink);border-radius:22px;padding:26px 28px;box-shadow:10px 12px 0 var(--ink);max-width:min(520px,92vw);background:var(--yel);color:var(--ink)}
+dialog.sug::backdrop{background:rgba(20,20,20,.55)}
+dialog.sug h2{font-size:44px;margin-bottom:6px}dialog.sug p{font-size:18px;margin:0 0 14px}
+dialog.sug textarea{width:100%;font:400 24px/1.25 "Hand",sans-serif;padding:12px 14px;border:4px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;margin-bottom:12px}
+dialog.sug .step{font-size:16px}dialog.sug .ok{margin:12px 0 0;font:400 22px/1 "Brush",cursive;color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 @media(max-width:760px){.top,.top.wide{grid-template-columns:1fr}.player{max-width:340px;margin:0 auto;width:100%}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}"""
 
@@ -207,7 +213,7 @@ def episode_page(e, prev_e, next_e, others):
       <h1>{E(ttl)}</h1>
       <p class="meta">{"Full simulation" if is_long else "Episode " + str(e.get("n", ""))} &middot; <time datetime="{E(e['date'])}">{when:%B} {when.day}, {when.year}</time></p>
       <p class="lede">{E(e['description'])}</p>
-      <div class="row"><a class="btn red" href="{E(watch)}" target="_blank" rel="noopener">{YT_ICON}watch on youtube</a><a class="btn" href="/#machine">suggest a what-if</a></div>
+      <div class="row"><a class="btn red" href="{E(watch)}" target="_blank" rel="noopener">{YT_ICON}watch on youtube</a><button class="btn" type="button" id="sugBtn">suggest a what-if</button></div>
     </div>
   </div>
 </div>
@@ -223,9 +229,22 @@ def episode_page(e, prev_e, next_e, others):
   {pager}
 </div></section>
 </main>
+<dialog class="sug" id="sug" aria-labelledby="sugT">
+  <h2 id="sugT">suggest a what-if</h2>
+  <p>Kevin reads every comment. If we simulate your idea, you get credited in the video.</p>
+  <label for="sugIn" class="vh">Your what-if</label>
+  <textarea id="sugIn" rows="3" maxlength="200">What if </textarea>
+  <p class="step"><b>1.</b> Hit the button: we copy your idea and open this video on YouTube.<br><b>2.</b> Paste it as a comment. Done.</p>
+  <div class="row"><a class="btn red" id="sugGo" href="{E(watch)}" target="_blank" rel="noopener">copy it &amp; open YouTube</a><button class="btn" type="button" id="sugX">cancel</button></div>
+  <p class="ok" id="sugOk" aria-live="polite"></p>
+</dialog>
 <footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a>{"".join(f'<a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))}<span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
 <script>
 {{const p=document.getElementById("player");p.querySelector("button").addEventListener("click",()=>{{p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/{E(e['id'])}?autoplay=1&rel=0" title="{E(ttl)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}});}}
+{{const d=document.getElementById("sug"),t=document.getElementById("sugIn"),ok=document.getElementById("sugOk");
+document.getElementById("sugBtn").addEventListener("click",()=>{{d.showModal();t.focus();t.setSelectionRange(t.value.length,t.value.length);}});
+document.getElementById("sugX").addEventListener("click",()=>d.close());
+document.getElementById("sugGo").addEventListener("click",()=>{{let v=t.value.trim();if(v&&!/[?!.]$/.test(v))v+="?";if(v.length>8&&navigator.clipboard){{navigator.clipboard.writeText(v).then(()=>{{ok.textContent="Copied! Paste it in the comments.";}},()=>{{}});}}}});}}
 </script>
 </body>
 </html>
@@ -246,6 +265,9 @@ def main():
     s = p.read_text(encoding="utf-8")
     for tag, body in (("EPISODES", cards()), ("MERCH", merch()), ("FAQ", faq()), ("JSONLD", home_jsonld())):
         s = fill(s, tag, body)
+    newest_short = next((e for e in EPS if live(e)), None)
+    if newest_short:
+        s = re.sub(r'(<a class="btn" id="send" href=")[^"]*(")', lambda m: m.group(1) + f"https://www.youtube.com/shorts/{newest_short['id']}" + m.group(2), s)
     p.write_text(s, encoding="utf-8")
 
     shown = [e for e in ALL if live(e)]
