@@ -38,7 +38,7 @@ FAQ = [
     ("Who is Kevin?",
      "Kevin is the stick figure who lives through every simulation. He gets launched, buried, flattened into a cartoon and paid minimum wage for homework, but he's never really hurt. Kevin suffers so you don't have to."),
     ("How often do new videos come out?",
-     "A new Short goes up every day at 4:30 PM Eastern on YouTube. TikTok and Instagram are coming soon."),
+     "A new Short goes up every day at 4:30 PM Eastern on YouTube, and the same simulations are on TikTok (@squiggle.sim) and Instagram (@squigglesim)."),
     ("Can I suggest a what-if?",
      "Yes. Leave your idea in the comments of any Short, or spin the what-if machine on this site for inspiration. Viewer ideas really do get simulated: the ocean turning into fresh water came from a comment."),
     ("Is there Squiggle Sim merch?",
@@ -85,7 +85,7 @@ def home_jsonld():
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Squiggle Sim", "url": SITE + "/",
            "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-512.png", "width": 512, "height": 512},
            "description": "A daily YouTube Shorts channel that simulates ridiculous what-ifs with real numbers, in doodles.",
-           "sameAs": [YT]}
+           "sameAs": [u for u in (YT, D.get("tiktok"), D.get("instagram")) if u]}
     site = {"@type": "WebSite", "@id": SITE + "/#website", "name": "Squiggle Sim", "alternateName": "SquiggleSim",
             "url": SITE + "/", "description": "One ridiculous what-if a day, simulated with real numbers, in doodles.",
             "publisher": ORG, "inLanguage": "en"}
@@ -223,7 +223,7 @@ def episode_page(e, prev_e, next_e, others):
   {pager}
 </div></section>
 </main>
-<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a><span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
+<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a>{"".join(f'<a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))}<span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
 <script>
 {{const p=document.getElementById("player");p.querySelector("button").addEventListener("click",()=>{{p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/{E(e['id'])}?autoplay=1&rel=0" title="{E(ttl)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}});}}
 </script>
