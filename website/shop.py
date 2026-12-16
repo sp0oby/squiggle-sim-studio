@@ -65,7 +65,7 @@ dialog.chart th,dialog.chart td{border-bottom:3px solid var(--ink);padding:8px 1
 .shero{overflow:hidden;border-bottom:4px solid var(--ink);position:relative}
 .shero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:center;min-height:560px;padding-top:30px;padding-bottom:40px}
 .hand{font:400 34px/1 "Brush",cursive;color:var(--red);margin:0 0 4px;transform:rotate(-4deg);display:inline-block}
-.shero h1{font-size:clamp(84px,13vw,176px);line-height:.82;margin:0 0 22px;letter-spacing:-.01em}
+.shero h1{font-size:clamp(64px,8.4vw,120px);line-height:.95;margin:0 0 30px;white-space:nowrap}
 .shero .lede{font-size:22px;max-width:40ch;margin:0 0 28px}
 .sh-art{position:relative;aspect-ratio:1;max-width:540px;width:100%;justify-self:center}
 .sh-art .rays{position:absolute;inset:-6%;width:112%;height:112%;animation:spin 60s linear infinite}
@@ -278,7 +278,7 @@ def build(root, site, yt, page_css, E, ld, now):
     body = f'''<header class="shero"><div class="wrap">
   <div class="sh-copy">
     <p class="hand">the official</p>
-    <h1>merch<br>shop</h1>
+    <h1>merch shop</h1>
     <p class="lede">Kevin's face, on things you can actually own. Everything is printed the moment you order it and shipped straight to your door.</p>
     <div class="row"><a class="btn red big" href="#drop">shop the first drop</a><a class="btn big" href="#later">what's coming</a></div>
   </div>
