@@ -200,6 +200,12 @@ def make(ep):
     im.resize((180, 320), Image.LANCZOS).save(ep / "qa" / "thumbnail_small.png")
     print(json.dumps({"event": "thumbnail", "file": str(out.relative_to(ROOT)), "kb": out.stat().st_size // 1024,
                       "headline": lines, "size": size}), flush=True)
+    try:   # Instagram/TikTok cover that survives their 3:4 profile-grid crop
+        sys.path.insert(0, str(Path(__file__).parent))
+        import ig_cover
+        ig_cover.for_episode(ep)
+    except Exception as ex:
+        print(json.dumps({"event": "cover_skip", "msg": str(ex)[:200]}), flush=True)
 
 
 if __name__ == "__main__":
