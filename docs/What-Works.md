@@ -31,3 +31,17 @@ What it means:
 - Weekly long video #1 (ants, 9 min): 12 views in a week. Long videos get almost no traffic at 18 subscribers.
 
 Next check: compare these numbers for the Shorts made after Dec 11 (fresh topics + first-10-seconds rules).
+
+## Opening frame: Kevin first (Dec 16, 2026)
+| episode | line 1 | first frame | stayed to watch | 48 h views |
+|---|---|---|---|---|
+| ep017 energy drink | "Kevin just showered in two hundred cups of coffee." | Kevin alone, energy drink pouring on him | **72.3%** | ~1.5K (top video) |
+| ep018 farted | "All of Earth just farted at the same second." | world scale | 53.0% | 1.2K (32% from YouTube search) |
+| ep019 christmas | "Christmas morning just lasted one second." | crowded tree, confetti, cut-off "RIIIP!" | 53.8% | 598 (402 under typical) |
+| ep020 group chat | "Every pocket on Earth just buzzed at once." | crowded globe of phones | 59.8% | 703 at 6 h (267 under typical) |
+
+Takeaways:
+- Open on Kevin, big and alone, with one absurd thing happening to him. The world-scale number goes in line 2.
+- Crowded openings (a full globe, many icons, confetti) read as noise in a fast feed, and people swipe.
+- Shorts get almost all their views in the first ~48 hours (ep017 got 0 views in its last 48 h). The opening decides each video's total.
+- Topics people actually search for (farts, 32% of views from search) get a second source of views beyond the feed.

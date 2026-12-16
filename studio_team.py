@@ -156,8 +156,12 @@ def build_agents():
   read. For a comic beat before a punchline, give that line "pause": 0.6 (seconds of silence AFTER it), 1 to 3 times
   per Short. Don't chop text into strings of tiny one-word sentences: one "Upside down." is fine, three in a row
   sounds robotic. Write numbers as words ("twenty quadrillion").
-- COLD OPEN: line 1 is the most outrageous payoff of the episode, said in under 3 seconds ("In eight minutes, every
-  one of us freezes."), then the question. Never open on a slow setup.
+- COLD OPEN: line 1 is the most outrageous payoff of the episode, said in under 3 seconds, then the question.
+  Never open on a slow setup.
+- LINE 1 HAPPENS TO KEVIN (Studio data, Dec 2026: "Kevin just showered in two hundred cups of coffee" kept 72% of
+  viewers; "Christmas morning just lasted one second" and "Every pocket on Earth just buzzed at once" kept only 54 to
+  60%). Line 1 = Kevin + one concrete, visual, absurd thing happening to him right now, in under 10 words. Not the
+  whole planet, not an abstract summary. The world-scale number comes in line 2.
 - THE FIRST 10 SECONDS DECIDE EVERYTHING (our Studio data, 14 Shorts: 30 to 47% swipe away at once, and most of the
   rest who leave do it in the first 10 s; whoever is still there at 10 s watches to the end). So lines 1 to 3:
   line 1 under 10 words; line 2 a bigger "wait, what?" consequence or the shocking real number, inside 5 s; line 3
@@ -206,8 +210,12 @@ running Kevin gag, real numbers in every section, and the comment CTA only at th
   readable picture, NO text, big simple shapes, mid-action (e.g. the swarm still pouring onto Kevin). It's rendered
   for ~2.5 seconds and the last frame is kept, so simulations can play out; don't use c.cue() in it.
 - Add "sfx" entries in script.json for ambience (skitter, whoosh...) where it helps; keep it light.
-- COLD OPEN: the first scene shows a big, busy, dramatic picture from the very first frame (the swarm already pouring
-  in, the toilet already erupting). No empty title card: the QA check fails if under 4% of the stage is drawn at 0.2 s.
+- COLD OPEN (Studio data: Kevin-first openings keep 72% of viewers, crowded world-scale openings only 54 to 60%):
+  the first frame is KEVIN, big and centered, mid-reaction, with ONE absurd thing happening to him (the energy-drink
+  shower pouring on him, the toilet erupting under him). One clear subject, plenty of empty space, readable at a
+  glance on a phone. NOT a crowded globe, a wall of icons, or confetti everywhere: that reads as noise and people
+  swipe. Big sound-effect words must fit fully inside the stage. The world-scale picture comes at line 2.
+  No empty title card either: the QA check fails if under 4% of the stage is drawn at 0.2 s.
 - THE FIRST 10 SECONDS: that's where we lose viewers (Studio data). A clearly new picture at least every 2 seconds:
   cut, zoom, something huge entering, a number slamming in. Nothing on screen may sit still for 2 s in that stretch.
   Check it with  .venv\\Scripts\\python.exe -m engine.video EP --sheet 0.2,2,4,6,8,10  and look: six different frames.
@@ -237,7 +245,9 @@ Judge, honestly and specifically:
 - THE FIRST 10 SECONDS (the most important check; it's where our viewers leave): run
   .venv\\Scripts\\python.exe -m engine.video EP --sheet 0.2,2,4,6,8,10  and LOOK. FIX if two neighboring frames look
   about the same, if any of lines 1 to 3 is setup or explanation instead of escalation, or if a 15-year-old scrolling
-  fast wouldn't understand the absurd premise from the 0.2 s frame alone.
+  fast wouldn't understand the absurd premise from the 0.2 s frame alone. Also FIX if Kevin isn't the clear focal
+  point at 0.2 s, if that frame is crowded (many small objects, a full globe, confetti everywhere), or if any text or
+  sound-effect word is cut off at the edge. Kevin-first openings keep 72% of viewers; crowded ones 54 to 60%.
   The YouTube cut must end on the kicker (no CTA) and loop cleanly back into the opening.
 - The YouTube cut: if EP/yt exists, read EP/yt/qa/qa_report.json and LOOK at EP/yt/qa/sheet.png: it must be a complete
   30 to 45 s story on its own. A failing cut is a FIX item (usually: mark different lines tiktok_only).
