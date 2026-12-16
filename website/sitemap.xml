@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.squigglesim.xyz/</loc>
-    <lastmod>2026-12-15</lastmod>
+    <lastmod>2026-12-16</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://www.squigglesim.xyz/img/og.png</image:loc></image:image>
@@ -17,6 +17,19 @@
       <video:description>20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.</video:description>
       <video:player_loc>https://www.youtube.com/embed/mm40SGizp6c</video:player_loc>
       <video:publication_date>2026-12-04T16:25:01-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-group-chat-pinged-at-once</loc>
+    <lastmod>2026-12-16</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-group-chat-pinged-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-group-chat-pinged-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Every Group Chat Pinged at Once?</video:title>
+      <video:description>Every pocket on Earth just buzzed at the same second. Then everyone replied. A whole day of messages, landing in one second. What happens next?</video:description>
+      <video:player_loc>https://www.youtube.com/embed/C_OuPLGHQGI</video:player_loc>
+      <video:publication_date>2026-12-16T10:53:49-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
@@ -203,6 +216,19 @@
     </video:video>
   </url>
   <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-human-jumped-at-once</loc>
+    <lastmod>2026-12-01</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-jumped-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-jumped-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Every Human Jumped At Once?</video:title>
+      <video:description>What if all 8 billion of us jumped at the exact same moment? Earth barely notices. Kevin, however, is a second late.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/bgoCOS0uZsk</video:player_loc>
+      <video:publication_date>2026-12-01T16:05:29-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://www.squigglesim.xyz/what-if/what-if-every-chicken-crossed-the-road-at-once</loc>
     <lastmod>2026-12-01</lastmod>
     <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-chicken-crossed-the-road-at-once.webp</image:loc></image:image>
@@ -225,19 +251,6 @@
       <video:description>What if the SpaceX share promised to every US kid were worth a million dollars? A doodle what-if, with real numbers and a Mars twist.</video:description>
       <video:player_loc>https://www.youtube.com/embed/EeZ7-lygXjQ</video:player_loc>
       <video:publication_date>2026-11-30T11:15:35-05:00</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-    </video:video>
-  </url>
-  <url>
-    <loc>https://www.squigglesim.xyz/what-if/what-if-every-human-jumped-at-once</loc>
-    <lastmod>2026-12-01</lastmod>
-    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-jumped-at-once.webp</image:loc></image:image>
-    <video:video>
-      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-human-jumped-at-once.webp</video:thumbnail_loc>
-      <video:title>What If Every Human Jumped At Once?</video:title>
-      <video:description>What if all 8 billion of us jumped at the exact same moment? Earth barely notices. Kevin, however, is a second late.</video:description>
-      <video:player_loc>https://www.youtube.com/embed/bgoCOS0uZsk</video:player_loc>
-      <video:publication_date>2026-12-01T16:05:29-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>

@@ -3,6 +3,35 @@
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
+   "n": 20,
+   "id": "C_OuPLGHQGI",
+   "title": "What If Every Group Chat Pinged at Once?",
+   "date": "2026-12-16T10:53:49-05:00",
+   "description": "Every pocket on Earth just buzzed at the same second. Then everyone replied. A whole day of messages, landing in one second. What happens next?",
+   "thumb": "img/eps/what-if-every-group-chat-pinged-at-once.webp",
+   "story": [
+    "Every pocket on Earth just buzzed at once.",
+    "What if every group chat pinged at once? One app sends about a hundred billion messages a day. All of them just landed.",
+    "A whole day of buzzing, in one second. Every face-down phone on Earth hops off the table.",
+    "Then everyone replies at once. In twenty thirteen, TV fans in Japan set a record: a hundred and forty-three thousand posts in one second. This is seven hundred thousand times that.",
+    "Kevin's biggest group chat has a thousand and twenty-four people, the maximum. The other thousand and twenty-three just asked: who added Kevin?",
+    "Kevin types: hi, it's me, Kevin. The group now has one person.",
+    "And it doesn't stop. In one study, eighty-nine percent of college students had felt a phone buzz that never happened.",
+    "So days later, nothing has pinged, and people still grab their pockets, sure every pocket on Earth just buzzed at once.",
+    "What should every phone on Earth do next? Type it in the comments, then put yours on silent."
+   ],
+   "sources": [
+    "https://techcrunch.com/2020/10/29/whatsapp-is-now-delivering-roughly-100-billion-messages-a-day/",
+    "https://techcrunch.com/2020/10/29/whatsapp-is-now-delivering-roughly-100-billion-messages-a-day/ (arithmetic: 100,000,000,000 / 86,400 = about 1,157,000 (based on https://techcrunch.com/2020/10/29/whatsapp-is-now-delivering-roughly-100-billion-messages-a-day/))",
+    "https://blog.twitter.com/2013/new-tweets-per-second-record-and-how (blog.x.com returned 403; figure confirmed via search summaries of the Twitter post and https://animenewsnetwork.com/news/2013-08-03/laputa-anime-film-airing-sets-new-twitter-world-record and https://globalvoices.org/2013/08/04/japanese-users-break-tweets-per-second-record/)",
+    "https://animenewsnetwork.com/news/2013-08-03/laputa-anime-film-airing-sets-new-twitter-world-record (arithmetic: 100e9 / 143,199 = 698,326; rounds to 700,000; 100 billion from https://techcrunch.com/2020/10/29/whatsapp-is-now-delivering-roughly-100-billion-messages-a-day/)",
+    "https://www.gsmarena.com/whatsapp_unveils_communities_feature_raises_group_limit_to_1024_participants-news-56392.php (about.fb.com link 404; WhatsApp FAQ page not reachable)",
+    "https://en.wikipedia.org/wiki/Phantom_vibration_syndrome",
+    "https://en.wikipedia.org/wiki/Phantom_vibration_syndrome (premise note: no factual claim)"
+   ],
+   "og": "img/og/what-if-every-group-chat-pinged-at-once.jpg"
+  },
+  {
    "n": 19,
    "id": "lViEv4Qb2fU",
    "title": "What If Every Gift Opened at Once?",
@@ -395,6 +424,34 @@
    "og": "img/og/what-if-the-sun-vanished-for-8-minutes.jpg"
   },
   {
+   "n": 3,
+   "id": "bgoCOS0uZsk",
+   "title": "What If Every Human Jumped At Once?",
+   "date": "2026-12-01T16:05:29-05:00",
+   "description": "What if all 8 billion of us jumped at the exact same moment? Earth barely notices. Kevin, however, is a second late.",
+   "thumb": "img/eps/what-if-every-human-jumped-at-once.webp",
+   "story": [
+    "Everybody on Earth. One countdown. One jump. What actually happens?",
+    "There are about eight point two billion of us. Together we weigh roughly four hundred million tonnes. That's about seventy Great Pyramids, going up.",
+    "First problem: it's night on half the planet. So billions of people set an alarm, get out of bed, and jump in their pajamas.",
+    "Then everyone kicks off at once. Four hundred million tonnes of people shove the planet, and Earth moves less than a thousandth of the width of one atom.",
+    "Then we all land. Thud. About a trillion joules hit the ground. The sun beams more than that onto Earth every ten-thousandth of a second.",
+    "But then, the twist. We live all over a ball. People on one side push Earth one way, people on the far side push it right back. It mostly cancels out.",
+    "So Earth barely notices. Kevin does. Kevin missed the countdown and jumped one second late. Alone. In a library. Final score: Earth, zero damage. Kevin, banned for life."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/World_population",
+    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3408371",
+    "https://bmcpublichealth.biomedcentral.com/articles/10.1186/1471-2458-12-439",
+    "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "https://en.wikipedia.org/wiki/Terminator_(solar",
+    "https://what-if.xkcd.com/8/",
+    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+    "https://what-if.xkcd.com/8/"
+   ],
+   "og": "img/og/what-if-every-human-jumped-at-once.jpg"
+  },
+  {
    "n": 5,
    "id": "L9sSDYJrac0",
    "title": "What If Every Chicken Crossed the Road at Once?",
@@ -449,34 +506,6 @@
     "https://science.nasa.gov/mission/mars-relay-network/"
    ],
    "og": "img/og/what-if-a-spacex-share-were-worth-1-million.jpg"
-  },
-  {
-   "n": 3,
-   "id": "bgoCOS0uZsk",
-   "title": "What If Every Human Jumped At Once?",
-   "date": "2026-12-01T16:05:29-05:00",
-   "description": "What if all 8 billion of us jumped at the exact same moment? Earth barely notices. Kevin, however, is a second late.",
-   "thumb": "img/eps/what-if-every-human-jumped-at-once.webp",
-   "story": [
-    "Everybody on Earth. One countdown. One jump. What actually happens?",
-    "There are about eight point two billion of us. Together we weigh roughly four hundred million tonnes. That's about seventy Great Pyramids, going up.",
-    "First problem: it's night on half the planet. So billions of people set an alarm, get out of bed, and jump in their pajamas.",
-    "Then everyone kicks off at once. Four hundred million tonnes of people shove the planet, and Earth moves less than a thousandth of the width of one atom.",
-    "Then we all land. Thud. About a trillion joules hit the ground. The sun beams more than that onto Earth every ten-thousandth of a second.",
-    "But then, the twist. We live all over a ball. People on one side push Earth one way, people on the far side push it right back. It mostly cancels out.",
-    "So Earth barely notices. Kevin does. Kevin missed the countdown and jumped one second late. Alone. In a library. Final score: Earth, zero damage. Kevin, banned for life."
-   ],
-   "sources": [
-    "https://en.wikipedia.org/wiki/World_population",
-    "https://pmc.ncbi.nlm.nih.gov/articles/PMC3408371",
-    "https://bmcpublichealth.biomedcentral.com/articles/10.1186/1471-2458-12-439",
-    "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-    "https://en.wikipedia.org/wiki/Terminator_(solar",
-    "https://what-if.xkcd.com/8/",
-    "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
-    "https://what-if.xkcd.com/8/"
-   ],
-   "og": "img/og/what-if-every-human-jumped-at-once.jpg"
   },
   {
    "n": 2,
