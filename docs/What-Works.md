@@ -1,36 +1,43 @@
 # What Works (the Analyst keeps this up to date)
 
-## Studio data, Dec 11 (14 Shorts, from YouTube Studio)
-Every Short got the same ~1,000 to 1,400 test views and none was pushed further. The deciding numbers:
+Sample: 19 Shorts, 1 weekly. Checked Dec 16. Small sample: treat everything as a hint, not proof. Stayed% and avg watched are from the Dec 11 Studio pull (ep001 to ep014 only); ep015 to ep019 have none yet. No category has more than 3 Shorts.
 
-| Short | Length | Stayed to watch | Avg watched |
-|---|---|---|---|
-| Ants | 55s | 70% | 26s |
-| Soda ocean | 62s | 68% | 28s |
-| Chickens cross road | 63s | 68% | 23s |
-| Gravity off (cut) | 43s | 67% | 20s |
-| Ocean fresh (cut) | 41s | 65% | 20s |
-| Flush | 64s | 64% | 28s |
-| Party (cut) | 44s | 63% | 16s |
-| AI passwords | 68s | 62% | 22s |
-| Penny (cut) | 41s | 62% | 15s |
-| Jump | 67s | 61% | 29s |
-| Pigeons (cut) | 40s | 59% | 13s |
-| Mars (cut) | 38s | 56% | 15s |
-| Sun vanished | 63s | 53% | 23s |
-| SpaceX share | 67s | 53% | 26s |
+| Short | Length | Stayed | Avg watched | Views (Dec 16) | Likes per 1k |
+|---|---|---|---|---|---|
+| Ants | 55s | 70% | 26s | 1,328 | 25 |
+| Soda ocean | 62s | 68% | 28s | 1,320 | 31 (11 comments, best) |
+| Chickens | 63s | 68% | 23s | 1,475 | 15 |
+| Gravity off (cut) | 43s | 67% | 20s | 1,200 | 14 |
+| Ocean fresh (cut) | 41s | 65% | 20s | 1,351 | 15 |
+| Flush | 64s | 64% | 28s | 1,422 | 27 |
+| Party (cut) | 44s | 63% | 16s | 1,131 | 12 |
+| AI passwords | 68s | 62% | 22s | 965 | 22 |
+| Penny (cut) | 41s | 62% | 15s | 1,173 | 20 |
+| Jump | 67s | 61% | 29s | 1,357 | 19 |
+| Pigeons (cut) | 40s | 59% | 13s | 1,209 | 11 |
+| Mars (cut) | 38s | 56% | 15s | 1,103 | 26 |
+| Sun vanished | 63s | 53% | 23s | 1,304 | 21 |
+| SpaceX share | 67s | 53% | 26s | 331 | 42 (tiny sample) |
+| Homework (school) | n/a | n/a | n/a | 1,157 | 14 |
+| Rage-quit (gaming) | n/a | n/a | n/a | 1,009 | 26 |
+| Energy drink taps (food) | n/a | n/a | n/a | 1,533 | 23 |
+| Farts (human body) | n/a | n/a | n/a | 1,255 | 14 |
+| Gifts (christmas) | n/a | n/a | n/a | 514 (about 1 day old) | 23 |
 
-What it means:
-- 30 to 47% swipe away at once. Shorts that get pushed usually keep 75%+. This is the number to beat.
-- The retention curve drops hard until about second 9, then goes flat: whoever is there at 10 s finishes.
-  The first 10 seconds are the whole problem; endings are fine.
-- Viewers watch about 40% of the video whether it's 40 s or 65 s. Nobody replays the loops yet.
-- Instantly physical, visual chaos wins (ants, soda ocean, chickens, gravity). Abstract, money, news or space
-  ideas lose (Sun, SpaceX, Mars, passwords). Pick ideas you can understand from one frame with the sound off.
-- Audience: 98% new viewers, mostly male 13 to 17, US.
-- Weekly long video #1 (ants, 9 min): 12 views in a week. Long videos get almost no traffic at 18 subscribers.
+## Findings
+- No Short has reached 75% stayed (best: Ants 70%). All plateau at about 1,000 to 1,500 views, so none was pushed. Flat views say little about quality.
+- Retention drops until about second 9, then flattens. The opening 10 seconds are the problem, not the ending.
+- Physical, food-scale chaos leads on stayed% (ants, soda, chickens, gravity: 67 to 70%). Abstract money, space and tech trail (Sun, SpaceX, Mars: 53 to 56%).
+- Energy drink taps (1,533) is the top Short by views. Farts (1,255, 14 likes per 1k) is average: the "human body" gag did not beat food or liquid chaos. Gifts (514) is too young to judge, but is on the slowest pace of any recent Short, so seasonal topics are unproven.
+- Full-length cuts (55 to 68s) average 22 to 29s watched. Cuts of 38 to 44s average 13 to 20s, with similar stayed%. Length does not appear to hurt.
+- Titles: all use "What If ..." and every title has at least one concrete noun. Title style shows no measurable difference.
+- Weakest engagers: pigeons, party, homework, farts (11 to 14 likes per 1k). Best: soda, flush, rage-quit, Mars.
+- Weekly video: 15 views, 4 likes. One video is not enough to learn from.
 
-Next check: compare these numbers for the Shorts made after Dec 11 (fresh topics + first-10-seconds rules).
+## Recommendations
+1. Scout: keep queueing food, liquid or whole-world physical chaos (soda, taps, flush). Hold abstract money, space and tech ideas until one beats 70% stayed. Treat seasonal ideas as one-offs.
+2. Writer and Director: put the peak chaotic image in the first 2 seconds with no setup, and make every beat before second 10 a visual change. Test on the next 5 Shorts.
+3. Packager: keep titles short and visual. Pull stayed% and avg watched for ep015 to ep019 first and add them to this table, so the next analysis can test the food and chaos pattern.
 
 ## Opening frame: Kevin first (Dec 16, 2026)
 | episode | line 1 | first frame | stayed to watch | 48 h views |
