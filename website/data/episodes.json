@@ -3,6 +3,36 @@
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
+   "n": 21,
+   "id": "muoT3CXb17A",
+   "title": "What If Every Gym Floor Turned to Ice?",
+   "date": "2026-12-17T16:30:00-05:00",
+   "description": "Kevin just belly-slid the whole basketball court. What if every gym floor turned to ice mid-game?",
+   "thumb": "img/eps/what-if-every-gym-floor-turned-to-ice.webp",
+   "story": [
+    "Kevin just belly-slid the whole basketball court.",
+    "Every gym floor on Earth just turned to ice, mid-game. Over six hundred million people play basketball. They all just sat down, hard.",
+    "A sneaker grips a gym floor about ten times better than it grips ice. So nobody can stop, and the first fast break ends at the snack bar, in the nachos.",
+    "Then the whole gym goes quiet. That sneaker squeak is rubber grabbing the wood and slipping, over and over, and ice gives it nothing to grab.",
+    "Kevin only wanted a free T-shirt. One running step later, he stopped ninety-four feet away, in the other team's huddle.",
+    "Nobody can reach the hoop, so nobody scores. After four quarters, it's still nothing to nothing.",
+    "The very first basketball game, in eighteen ninety-one, used a soccer ball and two peach baskets. It ended one to nothing.",
+    "So after a hundred and thirty-five years, basketball just lost to two peach baskets. But Kevin got his free T-shirt. He just belly-slid the whole basketball court.",
+    "What should we freeze next? Drop it in the comments, before it slides away."
+   ],
+   "sources": [
+    "https://about.fiba.basketball/en/news/fiba-celebrates-more-than-610-million-players-globally-on-second-edition-of-wbd",
+    "https://openstax.org/books/college-physics-2e/pages/5-1-friction",
+    "https://en.wikipedia.org/wiki/Stick-slip_phenomenon",
+    "https://en.wikipedia.org/wiki/Basketball_court",
+    "https://en.wikipedia.org/wiki/Basketball (NBA 4x12, FIBA 4x10, NCAA women 4x10; NCAA men play halves)",
+    "https://en.wikipedia.org/wiki/History_of_basketball",
+    "https://en.wikipedia.org/wiki/History_of_basketball (arithmetic)",
+    "https://en.wikipedia.org/wiki/Basketball_court (premise note: no factual claim)"
+   ],
+   "og": "img/og/what-if-every-gym-floor-turned-to-ice.jpg"
+  },
+  {
    "n": 20,
    "id": "C_OuPLGHQGI",
    "title": "What If Every Group Chat Pinged at Once?",
