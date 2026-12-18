@@ -47,7 +47,8 @@ Re-check the hard limits every few months; platforms change them.
 - On a new account, post the catch-up backlog at 2 to 3 a day, not all at once.
 
 ## AI labels
-- **TikTok and Instagram:** post with the platform's AI-generated label on. The narration is an AI voice, and both ask for labels on realistic AI audio. Labels don't reduce reach.
+- **TikTok and Instagram:** post WITHOUT the AI-generated label (decided Dec 18, 2026). The visuals are doodles, nothing realistic, and we never impersonate a real person or fake a real event. If a platform adds a label on its own, leave it.
+- Compare views on labeled (Dec 17 to 18) vs label-free posts after a week.
 - **YouTube:** the altered/synthetic disclosure (`ai_label`) only applies to realistic-looking content, so it's normally false for our doodles.
 
 ## After posting

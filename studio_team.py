@@ -292,8 +292,8 @@ PASS needs every hard check passing and no score under 7.""",
   "real numbers + sources for every sim: link in bio". No hashtags inside. instagram.hashtags: AT MOST 5 (Instagram's hard
   limit since Dec 2025; more and it fails), usually the same set as TikTok.
 - ai_label is for YouTube's altered/synthetic disclosure (realistic-looking content): normally false for our doodles.
-  TikTok and Instagram ask for an AI label on realistic AI audio too, and our narration is an AI voice, so the owner posts
-  there WITH the platform's AI-generated label on. Labels don't reduce reach.
+  TikTok and Instagram: the owner posts WITHOUT the AI-generated label (owner's decision, Dec 18 2026). The visuals are
+  doodles, nothing realistic, and we never impersonate a real person or fake a real event.
 - If EP/episode.json has "idea_from", add a line "Idea by <that name>. Thanks!" to the description and thank them in
   pinned_comment ("You asked, we simulated it, <name>.").
 - Check docs/What-Works.md for title shapes that performed well. You may WebSearch what similar Shorts title well.
