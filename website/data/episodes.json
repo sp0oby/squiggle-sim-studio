@@ -3,6 +3,39 @@
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
+   "n": 22,
+   "id": "P4ZedSl0oAA",
+   "title": "What If Every Chicken Nugget Came Back at Once?",
+   "date": "2026-12-18T16:20:06-05:00",
+   "description": "Every nugget ever eaten just came back. Poor Kevin is underneath. Can he survive being buried in 6,000 nuggets? The answer is weirdly delicious.",
+   "thumb": "img/eps/what-if-every-chicken-nugget-came-back-at-once.webp",
+   "story": [
+    "Kevin just got buried in six thousand chicken nuggets.",
+    "Every nugget you ever ate just came back to you. All at once.",
+    "A six-piece a week for twenty years. That's over two hundred pounds of nuggets. Kevin weighs one eighty.",
+    "The most famous ones come in four shapes: bell, ball, bone and boot. Kevin now has a boot on his head. Honestly, it's the nicest hat he owns.",
+    "Nuggets date back to the nineteen fifties, before the moon landing. So the first ones are back too, seventy years cold.",
+    "If everyone on Earth ate like Kevin, that's over eight hundred million tonnes of nuggets. It would outweigh every human alive, combined.",
+    "But a nugget has about forty-five calories. Kevin isn't trapped. He's sitting on a quarter million calories, about a hundred days of food.",
+    "So Kevin eats his way out. On day one hundred, he swallows the last one, and they all come back. Kevin just got buried in six thousand chicken nuggets.",
+    "What should come back next? Leave it in the comments. We'll bring the sauce."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Chicken_McNuggets",
+    "https://en.wikipedia.org/wiki/Chicken_McNuggets (arithmetic)",
+    "https://www.cdc.gov/nchs/fastats/body-measurements.htm",
+    "https://en.wikipedia.org/wiki/Chicken_nugget",
+    "https://en.wikipedia.org/wiki/Apollo_11",
+    "https://en.wikipedia.org/wiki/Chicken_nugget (arithmetic)",
+    "https://www.unfpa.org/data/world-population/WORLD",
+    "https://ourworldindata.org/life-on-earth ; https://pmc.ncbi.nlm.nih.gov/articles/6016768",
+    "https://www.unfpa.org/data/world-population/WORLD ; https://en.wikipedia.org/wiki/Chicken_McNuggets ; https://ourworldindata.org/life-on-earth (arithmetic rechecked)",
+    "https://www.merckmanuals.com/home/multimedia/table/estimated-number-of-calories-needed-based-on-age-sex-and-activity-level ; https://www.aafp.org/pubs/afp/issues/2021/1100/p533.html ; https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf (Appendix 2, page not opened)",
+    "https://en.wikipedia.org/wiki/Chicken_nugget (premise note: no factual claim)"
+   ],
+   "og": "img/og/what-if-every-chicken-nugget-came-back-at-once.jpg"
+  },
+  {
    "n": 21,
    "id": "muoT3CXb17A",
    "title": "What If Every Gym Floor Turned to Ice?",

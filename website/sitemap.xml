@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.squigglesim.xyz/</loc>
-    <lastmod>2026-12-16</lastmod>
+    <lastmod>2026-12-18</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://www.squigglesim.xyz/img/og.png</image:loc></image:image>
@@ -17,6 +17,32 @@
       <video:description>20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.</video:description>
       <video:player_loc>https://www.youtube.com/embed/mm40SGizp6c</video:player_loc>
       <video:publication_date>2026-12-04T16:25:01-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-chicken-nugget-came-back-at-once</loc>
+    <lastmod>2026-12-18</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-chicken-nugget-came-back-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-chicken-nugget-came-back-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Every Chicken Nugget Came Back at Once?</video:title>
+      <video:description>Every nugget ever eaten just came back. Poor Kevin is underneath. Can he survive being buried in 6,000 nuggets? The answer is weirdly delicious.</video:description>
+      <video:player_loc>https://www.youtube.com/embed/P4ZedSl0oAA</video:player_loc>
+      <video:publication_date>2026-12-18T16:20:06-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-every-gym-floor-turned-to-ice</loc>
+    <lastmod>2026-12-17</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-every-gym-floor-turned-to-ice.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-every-gym-floor-turned-to-ice.webp</video:thumbnail_loc>
+      <video:title>What If Every Gym Floor Turned to Ice?</video:title>
+      <video:description>Kevin just belly-slid the whole basketball court. What if every gym floor turned to ice mid-game?</video:description>
+      <video:player_loc>https://www.youtube.com/embed/muoT3CXb17A</video:player_loc>
+      <video:publication_date>2026-12-17T16:30:00-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>
