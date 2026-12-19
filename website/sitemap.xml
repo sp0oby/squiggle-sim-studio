@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.squigglesim.xyz/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://www.squigglesim.xyz/img/og.png</image:loc></image:image>
@@ -17,6 +17,19 @@
       <video:description>20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.</video:description>
       <video:player_loc>https://www.youtube.com/embed/mm40SGizp6c</video:player_loc>
       <video:publication_date>2026-12-04T16:25:01-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-you-grew-6-inches-in-one-night</loc>
+    <lastmod>2026-12-19</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-you-grew-6-inches-in-one-night.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-you-grew-6-inches-in-one-night.webp</video:thumbnail_loc>
+      <video:title>What If You Grew 6 Inches in One Night?</video:title>
+      <video:description>Kevin went to bed 5&#x27;9&quot; and woke up 6&#x27;3&quot;. The ceiling did not survive. A full growth spurt in one night: what would actually happen?</video:description>
+      <video:player_loc>https://www.youtube.com/embed/lBc4xjZUjvs</video:player_loc>
+      <video:publication_date>2026-12-19T17:06:30-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>

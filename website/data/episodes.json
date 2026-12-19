@@ -3,6 +3,38 @@
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
+   "n": 23,
+   "id": "lBc4xjZUjvs",
+   "title": "What If You Grew 6 Inches in One Night?",
+   "date": "2026-12-19T17:06:30-05:00",
+   "description": "Kevin went to bed 5'9\" and woke up 6'3\". The ceiling did not survive. A full growth spurt in one night: what would actually happen?",
+   "thumb": "img/eps/what-if-you-grew-6-inches-in-one-night.webp",
+   "story": [
+    "Kevin's head just went through the bedroom ceiling.",
+    "He grew six inches in one night. Teens at peak growth gain about three to four inches a year. Kevin just did nearly two years, asleep.",
+    "He went to bed five foot nine, on the top bunk. He woke up six foot three, sat up, and met the attic.",
+    "And the night part is real. Your biggest burst of growth hormone comes in deep sleep. Kevin's body just cashed in nearly two years at once.",
+    "A twin mattress is about seventy-five inches long. Kevin is now seventy-five inches long. Not a toe to spare. Like a pencil in a box.",
+    "Grow in every direction, and the math adds about fifty pounds. Overnight. His scale has questions.",
+    "But you already grow every night. Lying down, the discs in your spine soak back up, and you wake up a centimeter or two taller.",
+    "Gravity squishes that back by dinner, but not Kevin's six inches. So every morning, he sits up, and Kevin's head just went through the bedroom ceiling.",
+    "What should grow overnight next? Tell us in the comments."
+   ],
+   "sources": [
+    "https://www.eb.com/science/human-development/Increase-in-body-size ; https://www.msdmanuals.com/professional/pediatrics/growth-and-development/physical-growth-and-sexual-maturation-of-adolescents",
+    "https://www.eb.com/science/human-development/Increase-in-body-size (arithmetic from the fact above)",
+    "https://www.cdc.gov/nchs/fastats/body-measurements.htm",
+    "https://en.wikipedia.org/wiki/Growth_hormone",
+    "https://en.wikipedia.org/wiki/Bed_size",
+    "https://en.wikipedia.org/wiki/Bed_size (arithmetic)",
+    "https://en.wikipedia.org/wiki/Square%E2%80%93cube_law ; https://www.cdc.gov/nchs/fastats/body-measurements.htm (average male weight 199 lb)",
+    "https://scienceblog.com/measurably-taller-wake-go-bed-lose-again-nightfall/ ; https://indianapublicmedia.org/amomentofscience/tall/ (PubMed page unreadable by fetch)",
+    "https://scienceblog.com/measurably-taller-wake-go-bed-lose-again-nightfall/",
+    "https://www.msdmanuals.com/professional/pediatrics/growth-and-development/physical-growth-and-sexual-maturation-of-adolescents (premise note: no factual claim)"
+   ],
+   "og": "img/og/what-if-you-grew-6-inches-in-one-night.jpg"
+  },
+  {
    "n": 22,
    "id": "P4ZedSl0oAA",
    "title": "What If Every Chicken Nugget Came Back at Once?",
