@@ -3,6 +3,38 @@
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
+   "n": 24,
+   "id": "tbUMarv2L6A",
+   "title": "What If Games Came on Floppy Disks?",
+   "date": "2026-12-20T16:11:56-05:00",
+   "description": "Kevin just inserted floppy disk number 80,000. How did we get here? A 100 GB game needs nearly 70,000 floppy disks. Kevin is about to find out how long that takes.",
+   "thumb": "img/eps/what-if-games-came-on-floppy-disks.webp",
+   "story": [
+    "Kevin just inserted floppy disk number eighty thousand.",
+    "What if new games came on floppy disks? A single hundred-gigabyte game needs nearly seventy thousand of them.",
+    "Each disk holds one point four four megabytes, less than a typical phone photo. Stacked up, that's a tower over seven hundred feet tall, taller than the Great Pyramid.",
+    "And they're hard to find. One of the biggest makers stopped selling them in twenty eleven, so Kevin buys used ones online. Disk four hundred is somebody's science homework from nineteen ninety-seven.",
+    "Each disk takes about a minute to load and swap. No sleep, no snacks, that's forty-seven days. Day twenty, Kevin has a beard.",
+    "Games used to be tiny. One of the most famous games of nineteen eighty-five was about forty kilobytes. Thirty-six copies would fit on one floppy.",
+    "But Kevin wants the new one. After forty-seven days, he presses play, and it asks for a twenty-gigabyte update. Nearly fourteen thousand more disks. That's why Kevin just inserted floppy disk number eighty thousand.",
+    "Which ancient tech should Kevin suffer through next? Drop it in the comments. He has time."
+   ],
+   "sources": [
+    "https://en.wikipedia.org/wiki/Floppy_disk",
+    "https://www.techradar.com/news/call-of-duty-modern-warfare-assaults-your-hard-drive-with-the-biggest-install-size-ever-on-pc ; https://www.gamepressure.com/newsroom/call-of-duty-devours-disk-space-heres-when-this-became-a-problem/z3634f",
+    "https://en.wikipedia.org/wiki/Floppy_disk ; arithmetic from https://en.wikipedia.org/wiki/Floppy_disk",
+    "https://discussions.apple.com/thread/8280420 ; https://discussions.apple.com/thread/253375952 (user-reported ranges; no official Apple figure)",
+    "https://www.computerhistory.org/revolution/memory-storage/8/261/1083 ; ECMA/ISO standard dimensions as reported via search (Wikipedia page itself does not state thickness)",
+    "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+    "https://en.wikipedia.org/wiki/Floppy_disk ; https://www.computerworld.com/article/1549660/sony-to-halt-floppy-disk-sales-in-2011.html",
+    "https://en.wikipedia.org/wiki/Floppy_disk ; arithmetic; premise flagged as such",
+    "https://en.wikipedia.org/wiki/Super_Mario_Bros.",
+    "https://en.wikipedia.org/wiki/Floppy_disk ; arithmetic; premise flagged",
+    "https://en.wikipedia.org/wiki/Floppy_disk ; premise note: no factual claim"
+   ],
+   "og": "img/og/what-if-games-came-on-floppy-disks.jpg"
+  },
+  {
    "n": 23,
    "id": "lBc4xjZUjvs",
    "title": "What If You Grew 6 Inches in One Night?",
