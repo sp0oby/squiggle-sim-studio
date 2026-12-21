@@ -295,7 +295,8 @@ PASS needs every hard check passing and no score under 7.""",
 - instagram.caption: same hook question and teaser, plus a line that invites a DM send (sends to friends are Instagram's
   strongest signal for reaching non-followers), e.g. "send this to the friend who'd survive this". Then the line
   "real numbers + sources for every sim: link in bio". No hashtags inside. instagram.hashtags: AT MOST 5 (Instagram's hard
-  limit since Dec 2025; more and it fails), usually the same set as TikTok.
+  limit since Dec 2025; more and it fails), usually the same set as TikTok BUT never #fyp on Instagram (it is a TikTok
+  tag): swap it for #animation.
 - ai_label is for YouTube's altered/synthetic disclosure (realistic-looking content): normally false for our doodles.
   TikTok and Instagram: the owner posts WITHOUT the AI-generated label (owner's decision, Dec 18 2026). The visuals are
   doodles, nothing realistic, and we never impersonate a real person or fake a real event.
