@@ -3,6 +3,37 @@
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
+   "n": 25,
+   "id": "BfUiajlECpI",
+   "title": "What If Every Notification Was a Real Tap?",
+   "date": "2026-12-21T17:08:15-05:00",
+   "description": "Something just tapped Kevin on the shoulder. Nobody's there. What if every phone notification a teen gets were a real tap?",
+   "thumb": "img/eps/what-if-every-notification-was-a-real-tap.webp",
+   "story": [
+    "Something just tapped Kevin on the shoulder. Nobody's there.",
+    "What if every notification were a real tap? A typical teen gets 237 a day.",
+    "That's a tap every 4 minutes he's awake. Kevin hasn't finished a sandwich since Tuesday.",
+    "Nearly a quarter land during school. Mid math test, Kevin spins around and glares at the kid behind him. About 55 times.",
+    "And that's typical. Some teens in the same study got as many as 4,500 a day. A tap every 13 seconds. So Kevin now walks everywhere backwards.",
+    "But the tap isn't the problem. In one study, office workers took about 23 minutes to get back to an interrupted task.",
+    "237 taps means 91 hours of getting back on track. A day has 24.",
+    "So by bedtime, Kevin is almost 3 days behind on one day. He finally sits down to catch up, and something taps him on the shoulder.",
+    "What should Kevin feel next? Tell us in the comments. He'll feel those too."
+   ],
+   "sources": [
+    "https://about.commonsensemedia.org/press-room/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day (about 200 participants, ages 11-17; 'over half received 237 or more per day'; report text gives median 237 per CSM report coverage e.g. https://www.wcpo.com/study-finds-that-tweens-and-teens-get-up-to-4500-phone-notifications-a-day)",
+    "https://about.commonsensemedia.org/press-room/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day ('About a quarter (23%) of the notifications arrived during school hours')",
+    "https://about.commonsensemedia.org/press-room/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day (arithmetic: 0.23 x 237 = 54.5)",
+    "https://www.wcpo.com/study-finds-that-tweens-and-teens-get-up-to-4500-phone-notifications-a-day (quotes the report)",
+    "https://about.commonsensemedia.org/press-room/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day ; https://www.wcpo.com/study-finds-that-tweens-and-teens-get-up-to-4500-phone-notifications-a-day (arithmetic)",
+    "https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx (Fast Company URL returned 403; Gallup interview with Mark read instead)",
+    "https://about.commonsensemedia.org/press-room/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day ; https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx (arithmetic)",
+    "https://about.commonsensemedia.org/press-room/press-releases/teens-are-bombarded-with-hundreds-of-notifications-a-day (premise note: no factual claim)"
+   ],
+   "answer": "A typical teen gets 237 notifications a day, about one every 4 minutes awake. At about 23 minutes to refocus after each interruption, that would be roughly 91 hours of recovery in a 24-hour day.",
+   "og": "img/og/what-if-every-notification-was-a-real-tap.jpg"
+  },
+  {
    "n": 24,
    "id": "tbUMarv2L6A",
    "title": "What If Games Came on Floppy Disks?",
