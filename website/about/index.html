@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Squiggle Sim | How the What-If Simulations Are Made</title>
+<meta name="description" content="What Squiggle Sim is, how each what-if simulation is made and fact-checked, who Kevin is, and how to reach us.">
+<link rel="canonical" href="https://www.squigglesim.xyz/about">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFD63C">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Squiggle Sim">
+<meta property="og:url" content="https://www.squigglesim.xyz/about"><meta property="og:title" content="About Squiggle Sim"><meta property="og:description" content="What Squiggle Sim is, how each what-if simulation is made and fact-checked, who Kevin is, and how to reach us.">
+<meta property="og:image" content="https://www.squigglesim.xyz/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/CaveatBrush-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/PatrickHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"Brush";src:url(/fonts/CaveatBrush-Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Hand";src:url(/fonts/PatrickHand-Regular.woff2) format("woff2");font-display:swap}
+:root{color-scheme:light;--yel:#FFD63C;--ink:#141414;--red:#E61E28;--paper:#fff}
+*{box-sizing:border-box;min-width:0}html{overflow-x:clip}
+body{margin:0;background:var(--yel);color:var(--ink);font:19px/1.6 "Hand","Patrick Hand",system-ui,sans-serif}
+h1,h2,h3{font-family:"Brush","Caveat Brush",cursive;font-weight:400;line-height:1.05;margin:0}
+a{color:inherit}.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
+nav{border-bottom:4px solid var(--ink);background:var(--yel);position:sticky;top:0;z-index:5}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 30px/1 "Brush",cursive;margin-right:auto}
+.logo img{width:44px;height:44px;border-radius:50%;border:3px solid var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:8px 20px;border:4px solid var(--ink);border-radius:14px 18px 12px 20px/18px 12px 20px 14px;background:var(--paper);font:400 22px/1 "Brush",cursive;text-decoration:none;box-shadow:5px 6px 0 var(--ink)}
+.btn.red{background:var(--red);color:#fff}.btn:hover{transform:translate(-2px,-3px);box-shadow:8px 9px 0 var(--ink)}
+a:focus-visible,button:focus-visible{outline:4px dashed var(--red);outline-offset:4px}
+.crumbs{font-size:17px;margin:22px 0 0}.crumbs a{text-underline-offset:3px}
+.top{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:44px;align-items:start;padding:26px 0 56px}
+.player{position:relative;aspect-ratio:9/16;border:5px solid var(--ink);border-radius:22px;overflow:hidden;box-shadow:10px 12px 0 var(--ink);background:#000}
+.player img,.player iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border:0}
+.player button{position:absolute;inset:0;width:100%;background:none;border:0;cursor:pointer}
+.player .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:var(--red);border:5px solid var(--ink);display:grid;place-items:center;box-shadow:5px 6px 0 var(--ink)}
+h1{font-size:clamp(44px,6vw,76px);margin:6px 0 14px}
+.meta{font-size:17px;margin:0 0 14px}.lede{font-size:21px;margin:0 0 24px}
+.answer{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:14px 18px;margin:0 0 24px;font-size:19px;box-shadow:5px 5px 0 var(--ink)}.answer b{font-family:"Brush",cursive;font-size:24px;font-weight:400;display:block;line-height:1.1;margin-bottom:4px}
+.about h2{margin-top:34px}.about p,.about li{font-size:20px;max-width:68ch}
+.row{display:flex;flex-wrap:wrap;gap:16px}
+section{padding:56px 0;border-top:4px solid var(--ink)}
+section h2{font-size:clamp(38px,5vw,60px);margin-bottom:20px}
+.story{background:var(--paper)}.story ol{margin:0;padding-left:1.2em;max-width:70ch}.story li{margin:0 0 14px;padding-left:6px}
+.story li::marker{font:400 26px "Brush",cursive;color:var(--red)}
+.chap{columns:2 260px;font-size:18px;margin:0 0 26px;padding-left:1.2em}
+.src ul{padding-left:1.2em;margin:0;overflow-wrap:anywhere}.src li{margin:0 0 8px}
+.more .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px}
+.more a{text-decoration:none;display:block}.more img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border:4px solid var(--ink);border-radius:14px;box-shadow:5px 6px 0 var(--ink);display:block}
+.more p{font-size:16px;line-height:1.2;margin:10px 2px 0}
+.pager{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px}
+footer{border-top:4px solid var(--ink);padding:34px 0;font-size:17px}footer .wrap{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.top.wide{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+dialog.sug{border:5px solid var(--ink);border-radius:22px;padding:26px 28px;box-shadow:10px 12px 0 var(--ink);max-width:min(520px,92vw);background:var(--yel);color:var(--ink)}
+dialog.sug::backdrop{background:rgba(20,20,20,.55)}
+dialog.sug h2{font-size:44px;margin-bottom:6px}dialog.sug p{font-size:18px;margin:0 0 14px}
+dialog.sug textarea{width:100%;font:400 24px/1.25 "Hand",sans-serif;padding:12px 14px;border:4px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);resize:vertical;margin-bottom:12px}
+dialog.sug .step{font-size:16px}dialog.sug .ok{margin:12px 0 0;font:400 22px/1 "Brush",cursive;color:var(--red)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media(max-width:760px){.top,.top.wide{grid-template-columns:1fr}.player{max-width:340px;margin:0 auto;width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "AboutPage", "@id": "https://www.squigglesim.xyz/about", "url": "https://www.squigglesim.xyz/about", "name": "About Squiggle Sim", "description": "What Squiggle Sim is, how each what-if simulation is made and fact-checked, who Kevin is, and how to reach us.", "isPartOf": {"@id": "https://www.squigglesim.xyz/#website"}, "about": {"@id": "https://www.squigglesim.xyz/#org"}, "mainEntity": {"@id": "https://www.squigglesim.xyz/#org"}, "inLanguage": "en", "dateModified": "2026-12-21"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Squiggle Sim", "item": "https://www.squigglesim.xyz/"}, {"@type": "ListItem", "position": 2, "name": "About", "item": "https://www.squigglesim.xyz/about"}]}]}</script>
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="/"><img src="/img/icon-192.png" alt="" width="44" height="44">squiggle sim</a>
+<a class="btn red" href="https://www.youtube.com/@SquiggleSim?sub_confirmation=1" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path fill="currentColor" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8ZM9.7 15.1V8.9l5.8 3.1-5.8 3.1Z"/></svg>subscribe</a></div></nav>
+<main>
+<section class="story about"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / About</p>
+  <h1>About Squiggle Sim</h1>
+  <p class="lede">Squiggle Sim takes one ridiculous "what if" a day, finds the real numbers behind it, and simulates what would actually happen, in hand-drawn doodles.</p>
+
+  <h2>what we make</h2>
+  <p>Every day at 4:30 PM Eastern, a new YouTube Short asks one question, like what if everyone flushed at once, or what if gravity switched off for five seconds. The video runs the numbers step by step and ends on a twist. Some questions also get a full-length simulation. The channel started on November 29, 2026.</p>
+
+  <h2>how the numbers are checked</h2>
+  <p>The jokes are made up. The starting numbers are not. Before an episode goes out, every figure in the script (populations, weights, speeds, prices) is checked against a published source, and the arithmetic is redone. Those sources are listed under "the real numbers" on every episode page and in each YouTube description, so you can check them yourself.</p>
+  <p>When a number is an estimate, like how many ants are on Earth, we say so and use the best published figure we can find. If you spot a mistake, tell us in the comments and we'll fix the page.</p>
+
+  <h2>how it's made</h2>
+  <p>Squiggle Sim is made by one independent developer using a custom studio of AI tools. They help research, write, draw and narrate each episode. A person picks the ideas, reviews every episode and decides what gets published.</p>
+
+  <h2>who is Kevin?</h2>
+  <p>Kevin is the stick figure who lives through every simulation. He gets launched, buried in nuggets and paid minimum wage for homework, but he's never really hurt. Kevin suffers so you don't have to.</p>
+
+  <h2>suggest a what-if or get in touch</h2>
+  <p>The best way to reach us is a comment on any Short. We read them all, and viewer ideas really do get simulated. Every episode page has a "suggest a what-if" button that copies your idea and opens the video so you can post it.</p>
+  <ul><li><a href="https://www.youtube.com/@SquiggleSim" target="_blank" rel="noopener">YouTube (new Short every day)</a></li><li><a href="https://www.tiktok.com/@squiggle.sim" target="_blank" rel="noopener">TikTok</a></li><li><a href="https://www.instagram.com/squigglesim/" target="_blank" rel="noopener">Instagram</a></li></ul>
+  <div class="row"><a class="btn red" href="/#episodes">see every simulation</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/about">About</a><a href="/#faq">FAQ</a><a href="https://www.youtube.com/@SquiggleSim" target="_blank" rel="noopener">YouTube</a><span>&copy; 2026 Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
+</body>
+</html>

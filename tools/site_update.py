@@ -238,6 +238,10 @@ def main():
         rel = f"img/{slug(title)}.webp" if long_form else f"img/eps/{slug(title)}.webp"
         entry = {"id": y["id"], "title": title, "date": when(y), "description": short_desc(ef.parent, title), "thumb": rel,
                  **script_bits(ef.parent)}
+        pk = ef.parent / "package.json"
+        ans = json.loads(pk.read_text(encoding="utf-8")).get("short_answer", "") if pk.exists() else ""
+        if ans:
+            entry["answer"] = ans.strip()   # shown as "short answer" + FAQ data on the episode page
         if long_form:
             tl = ef.parent / "audio" / "timeline.json"
             if tl.exists():

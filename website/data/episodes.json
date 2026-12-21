@@ -32,7 +32,9 @@
     "https://en.wikipedia.org/wiki/Floppy_disk ; arithmetic; premise flagged",
     "https://en.wikipedia.org/wiki/Floppy_disk ; premise note: no factual claim"
    ],
-   "og": "img/og/what-if-games-came-on-floppy-disks.jpg"
+   "og": "img/og/what-if-games-came-on-floppy-disks.jpg",
+   "answer": "A 100 GB game would need nearly 70,000 floppy disks at 1.44 MB each. Stacked, they'd stand over 700 feet tall, and swapping them in at about a minute each would take around 47 days.",
+   "updated": "2026-12-21"
   },
   {
    "n": 23,
@@ -64,7 +66,9 @@
     "https://scienceblog.com/measurably-taller-wake-go-bed-lose-again-nightfall/",
     "https://www.msdmanuals.com/professional/pediatrics/growth-and-development/physical-growth-and-sexual-maturation-of-adolescents (premise note: no factual claim)"
    ],
-   "og": "img/og/what-if-you-grew-6-inches-in-one-night.jpg"
+   "og": "img/og/what-if-you-grew-6-inches-in-one-night.jpg",
+   "answer": "You'd gain nearly two years of peak teen growth by morning, and the math adds about 50 pounds. A 5'9\" sleeper would wake up 6'3\", about as long as a twin mattress.",
+   "updated": "2026-12-21"
   },
   {
    "n": 22,
@@ -97,7 +101,9 @@
     "https://www.merckmanuals.com/home/multimedia/table/estimated-number-of-calories-needed-based-on-age-sex-and-activity-level ; https://www.aafp.org/pubs/afp/issues/2021/1100/p533.html ; https://www.dietaryguidelines.gov/sites/default/files/2020-12/Dietary_Guidelines_for_Americans_2020-2025.pdf (Appendix 2, page not opened)",
     "https://en.wikipedia.org/wiki/Chicken_nugget (premise note: no factual claim)"
    ],
-   "og": "img/og/what-if-every-chicken-nugget-came-back-at-once.jpg"
+   "og": "img/og/what-if-every-chicken-nugget-came-back-at-once.jpg",
+   "answer": "A six-piece a week for 20 years is over 6,000 nuggets, more than 200 pounds of them. At about 45 calories each, that's roughly a quarter million calories, about 100 days of food.",
+   "updated": "2026-12-21"
   },
   {
    "n": 21,
@@ -127,7 +133,9 @@
     "https://en.wikipedia.org/wiki/History_of_basketball (arithmetic)",
     "https://en.wikipedia.org/wiki/Basketball_court (premise note: no factual claim)"
    ],
-   "og": "img/og/what-if-every-gym-floor-turned-to-ice.jpg"
+   "og": "img/og/what-if-every-gym-floor-turned-to-ice.jpg",
+   "answer": "Nobody could stop or score: a sneaker grips a gym floor about ten times better than ice, so the 600 million-plus people who play basketball would all slide. Every game would end 0 to 0.",
+   "updated": "2026-12-21"
   },
   {
    "n": 20,
@@ -156,7 +164,9 @@
     "https://en.wikipedia.org/wiki/Phantom_vibration_syndrome",
     "https://en.wikipedia.org/wiki/Phantom_vibration_syndrome (premise note: no factual claim)"
    ],
-   "og": "img/og/what-if-every-group-chat-pinged-at-once.jpg"
+   "og": "img/og/what-if-every-group-chat-pinged-at-once.jpg",
+   "answer": "About 100 billion messages, a full day of one app's traffic, would land in a single second. That's about 700,000 times the record for posts in one second.",
+   "updated": "2026-12-21"
   },
   {
    "n": 19,
@@ -183,7 +193,9 @@
     "https://thrivemarket.com/blog/staggering-statistic-its-the-most-wonderful-time-of-the-year-for-batteries",
     "https://fortune.com/2025/12/22/stores-open-and-closed-christmas-day-2025/"
    ],
-   "og": "img/og/what-if-every-gift-opened-at-once.jpg"
+   "og": "img/og/what-if-every-gift-opened-at-once.jpg",
+   "answer": "The sky would briefly fill with wrapping paper: Britain alone throws out enough each Christmas to circle Earth nine times. The bigger problem is that so many gifts need batteries that aren't included.",
+   "updated": "2026-12-21"
   },
   {
    "n": 18,
@@ -213,7 +225,9 @@
     "https://beef.unl.edu/understanding-and-mitigating-methane-emissions-cattle",
     "https://fieldreport.caes.uga.edu/publications/B1453/"
    ],
-   "og": "img/og/what-if-everyone-farted-at-once.jpg"
+   "og": "img/og/what-if-everyone-farted-at-once.jpg",
+   "answer": "Over a hundred Olympic pools of gas would come out in one second, as much as humanity normally makes in an hour and forty minutes. Earth's real gas giant is still the world's cattle, which make hundreds of times more gas every day.",
+   "updated": "2026-12-21"
   },
   {
    "n": 17,
@@ -242,7 +256,9 @@
     "https://www.fda.gov/consumers/consumer-updates/spilling-beans-how-much-caffeine-too-much",
     "https://www.science.org/doi/10.1126/science.1228806"
    ],
-   "og": "img/og/what-if-every-tap-poured-energy-drink.jpg"
+   "og": "img/og/what-if-every-tap-poured-energy-drink.jpg",
+   "answer": "Taps would pour about four trillion cans in a day, and five glasses of tap water would reach an adult's daily caffeine limit. Since the body clears only about half its caffeine every five hours, the planet would still be awake at 5 a.m.",
+   "updated": "2026-12-21"
   },
   {
    "n": 16,
@@ -270,7 +286,9 @@
     "https://en.wikipedia.org/wiki/TV_pickup",
     "https://en.wikipedia.org/wiki/Utility_frequency"
    ],
-   "og": "img/og/what-if-everyone-rage-quit-at-once.jpg"
+   "og": "img/og/what-if-everyone-rage-quit-at-once.jpg",
+   "answer": "About 3.4 billion controllers, over 800,000 tons, would go flying at once, more than two Empire State Buildings. The bigger risk is everyone restarting together and spiking demand on the power grid.",
+   "updated": "2026-12-21"
   },
   {
    "n": 15,
@@ -298,7 +316,9 @@
     "https://www.toureiffel.paris/en/the-monument/key-figures",
     "https://www.dol.gov/agencies/whd/fact-sheets/43-child-labor-non-agriculture"
    ],
-   "og": "img/og/what-if-homework-paid-minimum-wage.jpg"
+   "og": "img/og/what-if-homework-paid-minimum-wage.jpg",
+   "answer": "Paying about 50 million US public school students $7.25 for an hour a night would cost about $65 billion a year. Child labor law would stop 14-year-olds at 7 p.m. and rule out hiring most kids under 14 at all.",
+   "updated": "2026-12-21"
   },
   {
    "n": 14,
@@ -326,7 +346,9 @@
     "https://pmc.ncbi.nlm.nih.gov/articles/PMC2988519/",
     "https://www.nasa.gov/missions/station/iss-research/astronaut-exercise/"
    ],
-   "og": "img/og/what-if-kevin-jumped-on-mars.jpg"
+   "og": "img/og/what-if-kevin-jumped-on-mars.jpg",
+   "answer": "With 38% of Earth's gravity, an 18-inch jump becomes almost 4 feet, enough for an average person to dunk on a 10-foot rim. You'd also hang in the air about two and a half times longer.",
+   "updated": "2026-12-21"
   },
   {
    "n": 13,
@@ -354,7 +376,9 @@
     "https://en.wikipedia.org/wiki/Domestic_pigeon",
     "https://www.army.mil/article/74924/cecom_history_is_for_the_birds_hero_pigeons"
    ],
-   "og": "img/og/what-if-every-pigeon-went-on-strike.jpg"
+   "og": "img/og/what-if-every-pigeon-went-on-strike.jpg",
+   "answer": "Up to 120 million feral pigeons, about one for every 70 people, would walk out, and city crumbs would pile up fast. City pigeons descend from birds humans bred and later abandoned, so their grievance is real.",
+   "updated": "2026-12-21"
   },
   {
    "n": 12,
@@ -382,7 +406,9 @@
     "https://www.nasa.gov/learning-resources/for-kids-and-students/what-is-microgravity-grades-5-8/",
     "https://science.nasa.gov/sun/facts/"
    ],
-   "og": "img/og/what-if-gravity-switched-off-for-5-seconds.jpg"
+   "og": "img/og/what-if-gravity-switched-off-for-5-seconds.jpg",
+   "answer": "Earth's compressed core would spring outward, lifting the ground about 400 feet at up to 110 mph. You wouldn't feel it, because everything rises together, and it all settles back when gravity returns.",
+   "updated": "2026-12-21"
   },
   {
    "n": 11,
@@ -409,7 +435,9 @@
     "https://www.space.com/topics/international-space-station",
     "https://www.nps.gov/stli/learn/statue-of-liberty-facts.htm"
    ],
-   "og": "img/og/what-if-a-penny-doubled-every-day-for-a-month.jpg"
+   "og": "img/og/what-if-a-penny-doubled-every-day-for-a-month.jpg",
+   "answer": "One cent doubled every day for 31 days ends at $10,737,418.24, and half of it arrives on the last day. In a 28-day February you'd stop at about $1.3 million.",
+   "updated": "2026-12-21"
   },
   {
    "n": 10,
@@ -435,7 +463,9 @@
     "https://science.nasa.gov/missions/hubble/mars-closest-encounter/",
     "https://ethnologue.com/insights/how-many-languages"
    ],
-   "og": "img/og/what-if-every-human-ever-came-to-one-party.jpg"
+   "og": "img/og/what-if-every-human-ever-came-to-one-party.jpg",
+   "answer": "About 117 billion people have ever been born, and packed four per square meter they'd all fit inside Belgium. The single-file bathroom line would stretch about 58.5 million km, a little farther than Mars at its closest.",
+   "updated": "2026-12-21"
   },
   {
    "n": 9,
@@ -463,7 +493,9 @@
     "https://oceanservice.noaa.gov/education/tutorial_currents/05conveyor2.html",
     "https://oceanservice.noaa.gov/facts/riversnotsalty.html"
    ],
-   "og": "img/og/what-if-the-ocean-turned-into-fresh-water.jpg"
+   "og": "img/og/what-if-the-ocean-turned-into-fresh-water.jpg",
+   "answer": "About 50 quadrillion tons of salt would have to go somewhere, enough to bury the land about 160 meters deep. Most sea fish would die, and rivers would need about 12 million years to make the ocean salty again.",
+   "updated": "2026-12-21"
   },
   {
    "n": 8,
@@ -492,7 +524,9 @@
     "https://www.nist.gov/news-events/news/2024/08/nist-releases-first-3-finalized-post-quantum-encryption-standards",
     "https://nordpass.com/most-common-passwords-list/"
    ],
-   "og": "img/og/what-if-ai-could-crack-every-password.jpg"
+   "og": "img/og/what-if-ai-could-crack-every-password.jpg",
+   "answer": "Today's AI can't: guessing one AES-256 key would take vastly longer than the age of the universe, even if everyone on Earth guessed a billion keys a second. The real future threat is quantum computers, and encryption is already being upgraded for them.",
+   "updated": "2026-12-21"
   },
   {
    "n": 7,
@@ -521,7 +555,9 @@
     "https://www.pmel.noaa.gov/co2/story/What+is+Ocean+Acidification%3F",
     "https://ask.ifas.ufl.edu/publication/fs379"
    ],
-   "og": "img/og/what-if-the-ocean-turned-into-soda.jpg"
+   "og": "img/og/what-if-the-ocean-turned-into-soda.jpg",
+   "answer": "The oceans would hold about 460 billion cans of soda per person. Cola is nearly as acidic as lemon juice, so shells would dissolve, and the escaping CO2 would be nearly 3,000 times what the atmosphere holds.",
+   "updated": "2026-12-21"
   },
   {
    "n": 6,
@@ -548,7 +584,9 @@
     "https://science.nasa.gov/moon/facts/",
     "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
    ],
-   "og": "img/og/what-if-the-sun-vanished-for-8-minutes.jpg"
+   "og": "img/og/what-if-the-sun-vanished-for-8-minutes.jpg",
+   "answer": "Nobody would notice for 8 minutes and 20 seconds, because light and gravity both take that long to reach us. Earth would drift about 740 meters off course before the Sun's pull came back.",
+   "updated": "2026-12-21"
   },
   {
    "n": 3,
@@ -576,7 +614,9 @@
     "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
     "https://what-if.xkcd.com/8/"
    ],
-   "og": "img/og/what-if-every-human-jumped-at-once.jpg"
+   "og": "img/og/what-if-every-human-jumped-at-once.jpg",
+   "answer": "Earth would move less than a thousandth of the width of an atom, and the landing would release less energy than sunlight delivers in a ten-thousandth of a second. People on opposite sides of the planet mostly cancel each other out.",
+   "updated": "2026-12-21"
   },
   {
    "n": 5,
@@ -604,7 +644,9 @@
     "https://news.harvard.edu/gazette/story/2008/04/molecular-analysis-confirms-t-rexs-evolutionary-link-to-birds/",
     "https://en.wikipedia.org/wiki/Why_did_the_chicken_cross_the_road%3F"
    ],
-   "og": "img/og/what-if-every-chicken-crossed-the-road-at-once.jpg"
+   "og": "img/og/what-if-every-chicken-crossed-the-road-at-once.jpg",
+   "answer": "There are over 25 billion chickens, enough to put one every couple of meters on every road on Earth. Each crossing takes a chicken only about two seconds, but traffic everywhere would stop.",
+   "updated": "2026-12-21"
   },
   {
    "n": 4,
@@ -632,7 +674,9 @@
     "https://www.census.gov/newsroom/press-releases/2026/vintage-2025-pop-estimates.html",
     "https://science.nasa.gov/mission/mars-relay-network/"
    ],
-   "og": "img/og/what-if-a-spacex-share-were-worth-1-million.jpg"
+   "og": "img/og/what-if-a-spacex-share-were-worth-1-million.jpg",
+   "answer": "SpaceX would be worth about 7,000 times more, and Elon Musk's roughly 6.4 billion shares would exceed all the wealth on Earth. The price would crash as soon as millions of kids sold at once.",
+   "updated": "2026-12-21"
   },
   {
    "n": 2,
@@ -658,7 +702,9 @@
     "https://www.theglobeandmail.com/amp/news/national/bathroom-breaks-could-wait-during-gold-medal-match/article4316809/",
     "https://www.epa.gov/dwreginfo/information-about-public-water-systems"
    ],
-   "og": "img/og/what-if-everyone-flushed-at-once.jpg"
+   "og": "img/og/what-if-everyone-flushed-at-once.jpg",
+   "answer": "About 50 billion liters would hit the sewers in one second, as much as Niagara Falls pours in five hours. Pipes would bang from water hammer, but cities already handle similar spikes at big-game halftimes, so they'd likely be fine.",
+   "updated": "2026-12-21"
   }
  ],
  "long": [
@@ -765,7 +811,9 @@
     "step 9: 100 years, the deal",
     "step 10: 1 million years, the last ant"
    ],
-   "og": "img/og/what-if-every-ant-declared-war-on-us-simulation.jpg"
+   "og": "img/og/what-if-every-ant-declared-war-on-us-simulation.jpg",
+   "answer": "Each of us would face about 2.4 million of Earth's roughly 20 quadrillion ants, on every continent except Antarctica. Humans would win the war, but ants do so much work in soil and ecosystems that within a century we'd want them back.",
+   "updated": "2026-12-21"
   }
  ],
  "indexnow_key": "73d6b3d0acd935742034f3ae6c6d61b4",

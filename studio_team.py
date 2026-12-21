@@ -266,6 +266,7 @@ PASS needs every hard check passing and no score under 7.""",
  "tiktok": {"caption": "...", "hashtags": [...]},
  "instagram": {"caption": "...", "hashtags": [...]},
  "hashtag_research": ["one line per tag: why it was picked (search volume / trend evidence)"],
+ "short_answer": "1 to 2 plain sentences that directly answer the title question with the key real numbers",
  "thumbnail": {"headline": "2 TO 5 WORDS", "stamp": "1 TO 3 WORDS, ALWAYS FILLED (e.g. ALMOST 4 FEET)"}}
 - thumbnail.headline: the curiosity hook in 2 to 5 words (a number is great: "2.4 MILLION ANTS VS YOU"), never just the
   title, never a lie. Then run  .venv\\Scripts\\python.exe tools/thumbnail.py EP  and Read EP/qa/thumbnail_small.png
@@ -276,6 +277,10 @@ PASS needs every hard check passing and no score under 7.""",
 - hashtags: exactly 3, specific to this video: "#whatif", then the 2 most searched topic words (e.g. "#ants",
   "#screentime"). YouTube only shows 3 above the title, and generic tags like #viral, #fyp or #trending don't help and
   can break YouTube's rule against misleading hashtags. No #shorts (YouTube already knows).
+- short_answer: shown on the website as the "short answer" box and in its FAQ data, so Google and AI search can quote
+  it. Answer the title question directly in 1 to 2 sentences (max 300 characters) with the main verified numbers,
+  e.g. "A 100 GB game would need nearly 70,000 floppy disks at 1.44 MB each." No Kevin jokes, no hype, no teasing,
+  only figures that are in the fact-checked script.
 - tags: 8 to 15 search phrases people actually type (the topic, "what if", "simulation", "funny animation").
 - HASHTAG RESEARCH (do this every time, before writing the TikTok and Instagram blocks; rules in docs/Social-Playbook.md):
   WebSearch 2 to 4 times: "<topic> hashtag tiktok", "trending tiktok hashtags this week", and the season or news hook
@@ -285,8 +290,8 @@ PASS needs every hard check passing and no score under 7.""",
 - tiktok.caption: the hook question plus one short teaser line, under 150 characters, no hashtags inside, and it must
   contain the words someone would type into TikTok search for this topic (TikTok is a search engine; the caption is the
   strongest keyword signal). tiktok.hashtags: 3 to 5 = #whatif + 1 or 2 topic/search tags (the same words spoken in the
-  video) + 1 format tag (#animation, #funfacts, #science) + at most 1 trending tag that truly fits.
-  No #fyp / #foryou / #viral / #trending: they don't help, they bury you in the biggest pool.
+  video) + 1 format tag (#animation, #funfacts, #science) + #fyp (owner's choice: one broad tag, never more than one).
+  Swap #fyp for a trending tag only if one truly fits. No #foryou / #viral / #trending.
 - instagram.caption: same hook question and teaser, plus a line that invites a DM send (sends to friends are Instagram's
   strongest signal for reaching non-followers), e.g. "send this to the friend who'd survive this". Then the line
   "real numbers + sources for every sim: link in bio". No hashtags inside. instagram.hashtags: AT MOST 5 (Instagram's hard

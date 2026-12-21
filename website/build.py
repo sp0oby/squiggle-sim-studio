@@ -126,6 +126,8 @@ a:focus-visible,button:focus-visible{outline:4px dashed var(--red);outline-offse
 .player .play{position:absolute;left:50%;top:50%;translate:-50% -50%;width:92px;height:92px;border-radius:50%;background:var(--red);border:5px solid var(--ink);display:grid;place-items:center;box-shadow:5px 6px 0 var(--ink)}
 h1{font-size:clamp(44px,6vw,76px);margin:6px 0 14px}
 .meta{font-size:17px;margin:0 0 14px}.lede{font-size:21px;margin:0 0 24px}
+.answer{background:var(--paper);border:3px solid var(--ink);border-radius:14px;padding:14px 18px;margin:0 0 24px;font-size:19px;box-shadow:5px 5px 0 var(--ink)}.answer b{font-family:"Brush",cursive;font-size:24px;font-weight:400;display:block;line-height:1.1;margin-bottom:4px}
+.about h2{margin-top:34px}.about p,.about li{font-size:20px;max-width:68ch}
 .row{display:flex;flex-wrap:wrap;gap:16px}
 section{padding:56px 0;border-top:4px solid var(--ink)}
 section h2{font-size:clamp(38px,5vw,60px);margin-bottom:20px}
@@ -160,6 +162,10 @@ def episode_page(e, prev_e, next_e, others):
     og_img = SITE + "/" + e.get("og", e["thumb"])
     url, ttl = page_url(e), e["title"]
     when = datetime.fromisoformat(e["date"])
+    upd = e.get("updated") or when.date().isoformat()
+    upd_d = datetime.fromisoformat(upd)
+    upd_html = f' &middot; updated <time datetime="{E(upd)}">{upd_d:%B} {upd_d.day}, {upd_d.year}</time>' if upd_d.date() > when.date() else ""
+    ans = e.get("answer", "")
     watch = f"https://www.youtube.com/watch?v={e['id']}" if is_long else f"https://www.youtube.com/shorts/{e['id']}"
     ratio = "16/9" if is_long else "9/16"
     head_title = f"{ttl} | Squiggle Sim"
@@ -174,7 +180,13 @@ def episode_page(e, prev_e, next_e, others):
         {"@type": "ListItem", "position": 1, "name": "Squiggle Sim", "item": SITE + "/"},
         {"@type": "ListItem", "position": 2, "name": "Simulations", "item": SITE + "/#episodes"},
         {"@type": "ListItem", "position": 3, "name": ttl, "item": url}]}
-    data = {"@context": "https://schema.org", "@graph": [video_ld(e), crumbs]}
+    webpage = {"@type": "WebPage", "@id": url, "url": url, "name": ttl, "isPartOf": {"@id": SITE + "/#website"},
+               "datePublished": e["date"], "dateModified": upd, "publisher": ORG, "inLanguage": "en"}
+    graph = [webpage, video_ld(e), crumbs]
+    if ans:
+        graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": ttl.replace(" (SIMULATION)", ""),
+                      "acceptedAnswer": {"@type": "Answer", "text": ans}}]})
+    data = {"@context": "https://schema.org", "@graph": graph}
     pager = '<div class="pager">' + (f'<a class="btn" href="/{E(page_path(prev_e))}">&larr; newer: {E(prev_e["title"])}</a>' if prev_e else "<span></span>") + \
             (f'<a class="btn" href="/{E(page_path(next_e))}">older: {E(next_e["title"])} &rarr;</a>' if next_e else "") + "</div>"
     return f'''<!DOCTYPE html>
@@ -211,8 +223,9 @@ def episode_page(e, prev_e, next_e, others):
     </div>
     <div>
       <h1>{E(ttl)}</h1>
-      <p class="meta">{"Full simulation" if is_long else "Episode " + str(e.get("n", ""))} &middot; <time datetime="{E(e['date'])}">{when:%B} {when.day}, {when.year}</time></p>
+      <p class="meta">{"Full simulation" if is_long else "Episode " + str(e.get("n", ""))} &middot; <time datetime="{E(e['date'])}">{when:%B} {when.day}, {when.year}</time>{upd_html}</p>
       <p class="lede">{E(e['description'])}</p>
+      {f'<p class="answer"><b>short answer</b>{E(ans)}</p>' if ans else ''}
       <div class="row"><a class="btn red" href="{E(watch)}" target="_blank" rel="noopener">{YT_ICON}watch on youtube</a><button class="btn" type="button" id="sugBtn">suggest a what-if</button></div>
     </div>
   </div>
@@ -238,7 +251,7 @@ def episode_page(e, prev_e, next_e, others):
   <div class="row"><a class="btn red" id="sugGo" href="{E(watch)}" target="_blank" rel="noopener">copy it &amp; open YouTube</a><button class="btn" type="button" id="sugX">cancel</button></div>
   <p class="ok" id="sugOk" aria-live="polite"></p>
 </dialog>
-<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a>{"".join(f'<a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))}<span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
+<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/about">About</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a>{"".join(f'<a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))}<span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
 <script>
 {{const p=document.getElementById("player");p.querySelector("button").addEventListener("click",()=>{{p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/{E(e['id'])}?autoplay=1&rel=0" title="{E(ttl)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}});}}
 {{const d=document.getElementById("sug"),t=document.getElementById("sugIn"),ok=document.getElementById("sugOk");
@@ -246,6 +259,73 @@ document.getElementById("sugBtn").addEventListener("click",()=>{{d.showModal();t
 document.getElementById("sugX").addEventListener("click",()=>d.close());
 document.getElementById("sugGo").addEventListener("click",()=>{{let v=t.value.trim();if(v&&!/[?!.]$/.test(v))v+="?";if(v.length>8&&navigator.clipboard){{navigator.clipboard.writeText(v).then(()=>{{ok.textContent="Copied! Paste it in the comments.";}},()=>{{}});}}}});}}
 </script>
+</body>
+</html>
+'''
+
+
+def about_page():
+    url = SITE + "/about"
+    eps_live = [e for e in EPS if live(e)]
+    first = min(datetime.fromisoformat(e["date"]) for e in eps_live) if eps_live else NOW
+    desc = "What Squiggle Sim is, how each what-if simulation is made and fact-checked, who Kevin is, and how to reach us."
+    socials = "".join(f'<li><a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a></li>'
+                      for k, n in (("youtube", "YouTube (new Short every day)"), ("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))
+    data = {"@context": "https://schema.org", "@graph": [
+        {"@type": "AboutPage", "@id": url, "url": url, "name": "About Squiggle Sim", "description": desc,
+         "isPartOf": {"@id": SITE + "/#website"}, "about": ORG, "mainEntity": ORG, "inLanguage": "en",
+         "dateModified": NOW.date().isoformat()},
+        {"@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Squiggle Sim", "item": SITE + "/"},
+            {"@type": "ListItem", "position": 2, "name": "About", "item": url}]}]}
+    return f'''<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Squiggle Sim | How the What-If Simulations Are Made</title>
+<meta name="description" content="{E(desc)}">
+<link rel="canonical" href="{E(url)}">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#FFD63C">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Squiggle Sim">
+<meta property="og:url" content="{E(url)}"><meta property="og:title" content="About Squiggle Sim"><meta property="og:description" content="{E(desc)}">
+<meta property="og:image" content="{SITE}/img/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/CaveatBrush-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/PatrickHand-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<style>{PAGE_CSS}</style>
+{ld(data)}
+</head>
+<body>
+<nav aria-label="Main"><div class="wrap"><a class="logo" href="/"><img src="/img/icon-192.png" alt="" width="44" height="44">squiggle sim</a>
+<a class="btn red" href="{E(YT)}?sub_confirmation=1" target="_blank" rel="noopener">{YT_ICON}subscribe</a></div></nav>
+<main>
+<section class="story about"><div class="wrap">
+  <p class="crumbs"><a href="/">Home</a> / About</p>
+  <h1>About Squiggle Sim</h1>
+  <p class="lede">Squiggle Sim takes one ridiculous "what if" a day, finds the real numbers behind it, and simulates what would actually happen, in hand-drawn doodles.</p>
+
+  <h2>what we make</h2>
+  <p>Every day at 4:30 PM Eastern, a new YouTube Short asks one question, like what if everyone flushed at once, or what if gravity switched off for five seconds. The video runs the numbers step by step and ends on a twist. Some questions also get a full-length simulation. The channel started on {first:%B} {first.day}, {first.year}.</p>
+
+  <h2>how the numbers are checked</h2>
+  <p>The jokes are made up. The starting numbers are not. Before an episode goes out, every figure in the script (populations, weights, speeds, prices) is checked against a published source, and the arithmetic is redone. Those sources are listed under "the real numbers" on every episode page and in each YouTube description, so you can check them yourself.</p>
+  <p>When a number is an estimate, like how many ants are on Earth, we say so and use the best published figure we can find. If you spot a mistake, tell us in the comments and we'll fix the page.</p>
+
+  <h2>how it's made</h2>
+  <p>Squiggle Sim is made by one independent developer using a custom studio of AI tools. They help research, write, draw and narrate each episode. A person picks the ideas, reviews every episode and decides what gets published.</p>
+
+  <h2>who is Kevin?</h2>
+  <p>Kevin is the stick figure who lives through every simulation. He gets launched, buried in nuggets and paid minimum wage for homework, but he's never really hurt. Kevin suffers so you don't have to.</p>
+
+  <h2>suggest a what-if or get in touch</h2>
+  <p>The best way to reach us is a comment on any Short. We read them all, and viewer ideas really do get simulated. Every episode page has a "suggest a what-if" button that copies your idea and opens the video so you can post it.</p>
+  <ul>{socials}</ul>
+  <div class="row"><a class="btn red" href="/#episodes">see every simulation</a></div>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/about">About</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a><span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
 </body>
 </html>
 '''
@@ -282,6 +362,8 @@ def main():
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(episode_page(e, prev_e, next_e, others), encoding="utf-8")
     (ROOT / "404.html").write_text(not_found(), encoding="utf-8")
+    (ROOT / "about").mkdir(exist_ok=True)
+    (ROOT / "about" / "index.html").write_text(about_page(), encoding="utf-8")
     shop_urls = []
     if (ROOT / "data/store.json").exists() and (ROOT / "shop.py").exists():
         import sys
@@ -296,11 +378,11 @@ def main():
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>{SITE}/img/og.png</image:loc></image:image>
-  </url>''']
+  </url>''', f"  <url>\n    <loc>{SITE}/about</loc>\n    <lastmod>{NOW.date().isoformat()}</lastmod>\n  </url>"]
     for e in shown:
         urls.append(f'''  <url>
     <loc>{E(page_url(e))}</loc>
-    <lastmod>{datetime.fromisoformat(e["date"]).date().isoformat()}</lastmod>
+    <lastmod>{e.get("updated") or datetime.fromisoformat(e["date"]).date().isoformat()}</lastmod>
     <image:image><image:loc>{E(SITE + '/' + e['thumb'])}</image:loc></image:image>
     <video:video>
       <video:thumbnail_loc>{E(SITE + '/' + e['thumb'])}</video:thumbnail_loc>
