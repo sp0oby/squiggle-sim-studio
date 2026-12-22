@@ -2,14 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://www.squigglesim.xyz/</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image><image:loc>https://www.squigglesim.xyz/img/og.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://www.squigglesim.xyz/about</loc>
-    <lastmod>2026-12-21</lastmod>
+    <lastmod>2026-12-22</lastmod>
   </url>
   <url>
     <loc>https://www.squigglesim.xyz/what-if/what-if-every-ant-declared-war-on-us-simulation</loc>
@@ -21,6 +21,19 @@
       <video:description>20 quadrillion ants. 8.2 billion of us. Every person gets about 2.4 million ants, and they all declare war at once. The full 9-minute simulation, from one second to one million years later.</video:description>
       <video:player_loc>https://www.youtube.com/embed/mm40SGizp6c</video:player_loc>
       <video:publication_date>2026-12-04T16:25:01-05:00</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.squigglesim.xyz/what-if/what-if-kevin-carried-every-textbook-at-once</loc>
+    <lastmod>2026-12-22</lastmod>
+    <image:image><image:loc>https://www.squigglesim.xyz/img/eps/what-if-kevin-carried-every-textbook-at-once.webp</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://www.squigglesim.xyz/img/eps/what-if-kevin-carried-every-textbook-at-once.webp</video:thumbnail_loc>
+      <video:title>What If Kevin Carried Every Textbook at Once?</video:title>
+      <video:description>Kevin&#x27;s backpack just flipped him over like a turtle. What if he carried every textbook from kindergarten to graduation at once?</video:description>
+      <video:player_loc>https://www.youtube.com/embed/D-UT-YUzgcg</video:player_loc>
+      <video:publication_date>2026-12-22T16:11:30-05:00</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
   </url>

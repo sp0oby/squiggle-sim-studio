@@ -3,6 +3,39 @@
  "youtube": "https://www.youtube.com/@SquiggleSim",
  "episodes": [
   {
+   "n": 26,
+   "id": "D-UT-YUzgcg",
+   "title": "What If Kevin Carried Every Textbook at Once?",
+   "date": "2026-12-22T16:11:30-05:00",
+   "description": "Kevin's backpack just flipped him over like a turtle. What if he carried every textbook from kindergarten to graduation at once?",
+   "thumb": "img/eps/what-if-kevin-carried-every-textbook-at-once.webp",
+   "story": [
+    "Kevin's backpack just flipped him over like a turtle.",
+    "What if he carried every textbook, kindergarten to graduation, at once? About a hundred and fifty pounds.",
+    "That's a full-grown Saint Bernard, riding his back to first period.",
+    "Four subjects, thirteen years, fifty-two books. Pediatricians say a backpack should top out at fifteen percent of your weight. Kevin's is about eighty-five.",
+    "On the school bus, Kevin gets one seat and the backpack gets another. The backpack gets the window.",
+    "Science is on the third floor. Kevin leaves homeroom at eight and gets there sometime after lunch.",
+    "Then the backpack won't fit through the classroom door. Kevin now learns algebra from the hallway, through the little window.",
+    "But about nine in ten American middle schools now give every kid a laptop. Three pounds, and all fifty-two books fit on it.",
+    "Kevin's school is the other one in ten. So every morning, Kevin's backpack just flipped him over like a turtle.",
+    "What should Kevin haul to school next? Put it in the comments. He's still lying there."
+   ],
+   "sources": [
+    "https://www.cde.ca.gov/Ci/cr/cf/txtbkwght.asp (per-book caps 3 lb K-4, 4 lb 5-8, 5 lb 9-12); CDE 2004 study https://www.cde.ca.gov/be/pn/im/documents/infocibcfirapr04item01.pdf: four core books combined about 8 lb (grade 1) to 20+ lb (grade 11). Over 13 years that is roughly 150 to 180 lb, so 'about 150' is the conservative end. Calling it 'about 3 lb avg' is an approximation.",
+    "https://www.cde.ca.gov/Ci/cr/cf/txtbkwght.asp (Arithmetic from the textbook-weight fact above)",
+    "https://www.purina.com/dogs/dog-breeds/saint-bernard (males 140-180, females 120-140; AKC itself lists 130-180 lb). 150 lb falls inside both.",
+    "https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Backpack-Safety.aspx",
+    "https://www.cde.ca.gov/Ci/cr/cf/txtbkwght.asp ; https://www.healthychildren.org/English/safety-prevention/at-play/Pages/Backpack-Safety.aspx (Arithmetic; Kevin's 180 lb is a premise (150/180 = 83%, 156/180 = 87%; 'about eighty-five'))",
+    "https://www.k12dive.com/news/most-districts-now-have-11-device-programs-pushback-finances-could-chang/819884/",
+    "https://www.bhphotovideo.com/c/product/1630060-REG/hp_436b4ut_aba_chromebook_11_g8_ee.html (2.91 lb, 32GB); Acer Chromebook 311 2.76 lb, 32GB",
+    "https://www.bhphotovideo.com/c/product/1630060-REG/hp_436b4ut_aba_chromebook_11_g8_ee.html (32 GB eMMC education Chromebooks per B&H listing above; 52 x 200 MB = about 10 GB (arithmetic, file size is an estimate))",
+    "https://www.cde.ca.gov/Ci/cr/cf/txtbkwght.asp (premise note: no factual claim)"
+   ],
+   "answer": "Every K-12 textbook (52 books at about 3 lb) weighs about 150 lb, roughly a Saint Bernard. That is about 85 percent of a 180 lb person, versus the 15 percent pediatricians recommend.",
+   "og": "img/og/what-if-kevin-carried-every-textbook-at-once.jpg"
+  },
+  {
    "n": 25,
    "id": "BfUiajlECpI",
    "title": "What If Every Notification Was a Real Tap?",
