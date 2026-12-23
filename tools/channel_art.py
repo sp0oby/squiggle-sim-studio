@@ -204,9 +204,77 @@ def compare():
     sheet.crop((0, 0, 1280, y)).save(OUT / "banner_options.png")
 
 
+# ---------------------------------------------------------------- Dec 2026 reboot: the deranged look
+TAG2 = "unsettling true facts. in doodles."
+
+def _grain_vignette(im, strength=150):
+    import numpy as np
+    w, h = im.size
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    vig = (np.clip((r - 0.55) / 0.75, 0, 1) ** 1.6 * strength).astype(np.uint8)
+    g = np.random.default_rng(7)
+    rgba = np.zeros((h, w, 4), np.uint8)
+    rgba[..., 0] = rgba[..., 1] = rgba[..., 2] = g.integers(0, 2, (h, w), dtype=np.uint8) * 255
+    rgba[..., 3] = (g.random((h, w)) < 0.07).astype(np.uint8) * 26
+    dark = vig > 0
+    rgba[dark, 0:3] = np.array([28, 24, 18], np.uint8)
+    rgba[dark, 3] = np.maximum(rgba[dark, 3], vig[dark])
+    return Image.alpha_composite(im.convert("RGBA"), Image.fromarray(rgba, "RGBA")).convert("RGB")
+
+def stare_head(d, cx, cy, r, w=None):
+    w = w or max(6, r * 0.11)
+    wblob(d, cx, cy, r, r * 0.93, fill=WHITE, w=w, key="sh", off=(0, 0))
+    for i, (ex, ey) in enumerate(((cx - r * 0.36, cy - r * 0.18), (cx + r * 0.33, cy - r * 0.22))):
+        wblob(d, ex, ey, r * 0.33, r * 0.33, fill=WHITE, w=w * 0.7, key=f"se{i}", off=(0, 0))
+        d.ellipse([ex - r * 0.05, ey - r * 0.05, ex + r * 0.05, ey + r * 0.05], fill=INK)
+    wline(d, [(cx - r * 0.12, cy + r * 0.5), (cx + r * 0.12, cy + r * 0.51)], w=w * 0.6, key="smo")
+
+def _hairs(d, box, n, seed, s=1):
+    import random
+    g = random.Random(seed)
+    x0, y0, x1, y1 = box
+    for i in range(n):
+        x, y = g.uniform(x0, x1), g.uniform(y0, y1)
+        L = g.uniform(30, 60) * s
+        a = g.uniform(0, 3.14)
+        pts = [(x + math.cos(a) * (k - 4) * L / 8 + math.sin(k * 1.4 + i) * 6 * s * -math.sin(a),
+                y + math.sin(a) * (k - 4) * L / 8 + math.sin(k * 1.4 + i) * 6 * s * math.cos(a)) for k in range(9)]
+        wline(d, pts, w=max(3, 4 * s), col=(52, 36, 24), key=f"hr{seed}{i}", amp=1.0)
+
+def profile_deranged(s=2):
+    S = 800 * s
+    im = Image.new("RGB", (S, S), D.PAPER_DERANGED)
+    d = ImageDraw.Draw(im)
+    stare_head(d, S / 2, S / 2, S * 0.34, w=14 * s)
+    return _grain_vignette(im.resize((800, 800), Image.LANCZOS), 120)
+
+def banner_deranged(s=2):
+    W, H = 2560 * s, 1440 * s
+    cx, cy = W / 2, H / 2
+    im = Image.new("RGB", (W, H), D.PAPER_DERANGED)
+    d = ImageDraw.Draw(im)
+    # hair creeping in from both ends of the desktop strip
+    _hairs(d, (0, cy - 200 * s, 520 * s, cy + 200 * s), 60, 1, s)
+    _hairs(d, (W - 700 * s, cy - 200 * s, W, cy + 200 * s), 70, 2, s)
+    tx = cx - 200 * s
+    text(d, tx, cy - 50 * s, NAME, 230 * s, INK, BRUSH)
+    tw = F(230 * s, BRUSH).getlength(NAME)
+    wline(d, [(tx - tw / 2, cy + 68 * s), (tx - tw / 4, cy + 58 * s), (tx + tw / 4, cy + 76 * s), (tx + tw / 2, cy + 62 * s)],
+          w=12 * s, col=RED, key="ul2")
+    text(d, tx, cy + 140 * s, TAG2, 64 * s, INK, HAND)
+    stare_head(d, cx + 470 * s, cy - 10 * s, 150 * s, w=12 * s)
+    im = im.resize((2560, 1440), Image.LANCZOS)
+    return _grain_vignette(im, 110)
+
+
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
     D.BOIL = 0
+    if "--deranged" in sys.argv:   # Dec 2026 reboot look
+        profile_deranged().save(OUT / "profile_deranged.png")
+        b = banner_deranged(); b.save(OUT / "banner_deranged.png"); preview(b).save(OUT / "banner_deranged_preview.png")
+        print("saved profile_deranged.png, banner_deranged.png, banner_deranged_preview.png"); sys.exit()
     if "--options" in sys.argv:
         compare(); print("saved banner_A/B/C.png + banner_options.png"); sys.exit()
     profile().save(OUT / "profile.png")
