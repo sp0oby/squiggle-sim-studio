@@ -22,11 +22,13 @@ End it with `SCENES = {"hook": hook, ...}` covering every line key in script.jso
 ## script.json
 ```json
 {"id": "ep002-...", "question": "What if ...?", "header": "what if ...?   (lowercase, under 30 characters)",
- "voice": "am_michael", "speed": 1.12, "music": "epic | tension | none",
+ "look": "deranged", "voice": "bm_lewis", "speed": 0.9, "music": "eerie | epic | tension | none",
  "lines": [{"key": "hook", "text": "caption text", "say": "optional respelling for the voice"}],
  "sfx": [{"sfx": "skitter", "line": "kevin", "at": 0.3, "dur": 6}, {"sfx": "whistle", "line": "kevin", "cue": "did"}],
  "facts": [{"claim": "...", "status": "verified", "source": "https://..."}]}
 ```
+"look": "deranged" (today's format) gives the old sickly paper, crawling grain and dark vignette (the engine draws
+them; scenes just draw on the paper). "music": "eerie" is a low hum with a slightly broken music box.
 Line keys are short lowercase names (hook, count, kitchen...). The header is hidden on the first line (the hook shows the question big).
 
 ## Voice pacing
@@ -79,7 +81,7 @@ Frames are drawn in order, 30 per second, so state carries over naturally.
 | `starburst(d, cx, cy, r, k)` · `speedlines(d, cx, cy, r0, r1, n)` · `sparkle(d, x, y, r)` · `rays(d, cx, cy, t)` | drama |
 | `flag(d, x, y, t, key, h)` · `crown(d, cx, cy, k)` · `dust(d, cx, cy, g)` | props |
 Always give each shape a unique `key` (keeps its wobble stable between redraws).
-Colours: `INK RED YEL GOLD BLUE SKY GREEN BROWN TAN SKIN PINK ORANGE PURPLE GREY LIGHT WHITE`.
+Colours: `INK RED YEL GOLD BLUE SKY GREEN BROWN TAN SKIN PINK ORANGE PURPLE GREY LIGHT WHITE SICK PAPER_DERANGED`.
 Easing: `ease(x)`, `back(x)` (pop with overshoot), `ease_in_out(x)`, `clamp`, `lerp`. `np` and `math` are imported.
 
 ## Components with built-in sound
@@ -107,7 +109,8 @@ Swarm(sprites, targets, start=0.3, end=4, seed=3).draw(c.img, c.t)  # pour in fr
    .arrived_frac(), .arrived_count()     # for counters ("ants on kevin: 1,771,000")
 
 k = StickPerson(x, y, scale=1.0, name="kevin")   # (x, y) = centre of his head; he is ~550 px tall at scale 1
-k.draw(c.d, mood="calm|happy|worried|panic|dead|smug", arms="down|up|wave|point", t=c.t)
+k.draw(c.d, mood="stare|grin|calm|happy|worried|panic|dead|smug", arms="down|up|wave|point", t=c.t)
+#   stare: huge round eyes, pin-prick pupils, tiny mouth (the default for the deranged look). grin: far too wide a smile.
 k.targets(n, seed)    # points on his body for a Swarm
 k.name_tag(c.d)       # red "kevin" label with an arrow
 ```

@@ -319,6 +319,35 @@ class Episode:
         self.W, self.H = (LW, LH) if self.long else (W, H)
         self.script_lines = self.script["lines"]
         self.line_index = {l["key"]: k for k, l in enumerate(self.script_lines)}
+        self.look = self.script.get("look", "")
+        self.bg = D.PAPER_DERANGED if self.look == "deranged" else WHITE
+        self._grain = None
+
+    def _finish(self, frame):
+        """"look": "deranged": film grain that crawls (changes 10 times a second) and a dark vignette."""
+        if self.look != "deranged":
+            return frame
+        if self._grain is None or self._grain[0].size != frame.size:
+            import numpy as _np
+            w, h = frame.size
+            yy, xx = _np.mgrid[0:h, 0:w].astype(_np.float32)
+            r = _np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+            vig = (_np.clip((r - 0.55) / 0.75, 0, 1) ** 1.6 * 150).astype(_np.uint8)
+            g = _np.random.default_rng(7)
+            layers = []
+            for _ in range(4):
+                n = g.integers(0, 2, (h, w), dtype=_np.uint8) * 255
+                a = (g.random((h, w)) < 0.07).astype(_np.uint8) * 26
+                rgba = _np.zeros((h, w, 4), _np.uint8)
+                rgba[..., 0] = rgba[..., 1] = rgba[..., 2] = n
+                rgba[..., 3] = _np.maximum(a, 0)
+                dark = vig > 0
+                rgba[dark, 0:3] = (rgba[dark, 0:3] * 0.0).astype(_np.uint8) + _np.array([28, 24, 18], _np.uint8)
+                rgba[dark, 3] = _np.maximum(rgba[dark, 3], vig[dark])
+                layers.append(Image.fromarray(rgba, "RGBA"))
+            self._grain = layers
+        ov = self._grain[D.BOIL % len(self._grain)]
+        return Image.alpha_composite(frame.convert("RGBA"), ov).convert("RGB")
 
     def bounds(self, i):
         s = self.lines[i]["start"] - 0.15
@@ -333,7 +362,7 @@ class Episode:
                 i = k
         s, dur = self.bounds(i)
         line = self.lines[i]
-        stage = Image.new("RGB", (STAGE_W, STAGE_H), WHITE)
+        stage = Image.new("RGB", (STAGE_W, STAGE_H), self.bg)
         c = self.ctx
         c.setup(line["key"], line, T - s, dur, T, stage)
         self.scenes[line["key"]](c)
@@ -357,17 +386,17 @@ class Episode:
                 flash = (tuple(e["flash"]), 0.55 * (1 - dt / 0.15))
         w, h = STAGE_W / z, STAGE_H / z
         x0 = clamp(fx - w / 2 + sx, -30, STAGE_W - w + 30); y0 = clamp(fy - h / 2 + sy, -30, STAGE_H - h + 30)
-        stage = stage.transform((STAGE_W, STAGE_H), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.BILINEAR, fillcolor=WHITE)
+        stage = stage.transform((STAGE_W, STAGE_H), Image.EXTENT, (x0, y0, x0 + w, y0 + h), Image.BILINEAR, fillcolor=self.bg)
         if flash:
             stage = Image.blend(stage, Image.new("RGB", stage.size, flash[0]), flash[1])
         if self.long:
-            frame = Image.new("RGB", (LW, LH), WHITE)
+            frame = Image.new("RGB", (LW, LH), self.bg)
             frame.paste(stage, L_STAGE)
             d = ImageDraw.Draw(frame)
             d.rectangle([L_STAGE[0] - 2, L_STAGE[1] - 2, L_STAGE[0] + STAGE_W + 1, L_STAGE[1] + STAGE_H + 1], outline=(230, 230, 230), width=2)
             draw_panel(d, self, self.line_index.get(line["key"], i), T)
-            return frame
-        frame = Image.new("RGB", (W, H), WHITE)
+            return self._finish(frame)
+        frame = Image.new("RGB", (W, H), self.bg)
         frame.paste(stage, (0, STAGE_Y))
         d = ImageDraw.Draw(frame)
         if self.header and line["key"] not in self.hide_header:
@@ -375,10 +404,10 @@ class Episode:
             text(d, W / 2, 155, self.header, size)
             hw = F(size).getlength(self.header) / 2
             wline(d, [(W / 2 - hw, 203), (W / 2 + hw, 200)], w=6, col=RED, key="hdr")
-        d.rounded_rectangle([0, CAP_Y0, W, CAP_Y1], radius=0, fill=WHITE)
+        d.rounded_rectangle([0, CAP_Y0, W, CAP_Y1], radius=0, fill=self.bg)
         draw_captions(d, self.words, self.chunks, T)
         draw_footer(d, T / self.total)
-        return frame
+        return self._finish(frame)
 
     def render(self, out=None, f0=0, f1=None, events_out=None, quiet=False, threads=0):
         out = Path(out or self.dir / "renders" / "silent.mp4")

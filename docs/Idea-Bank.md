@@ -2,20 +2,68 @@
 
 The Scout picks the next idea from **Ready** (top first), moves it to **Used** with the episode id, and keeps
 categories varied (never the same category twice in a row). The Writer finds the real numbers.
-The owner can add ideas from the Studio. Format: `- [category] What if ...? (angle)`
+The owner can add ideas from the Studio.
+Format (Dec 2026 reboot, deranged true facts): `- [category] <shocking true premise> (angle: <the deranged picture>; Writer: verify ...)`
+Every idea must pass the WTF test (docs/Channel-Bible.md). Never "What if...?".
 
 ## Ready
-- [school] What if homework paid minimum wage? (hours of homework per year x minimum wage, Kevin's paycheck, teachers owe you)
+- [your body] You've swallowed enough of your own spit to fill a swimming pool. (angle: Kevin floating in it, smiling; Writer: verify saliva per day, about 0.5 to 1.5 L, and the lifetime total vs a real pool size)
+- [your body] You are only about half human. (angle: Kevin's outline filling with crawling bacteria, he waves; Writer: verify about 38 trillion bacteria vs 30 trillion human cells, Sender et al. 2016)
+- [your life in numbers] You'll spend about 26 years of your life asleep. Kevin will be awake for all of it. (angle: Kevin standing over the bed, staring; Writer: verify hours of sleep and lifetime math)
+- [your body] Every fingernail you've ever cut is in Kevin's closet. (angle: closet door opens, nail clippings pour out; Writer: verify nail growth about 3 mm a month and the lifetime length)
+- [your home] Your mattress is home to millions of dust mites. They eat your skin. (angle: Kevin lying very still, the mattress breathing; Writer: verify mite counts carefully, many viral numbers are wrong)
+- [your body] The skeleton you have now isn't the one you were born with. (angle: Kevin holding his old skeleton, introducing it politely; Writer: verify bone remodelling, roughly 10 percent a year in adults)
+- [space made personal] You have never seen the Sun as it is right now. (angle: Kevin waving at an 8-minute-old Sun; Writer: verify 8 min 20 s light travel)
+- [your body] You blink so much you spend days of every year with your eyes closed while awake. (angle: Kevin keeps blinking, things move closer each time; Writer: verify blink rate and duration)
+- [your life in numbers] You'll walk about 100,000 miles in your life, about four times around Earth. Kevin is still walking. (angle: Kevin walking past the camera again and again; Writer: verify steps per day and lifetime math)
+- [your body] All the skin you've ever shed just showed up at your door. (angle: a Kevin-shaped pile of skin flakes rings the bell; Writer: verify skin cells shed per day and lifetime weight)
+- [nature that is wrong] Every atom in your body was once inside a star. (angle: Kevin glowing faintly, calm; Writer: verify heavier elements from stellar nucleosynthesis; hydrogen is the exception)
+- [food] The "you swallow 8 spiders a year in your sleep" fact is fake. Kevin is disappointed. (angle: spiders politely refuse to enter Kevin's mouth; Writer: verify the myth's origin and why spiders avoid sleepers)
+- [your body] Your stomach makes a new lining every few days so it doesn't digest itself. (angle: Kevin's stomach quietly eating a sandwich and eyeing Kevin; Writer: verify stomach lining turnover and stomach acid pH)
+- [kevin eerie] Your brain shows you the world about a tenth of a second late. (angle: Kevin's reflection waves a beat too late; Writer: verify perception delay estimates, roughly 80 to 100 ms)
+
+## Retired (old "what if" format: only use if rewritten as a shocking true statement)
+- [gaming] What if Kevin's controller stick drift worked in real life? (Kevin alone, his legs slowly walk him sideways; Writer: verify drift is a common wear problem; he drifts out the door, down the street, into the next town)
+- [human body] What if Kevin's stomach growl were as loud as a fire alarm during a silent exam? (Writer: verify decibels of a growl vs an alarm about 85 dB+; the whole room stares, one teacher with earmuffs)
+- [food] What if Kevin's cup of instant ramen were one single noodle? (Writer: verify noodle length per cup; one noodle stretched across town, Kevin slurps for a week)
+- [phones] What if Kevin had to hold his phone up with one arm for his whole year of screen time? (Writer: verify teen daily screen time; arm like a tree trunk, the other arm tiny, a pillow fort of shame)
+- [internet] What if the buffering circle were a real wheel Kevin had to spin by hand to load a video? (Writer: verify average buffering seconds; hamster-wheel sweat, 1 percent forever)
+- [money] What if Kevin got paid one dollar for every step he walked in a school day? (Writer: verify steps per school day; paycheck vs a summer job, Kevin takes the long way to every class)
+- [animals] What if one cat knocked every cup off every table in the world? (Writer: verify number of cats about 600 million; mountain of broken mugs, one smug cat)
+- [weather] What if Kevin's school got a foot of snow made of mashed potatoes? (snow day, gravy shortage, Writer: verify potato and snow density; Kevin builds a spud snowman)
+- [everyday] What if Kevin could only charge his phone by pedaling a bike, one minute per percent? (Writer: verify phone battery watt-hours vs human pedal power about 100 W; sweaty Kevin at 3%, group chat waiting)
+- [food] What if the school gym filled to the ceiling with chocolate milk? (gym about 1,000+ cubic meters, Writer: verify typical size; cartons needed at about 240 ml each, Kevin floats in alone on a pool noodle)
+- [animals] What if Kevin's hamster wheel powered his whole house? (hamsters run several km a night, Writer: verify; watts of a hamster vs a toaster, one exhausted hamster)
+- [school] What if every day for a whole year were a snow day? (about 180 school days in a US year, Writer: verify; Kevin's sleep, snowman army, homework still due online)
+- [food] What if one year of Kevin's school lunches arrived on a single tray? (180 lunches, Writer: verify tray size and calories; tray tower, Kevin carries it like a waiter)
+- [human body] What if Kevin's phone thumb grew as huge as a bodybuilder's arm? (hours of daily teen phone use, Writer: verify; thumb typing speed, door handles, Kevin can't fit in his sleeve)
+- [internet] What if every selfie taken in one day were printed and stacked? (Writer: verify photos per day, wallet-size print thickness; tower vs a mountain, Kevin's best angle)
+- [money] What if Kevin's allowance were paid in one-cent coins for a year? (Writer: verify weight of a penny 2.5 g; weekly pile, backpack breaks, Kevin hauls a wheelbarrow to the arcade)
+- [everyday] What if Kevin's school hallway had a moving walkway that ran backwards? (walking speed about 1.4 m/s, Writer: verify; late to class, treadmill sprint, Kevin goes nowhere fast)
+- [phones] What if your phone battery drained one percent every time you lied? (white lies per day, Writer: verify; Kevin at 3% by lunch, dead by first period)
+- [school] What if the school bell rang every time someone said "wait, was there homework?" (how often, endless ringing, Kevin's earplugs)
+- [gaming] What if every player in a battle royale game dropped onto your school at once? (100 players, one gym roof, Kevin hides in a locker)
+- [money] What if your allowance doubled every time you cleaned your room? (chore math, Writer: verify; Kevin's spotless, rich, exhausted)
+- [food] What if the school cafeteria served only the last fry at the bottom of the bag? (fries per bag, fry-fight economy, Kevin hoards)
+- [internet] What if every video you ever skipped had to be watched in full? (average video lengths, Writer: verify; Kevin's backlog of years)
+- [sports] What if every team sport used a ball that bounced 10 times higher? (bounce height physics, ceiling dunks, lost balls in the clouds)
+- [everyday] What if your bed pulled you back in with gravity 10 times stronger every morning? (snooze math, Kevin stuck to the sheets, school bus leaves)
+- [human body] What if teens only needed 1 hour of sleep instead of 8 to 10? (teen sleep need, Writer: verify; extra days a year, Kevin's lifetime to-do list)
+- [phones] What if your phone's "typing..." bubble were a real person following you around? (how long people type then delete, Writer: verify; Kevin's awkward tail)
+- [school] What if every school cafeteria tray of mystery meat came to life at lunch? (about 30 million US kids eat school lunch daily, Writer: verify; tray stampede, Kevin cornered by a sloppy joe)
+- [phones] What if your phone charger cable were only 1 inch long? (people hunched over outlets, Kevin glued to the wall, Writer: verify average hours on phone)
+- [gaming] What if every video game lag spike happened in real life? (ping in milliseconds, Writer: verify; people freezing mid-step, Kevin teleports back into a wall)
+- [everyday] What if every pile of laundry on a teen's floor joined together? (about 6 loads a week per household, Writer: verify; sock mountain vs the bedroom door)
+- [food] What if every pizza box on Earth were stacked in one night? (pizzas eaten per year, Writer: verify; tower height vs a skyscraper, grease avalanche)
+- [animals] What if every dog got zoomies at the same second? (dog count about 900 million, Writer: verify; one furry tidal wave, Kevin's couch)
+- [everyday] What if every school hallway had to be crossed with everyone walking backwards? (collisions, bell timing, Kevin late to first period for a week)
 - [phones] What if your screen time had to be paid back in real time? (average teen daily screen time, Writer: verify; years of your life, Kevin's debt)
-- [phones] What if every group chat on Earth pinged at the same second? (messages per second worldwide, one global buzz, Kevin's pocket)
 - [internet] What if everyone's search history went public for one hour? (searches per day, Writer: verify; Kevin's searches, global silence)
 - [gaming] What if real life had loading screens? (seconds per door, hours lost per year, Kevin stuck at 99%)
-- [gaming] What if everyone on Earth rage-quit at the same second? (thrown controllers, kinetic energy, a shower of broken remotes)
 - [gaming] What if real life had respawn, but only 3 lives? (how people would spend them, the first life wasted on a dare)
 - [money] What if you got $1 every time someone said "bro"? (words spoken per day, how fast Kevin is rich, inflation)
 - [money] What if every like you ever gave cost you one cent? (likes per day per person, Writer: verify; your yearly bill)
 - [school] What if every teacher on Earth called in sick on the same day? (about 85 million teachers, Writer: verify; Kevin as substitute)
-- [food] What if every chicken nugget ever eaten came back at once? (nuggets per year, Writer: verify; nugget mountain vs a stadium)
 - [food] What if all food got ten times spicier overnight? (Scoville math, milk shortage, Kevin's cereal)
 - [phones] What if autocorrect took over every text for a day? (texts per day, Writer: verify; Kevin asks for a "duck")
 - [sports] What if a soccer ball weighed as much as a bowling ball? (kick speed, broken toes, the slowest goal ever)
@@ -75,6 +123,18 @@ The owner can add ideas from the Studio. Format: `- [category] What if ...? (ang
 - [physics] What if gravity switched off for exactly 5 seconds? (everything floats, then everything lands) -> ep012-gravity-off-five-seconds
 - [animals] What if all the pigeons formed a union? (strike demands, bread prices, city statues) -> ep013-pigeons-formed-a-union
 - [space] What if Kevin jumped on Mars with his Earth muscles? (Mars gravity about 38% of Earth, jump height, hang time, landing) -> ep014-kevin-jumped-on-mars
+- [school] What if homework paid minimum wage? (hours of homework per year x minimum wage, Kevin's paycheck, teachers owe you) -> ep015-homework-paid-minimum-wage
+- [gaming] What if everyone on Earth rage-quit at the same second? (thrown controllers, kinetic energy, a shower of broken remotes) -> ep016-everyone-rage-quit-at-once
+- [food] What if every teen's energy drink came out of the tap for one day? (caffeine mg per can, Writer: verify; sprinting school halls, Kevin vibrating through the ceiling) -> ep017-energy-drink-from-taps
+- [human body] what if everyone on earth farted at the same time. (from the owner: do this one soon) -> ep018-everyone-farted-at-once
+- [christmas] What if every Christmas present on Earth were unwrapped at the same second? (from the owner: something to do with christmas; wrapping paper mountain, Writer: verify paper waste numbers, Kevin buried under bows) -> ep019-christmas-presents-unwrapped-at-once
+- [phones] What if every group chat on Earth pinged at the same second? (messages per second worldwide, one global buzz, Kevin's pocket) -> ep020-every-group-chat-pinged
+- [sports] What if every gym floor became slippery as ice for a basketball game? (friction, sliding dunks, one very long skid, Kevin's sneakers) -> ep021-gym-floor-turned-to-ice
+- [food] What if every chicken nugget ever eaten came back at once? (nuggets per year, Writer: verify; nugget mountain vs a stadium) -> ep022-nuggets-came-back-at-once
+- [human body] What if your growth spurt happened in one night, 6 inches? (average teen growth about 3 inches a year, Writer: verify; ceiling, pajamas, Kevin's door frame) -> ep023-growth-spurt-one-night
+- [gaming] What if Kevin had to download a new game using floppy disks? (big games over 100 GB vs 1.44 MB per disk, about 70,000 disks, Writer: verify; Kevin buried in disks, 1 percent done) -> ep024-floppy-disk-game-download
+- [phones] What if Kevin got a real tap on the shoulder for every notification a teen gets in a day? (Writer: verify a teen's daily notifications, Common Sense Media survey; bruised shoulder by lunch) -> ep025-notification-shoulder-taps
+- [school] What if Kevin carried every textbook he will use from kindergarten to graduation in one backpack? (Writer: verify textbook weight about 1 to 2 kg each and number of books; backpack vs a car, Kevin flat as a pancake) -> ep026-all-textbooks-one-backpack
 
 ## Overdone (big channels already did these; only with a clearly new angle)
 - [animals] What if bees went on strike for one week? (grocery store shelves, honey prices)

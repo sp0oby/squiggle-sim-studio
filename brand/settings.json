@@ -1,12 +1,19 @@
 {
-  "autopilot": false,
-  "auto_reply": false,
-  "reply_cap": 15.0,
-  "paused": false,
-  "daily_time": "09:00",
-  "hold_hours": 1.0,
-  "daily_cap": 15.0,
-  "category_id": "24",
-  "playlist_id": "",
-  "channel_name": "Squiggle Sim"
+ "autopilot": false,
+ "auto_reply": true,
+ "reply_cap": 15.0,
+ "paused": false,
+ "daily_time": "09:00",
+ "hold_hours": 1.0,
+ "daily_cap": 10.0,
+ "publish_time": "16:30",
+ "weekly_day": "off",
+ "weekly_cap": 20.0,
+ "category_id": "24",
+ "playlist_id": "PLJiUApY_HioQ",
+ "channel_name": "Squiggle Sim",
+ "voice": {
+  "engine": "kokoro",
+  "note": "Dec 2026 reboot: Kokoro bm_lewis at speed 0.9, set per script. Old: omnivoice clone of am_michael."
+ }
 }

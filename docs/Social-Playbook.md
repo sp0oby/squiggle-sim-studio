@@ -1,3 +1,7 @@
+> **Dec 2026 reboot:** the channel is now deranged true facts (docs/Channel-Bible.md). Titles and captions are shocking
+> statements, never "What if". Replace #whatif with #creepyfacts (or the best-searched creepy/weird-facts tag from research).
+> #fyp goes on TikTok only. Rules below still apply otherwise.
+
 # Squiggle Sim social playbook (TikTok, Instagram, YouTube Shorts)
 
 Researched December 2026. The packager agent reads this before writing captions and hashtags.

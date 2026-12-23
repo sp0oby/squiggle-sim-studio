@@ -50,6 +50,8 @@ SKIN = (250, 196, 170)
 PINK = (255, 150, 170)
 ORANGE = (245, 130, 40)
 PURPLE = (140, 80, 200)
+PAPER_DERANGED = (231, 225, 203)   # "look": "deranged": old, slightly sickly paper
+SICK = (150, 160, 110)             # muted sickly green for the deranged look
 
 FONT_DIR = Path(__file__).resolve().parent / "fonts"
 HAND = "PatrickHand-Regular"      # everyday handwriting
@@ -317,7 +319,8 @@ class Swarm:
 # ------------------------------------------------------------------ characters
 class StickPerson:
     """A doodle stick person (Kevin is the channel's recurring everyman).
-    draw(d, mood) moods: calm, happy, worried, panic, dead, smug. arms: down, up, wave, point."""
+    draw(d, mood) moods: calm, happy, worried, panic, dead, smug, stare, grin. arms: down, up, wave, point.
+    stare: huge round eyes with pin-prick pupils, tiny mouth (the deranged look). grin: dot eyes, far too wide a smile."""
     def __init__(self, x, y, scale=1.0, name="kevin"):
         self.x, self.y, self.k, self.name = x, y, scale, name   # (x, y) = centre of the head
     def segs(self, arms="down", t=0.0):
@@ -346,6 +349,10 @@ class StickPerson:
             for i, (ex, ey) in enumerate((e1, e2)):
                 wblob(d, ex, ey, r, r, w=max(3, 6 * k), key=f"{self.name}e{i}")
                 d.ellipse([ex - 3 * k, ey - 3 * k, ex + 3 * k, ey + 3 * k], fill=INK)
+        elif mood == "stare":
+            for i, (ex, ey) in enumerate((e1, e2)):
+                wblob(d, ex, ey, 27 * k, 27 * k, fill=WHITE, w=max(3, 6 * k), key=f"{self.name}st{i}", off=(0, 0))
+                d.ellipse([ex - 4 * k, ey - 4 * k, ex + 4 * k, ey + 4 * k], fill=INK)
         elif mood == "dead":
             for i, (ex, ey) in enumerate((e1, e2)):
                 wline(d, [(ex - 12 * k, ey - 12 * k), (ex + 12 * k, ey + 12 * k)], w=6 * k, key=f"{self.name}x{i}a")
@@ -356,6 +363,13 @@ class StickPerson:
         if mood == "panic":
             wblob(d, x, y + 38 * k, 16 * k, 20 * k, fill=INK, w=5, key=self.name + "mo", off=(0, 0))
             wblob(d, x + 96 * k, y - 40 * k + (t * 120) % 60, 8 * k, 13 * k, fill=SKY, w=4, key=self.name + "sw")
+        elif mood == "stare":
+            wline(d, [(x - 9 * k, y + 40 * k), (x + 9 * k, y + 41 * k)], w=5 * k, key=self.name + "stm")
+        elif mood == "grin":
+            d.arc([x - 58 * k, y - 4 * k, x + 58 * k, y + 52 * k], 15, 165, fill=INK, width=int(7 * k))
+            for j in range(-3, 4):
+                xx = x + j * 14 * k
+                wline(d, [(xx, y + 34 * k), (xx, y + 46 * k)], w=3 * k, key=f"{self.name}gt{j}")
         elif mood == "happy":
             d.arc([x - 32 * k, y + 0 * k, x + 32 * k, y + 44 * k], 20, 160, fill=INK, width=int(7 * k))
         elif mood == "smug":

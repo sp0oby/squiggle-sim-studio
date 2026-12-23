@@ -9,14 +9,16 @@ from PIL import Image, ImageDraw, ImageFilter
 
 YEL, INK = (255, 214, 60), (20, 20, 20)
 
-def ig_cover(thumb_path, out_path):
+PAPER = (231, 225, 203)
+
+def ig_cover(thumb_path, out_path, look=""):
     th = Image.open(thumb_path).convert("RGB")
     W, H = 1080, 1920
     S = 3                                       # draw rays big, then shrink: smooth lines
-    bg = Image.new("RGB", (W * S, H * S), YEL)
+    bg = Image.new("RGB", (W * S, H * S), PAPER if look == "deranged" else YEL)
     d = ImageDraw.Draw(bg)
     cx, cy = W * S / 2, H * S / 2
-    for i in range(40):
+    for i in range(0 if look == "deranged" else 40):   # the deranged look: plain old paper, no rays
         a = i / 40 * 2 * math.pi + 0.04
         r0, r1 = 520 * S, 1500 * S
         w = (11 if i % 2 else 16) * S
@@ -33,6 +35,13 @@ def ig_cover(thumb_path, out_path):
     bg.paste(sh, (0, 0), sh)
     mask = Image.new("L", (tw, thh), 0); ImageDraw.Draw(mask).rounded_rectangle((0, 0, tw - 1, thh - 1), 26, fill=255)
     bg.paste(th, (x, y), mask)
+    if look == "deranged":
+        try:
+            sys.path.insert(0, str(__import__("pathlib").Path(__file__).parent))
+            from thumbnail import grain_vignette
+            bg = grain_vignette(bg)
+        except Exception:
+            pass
     bg.save(out_path, quality=92)
 
 def for_episode(ep):
@@ -42,7 +51,11 @@ def for_episode(ep):
     if th.exists():
         from PIL import Image as _I
         if _I.open(th).width < _I.open(th).height:     # Shorts only; long videos are landscape
-            ig_cover(th, out)
+            try:
+                look = json.loads((ep / "script.json").read_text(encoding="utf-8")).get("look", "")
+            except Exception:
+                look = ""
+            ig_cover(th, out, look)
             return out
 
 

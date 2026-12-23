@@ -83,7 +83,7 @@ def split_headline(words, max_w, size):
     return [" ".join(words)], 70
 
 
-def art_from_scene(ep):
+def art_from_scene(ep, bg=WHITE):
     """Render scenes.py thumbnail(c) for a couple of seconds (so swarms etc. settle) and keep the last frame."""
     e = Episode(ep)
     import importlib.util
@@ -95,7 +95,7 @@ def art_from_scene(ep):
     img = None
     for i in range(75):
         D.BOIL = i // 3
-        img = Image.new("RGB", (STAGE_W, STAGE_H), WHITE)
+        img = Image.new("RGB", (STAGE_W, STAGE_H), bg)
         e.ctx.setup("thumbnail", {"key": "thumbnail", "text": ""}, i / 30, 2.5, i / 30, img)
         fn(e.ctx)
     return img
@@ -153,13 +153,85 @@ def make_landscape(ep, spec, headline, art):
                       "headline": lines, "size": size, "format": "landscape"}), flush=True)
 
 
+def stare_head(d, cx, cy, r, w):
+    """Kevin's deranged stare: huge round eyes, pin-prick pupils, a tiny flat mouth."""
+    wblob(d, cx, cy, r, r * 0.93, fill=WHITE, w=w, key="th_sh", off=(0, 0))
+    for i, (ex, ey) in enumerate(((cx - r * 0.36, cy - r * 0.18), (cx + r * 0.33, cy - r * 0.22))):
+        wblob(d, ex, ey, r * 0.33, r * 0.33, fill=WHITE, w=w * 0.7, key=f"th_se{i}", off=(0, 0))
+        d.ellipse([ex - r * 0.05, ey - r * 0.05, ex + r * 0.05, ey + r * 0.05], fill=INK)
+    wline(d, [(cx - r * 0.12, cy + r * 0.5), (cx + r * 0.12, cy + r * 0.51)], w=w * 0.6, key="th_smo")
+
+
+def grain_vignette(im):
+    import numpy as np
+    w, h = im.size
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    r = np.sqrt(((xx - w / 2) / (w / 2)) ** 2 + ((yy - h / 2) / (h / 2)) ** 2)
+    vig = (np.clip((r - 0.55) / 0.75, 0, 1) ** 1.6 * 150).astype(np.uint8)
+    g = np.random.default_rng(7)
+    rgba = np.zeros((h, w, 4), np.uint8)
+    n = g.integers(0, 2, (h, w), dtype=np.uint8) * 255
+    rgba[..., 0] = rgba[..., 1] = rgba[..., 2] = n
+    rgba[..., 3] = (g.random((h, w)) < 0.07).astype(np.uint8) * 26
+    dark = vig > 0
+    rgba[dark, 0:3] = np.array([28, 24, 18], np.uint8)
+    rgba[dark, 3] = np.maximum(rgba[dark, 3], vig[dark])
+    return Image.alpha_composite(im.convert("RGBA"), Image.fromarray(rgba, "RGBA")).convert("RGB")
+
+
+def make_deranged(ep, spec, headline, art):
+    """The Dec 2026 look: old sickly paper, grain, vignette, black marker headline with the numbers in red,
+    the most unsettling still in a plain ink frame, Kevin staring from the corner."""
+    im = Image.new("RGB", (W, H), D.PAPER_DERANGED)
+    d = ImageDraw.Draw(im)
+    lines, size = split_headline(headline.split(), 960, 200)
+    y = 150
+    for i, ln in enumerate(lines):
+        words = ln.split()
+        f = F(size, BRUSH)
+        tw = f.getlength(ln)
+        x = W / 2 - tw / 2
+        for wd in words:
+            col = RED if any(ch.isdigit() for ch in wd) else INK
+            d.text((x, y + i * size * 1.0), wd, font=f, fill=col, anchor="lm")
+            x += f.getlength(wd + " ")
+    top = int(y + len(lines) * size * 1.0 + 10)
+    fw = 900
+    pic = art.resize((fw, int(fw * art.height / art.width)), Image.LANCZOS)
+    max_h = H - top - 330
+    if pic.height > max_h:
+        pic = pic.crop((0, (pic.height - max_h) // 2, pic.width, (pic.height - max_h) // 2 + max_h))
+    px = int(W / 2 - pic.width / 2)
+    im.paste(pic, (px, top))
+    d = ImageDraw.Draw(im)
+    wline(d, [(px - 6, top - 6), (px + pic.width + 6, top - 8), (px + pic.width + 8, top + pic.height + 6),
+              (px - 8, top + pic.height + 8)], w=8, key="th_dfr", closed=True)
+    stare_head(d, 190, H - 200, 120, 13)
+    if spec.get("stamp"):
+        text(d, 650, H - 200, spec["stamp"].strip().lower(), 92, RED, BRUSH)
+    im = grain_vignette(im)
+    out = ep / "renders" / "thumbnail.jpg"
+    im.save(out, quality=88, optimize=True)
+    im.resize((180, 320), Image.LANCZOS).save(ep / "qa" / "thumbnail_small.png")
+    print(json.dumps({"event": "thumbnail", "look": "deranged", "file": str(out.relative_to(ROOT)), "kb": out.stat().st_size // 1024,
+                      "headline": lines, "size": size}), flush=True)
+    try:
+        sys.path.insert(0, str(Path(__file__).parent))
+        import ig_cover
+        ig_cover.for_episode(ep)
+    except Exception as ex:
+        print(json.dumps({"event": "cover_skip", "msg": str(ex)[:200]}), flush=True)
+
+
 def make(ep):
     ep = Path(ep).resolve()
     pkg = json.loads((ep / "package.json").read_text(encoding="utf-8")) if (ep / "package.json").exists() else {}
     spec = pkg.get("thumbnail") or {}
     headline = (spec.get("headline") or pkg.get("title") or ep.name.split("-", 1)[-1].replace("-", " ")).strip().upper()
     D.BOIL = 0
-    art = art_from_scene(ep)
+    sc0 = json.loads((ep / "script.json").read_text(encoding="utf-8")) if (ep / "script.json").exists() else {}
+    deranged = sc0.get("look") == "deranged"
+    art = art_from_scene(ep, D.PAPER_DERANGED if deranged else WHITE)
     if art is None:
         tl = json.loads((ep / "audio" / "timeline.json").read_text(encoding="utf-8"))
         art = art_from_video(ep, float(spec.get("frame") or tl["total"] * 0.45))
@@ -168,6 +240,8 @@ def make(ep):
     sc = json.loads((ep / "script.json").read_text(encoding="utf-8")) if (ep / "script.json").exists() else {}
     if sc.get("format") == "long":
         return make_landscape(ep, spec, headline, art)
+    if deranged:
+        return make_deranged(ep, spec, headline, art)
     im = Image.new("RGB", (W, H), YEL)
     d = ImageDraw.Draw(im)
     speedlines(d, W / 2, 1060, 380, 1700, 64, "th_sp", w=9)

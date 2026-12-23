@@ -5,7 +5,7 @@
 Writes EP/qa/qa_report.json, EP/qa/sheet.png (12 frames across the video) and EP/qa/frame_<scene>.png
 (one full-size frame from the middle of every scene). Result is PASS only if every hard check passes.
 
-Hard checks: final video exists, right length (full Short 61-75 s because TikTok pays only for 1 minute+; YouTube cut
+Hard checks: final video exists, right length (Short 18-40 s, one version for every platform; old YouTube cuts
 20-50 s; weekly long video 8-13 min), every fact verified with a source, voice clearly louder than music and effects,
 loudness near YouTube's -14 LUFS, what Whisper hears matches the script, a real picture from the very first frame
 (Shorts), no blank scenes.
@@ -29,10 +29,31 @@ NUMS = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four", "5": "fi
         "8": "eight", "9": "nine", "10": "ten"}
 
 
+NUMWORDS = {"zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven",
+            "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen", "twenty",
+            "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety", "hundred", "thousand", "million",
+            "billion", "trillion", "percent"}
+
+
 def norm_words(s):
+    """Words for the voice-vs-script match. Numbers are dropped on both sides (digits and number words,
+    plus "a"/"and" inside number phrases), so "a thousand and twenty four" and "1,024" compare equal."""
     s = s.lower().replace("’", "'")
+    s = re.sub(r"(?<=\d)[, ](?=\d{3}\b)", "", s)    # 1,024 / 143 000 -> 1024 / 143000
+    s = s.replace("%", " ")
     s = re.sub(r"[^a-z0-9' ]+", " ", s)
-    return [NUMS.get(w, w) for w in s.split()]
+    words = [w for w in s.split() if not w.isdigit()]
+    out = []
+    for i, w in enumerate(words):
+        if w in NUMWORDS:
+            continue
+        if w in ("a", "and"):
+            nxt = words[i + 1] if i + 1 < len(words) else ""
+            prv = words[i - 1] if i else ""
+            if nxt in NUMWORDS and (w == "a" or prv in NUMWORDS or prv.isdigit()):
+                continue
+        out.append(w)
+    return out
 
 
 def frame_at(video, t, out, size=None):
@@ -61,7 +82,7 @@ def main(ep):
     elif sc.get("cut_of"):
         check("length", 20 <= total <= 50, f"{total:.1f} s (YouTube cut: need 20 to 50 s, best 30 to 45)")
     else:
-        check("length", 61 <= total <= 75, f"{total:.1f} s (need 61 to 75 s: TikTok pays only for 1 minute+)")
+        check("length", 18 <= total <= 40, f"{total:.1f} s (need 18 to 40 s, best 20 to 35: one version for every platform)")
 
     facts = sc.get("facts", [])
     bad = [f["claim"] for f in facts if f.get("status") != "verified" or not str(f.get("source", "")).startswith("http")]

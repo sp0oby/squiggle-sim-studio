@@ -244,6 +244,24 @@ def music(mood, total):
     N = int(total * SR); buf = np.zeros(N + SR, np.float32)
     if mood == "none":
         return buf[:N]
+    if mood == "eerie":   # the deranged look: a low hum, a slightly broken music box, sudden silences
+        g = np.random.default_rng(11)
+        t_ = np.arange(N) / SR
+        hum = (np.sin(2 * np.pi * 55.0 * t_) + 0.8 * np.sin(2 * np.pi * 55.9 * t_) + 0.35 * np.sin(2 * np.pi * 110.4 * t_)).astype(np.float32)
+        hum *= (0.55 + 0.45 * np.sin(2 * np.pi * 0.11 * t_)).astype(np.float32) * 0.5
+        buf[:N] += lowpass(hum, int(0.003 * SR))
+        notes = [440.0, 523.25, 659.25, 622.25, 493.88, 392.0, 466.16]   # A minor, with wrong notes on purpose
+        t = 0.4
+        while t < total - 0.5:
+            if g.random() < 0.12:   # the box stops, then starts again
+                t += 1.6; continue
+            f = notes[g.integers(0, len(notes))] * 2 ** (g.normal(0, 0.012))
+            n = int(1.6 * SR); tt = np.arange(n) / SR
+            wob = 1 + 0.004 * np.sin(2 * np.pi * 5.5 * tt)
+            x = (np.sin(2 * np.pi * f * wob * tt) + 0.35 * np.sin(2 * np.pi * 3.01 * f * tt) * np.exp(-tt / 0.08)).astype(np.float32)
+            add(buf, x * env(n, 0.002, 0.45), t, 0.55)
+            t += float(g.choice([0.45, 0.45, 0.9, 0.9, 1.35]))
+        return buf[:N]
     if mood == "tension":   # ticking clock + low pulse
         bpm = 100; beat = 60 / bpm; t = 0.0; b = 0
         roots = [[36.71, 55.0], [34.65, 51.91], [32.7, 49.0], [34.65, 51.91]]

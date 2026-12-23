@@ -1,0 +1,71 @@
+{
+ "id": "ep027-every-lost-hair-returns",
+ "question": "What if every hair you ever lost came back?",
+ "header": "",
+ "look": "deranged",
+ "voice": "bm_lewis",
+ "speed": 0.9,
+ "music": "eerie",
+ "lines": [
+  {
+   "key": "hook",
+   "text": "Every hair you've ever lost just came back.",
+   "pause": 0.5
+  },
+  {
+   "key": "day",
+   "text": "You drop up to a hundred a day."
+  },
+  {
+   "key": "total",
+   "text": "Over a lifetime, that's about two million.",
+   "pause": 0.4
+  },
+  {
+   "key": "miles",
+   "text": "Never cut it, and you'd grow about six hundred miles of hair."
+  },
+  {
+   "key": "kevin",
+   "text": "Kevin isn't afraid.",
+   "pause": 0.7
+  },
+  {
+   "key": "brush",
+   "text": "He's brushing them.",
+   "pause": 0.6
+  },
+  {
+   "key": "yours",
+   "text": "Yours are on their way."
+  }
+ ],
+ "sfx": [],
+ "facts": [
+  {
+   "claim": "It's normal to shed 50 to 100 hairs a day",
+   "status": "verified",
+   "source": "https://www.aad.org/public/diseases/hair-loss/insider/shedding"
+  },
+  {
+   "claim": "About two million over a lifetime: 50 to 100 a day x 365 x 70 years = 1.3 to 2.6 million",
+   "status": "verified",
+   "source": "arithmetic from the AAD figure"
+  },
+  {
+   "claim": "About 100,000 hairs on a scalp",
+   "status": "verified",
+   "source": "https://dermatology.ca/?p=353"
+  },
+  {
+   "claim": "Hair grows about half an inch a month",
+   "status": "verified",
+   "source": "https://medlineplus.gov/hairdiseasesandhairloss.html"
+  },
+  {
+   "claim": "About 600 miles in a lifetime if never cut: 100,000 hairs x 85-90% growing x 6 in/yr x 70 yr = 600 to 660 miles",
+   "status": "verified",
+   "source": "arithmetic from the figures above (85-90% in growth phase: https://www.almanac.com/fun-facts-and-myths-about-hair)"
+  }
+ ]
+}
