@@ -32,15 +32,15 @@ MERCH = [("tee", "the shocked tee", "img/merch/tee.webp", "Yellow Squiggle Sim t
 
 FAQ = [
     ("What is Squiggle Sim?",
-     "Squiggle Sim is a YouTube channel that takes one ridiculous \"what if\" a day, finds the real numbers behind it and simulates what would actually happen, in hand-drawn doodles. Every video is a Short, and some get a full-length simulation."),
-    ("Are the numbers in the videos real?",
-     "Yes. Every simulation starts from real figures, like how many ants are on Earth or how much water a toilet uses, and the sources are listed on each episode's page and in its YouTube description. The outcomes are played for laughs, but the starting math is checked."),
+     "Squiggle Sim is a daily doodle channel of deeply unsettling true facts about your body, your life and the world. Every video is a short, calm, slightly creepy animation built on real, sourced numbers, on YouTube Shorts, TikTok and Instagram."),
+    ("Are the facts in the videos real?",
+     "Yes. The situations are absurd (every hair you've ever lost coming back), but every number in them is real, like the 50 to 100 hairs people shed a day. The sources are listed on each episode's page and in its YouTube description."),
     ("Who is Kevin?",
-     "Kevin is the stick figure who lives through every simulation. He gets launched, buried, flattened into a cartoon and paid minimum wage for homework, but he's never really hurt. Kevin suffers so you don't have to."),
+     "Kevin is the stick figure who lives through every episode. He gets buried, followed and stared at by his own facts, but he's never really hurt. He's just far too calm about it."),
     ("How often do new videos come out?",
-     "A new Short goes up every day at 4:30 PM Eastern on YouTube, and the same simulations are on TikTok (@squiggle.sim) and Instagram (@squigglesim)."),
-    ("Can I suggest a what-if?",
-     "Yes. Leave your idea in the comments of any Short, or spin the what-if machine on this site for inspiration. Viewer ideas really do get simulated: the ocean turning into fresh water came from a comment."),
+     "A new Short goes up every day at 4:30 PM Eastern on YouTube, and the same video is on TikTok (@squiggle.sim) and Instagram (@squigglesim)."),
+    ("Can I suggest a fact?",
+     "Yes. Leave it in the comments of any Short, or spin the dread machine on this site. Viewer ideas really do get made, and you get credited."),
     ("Is there Squiggle Sim merch?",
      "Not yet. Tees, hoodies, mugs, a Kevin plush, a Kevin figure and stickers are in the works. Subscribe on YouTube to hear about the first drop."),
 ]
@@ -84,12 +84,12 @@ def faq():
 def home_jsonld():
     org = {"@type": "Organization", "@id": SITE + "/#org", "name": "Squiggle Sim", "url": SITE + "/",
            "logo": {"@type": "ImageObject", "url": SITE + "/img/icon-512.png", "width": 512, "height": 512},
-           "description": "A daily YouTube Shorts channel that simulates ridiculous what-ifs with real numbers, in doodles.",
+           "description": "A daily doodle channel of unsettling true facts about your body, your life and the world, built on real, sourced numbers.",
            "sameAs": [u for u in (YT, D.get("tiktok"), D.get("instagram")) if u]}
     site = {"@type": "WebSite", "@id": SITE + "/#website", "name": "Squiggle Sim", "alternateName": "SquiggleSim",
-            "url": SITE + "/", "description": "One ridiculous what-if a day, simulated with real numbers, in doodles.",
+            "url": SITE + "/", "description": "One unsettling true fact a day, with the real numbers, in doodles.",
             "publisher": ORG, "inLanguage": "en"}
-    lst = {"@type": "ItemList", "name": "Squiggle Sim simulations", "itemListElement":
+    lst = {"@type": "ItemList", "name": "Squiggle Sim episodes", "itemListElement":
            [{"@type": "ListItem", "position": i + 1, "url": page_url(e), "name": e["title"]} for i, e in enumerate([x for x in ALL if live(x)])]}
     fq = {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in FAQ]}
     return ld({"@context": "https://schema.org", "@graph": [org, site, lst, fq]})
@@ -178,12 +178,12 @@ def episode_page(e, prev_e, next_e, others):
     more = "".join(f'<a href="/{E(page_path(o))}"><img src="/{E(o["thumb"])}" alt="{E(o["title"])} thumbnail" loading="lazy" width="432" height="768"><p>{E(o["title"])}</p></a>' for o in others)
     crumbs = {"@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "Squiggle Sim", "item": SITE + "/"},
-        {"@type": "ListItem", "position": 2, "name": "Simulations", "item": SITE + "/#episodes"},
+        {"@type": "ListItem", "position": 2, "name": "Episodes", "item": SITE + "/#episodes"},
         {"@type": "ListItem", "position": 3, "name": ttl, "item": url}]}
     webpage = {"@type": "WebPage", "@id": url, "url": url, "name": ttl, "isPartOf": {"@id": SITE + "/#website"},
                "datePublished": e["date"], "dateModified": upd, "publisher": ORG, "inLanguage": "en"}
     graph = [webpage, video_ld(e), crumbs]
-    if ans:
+    if ans and ttl.rstrip().endswith("?"):
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": ttl.replace(" (SIMULATION)", ""),
                       "acceptedAnswer": {"@type": "Answer", "text": ans}}]})
     data = {"@context": "https://schema.org", "@graph": graph}
@@ -215,7 +215,7 @@ def episode_page(e, prev_e, next_e, others):
 <a class="btn red" href="{E(YT)}?sub_confirmation=1" target="_blank" rel="noopener">{YT_ICON}subscribe</a></div></nav>
 <main>
 <div class="wrap">
-  <p class="crumbs"><a href="/">Home</a> / <a href="/#episodes">Simulations</a> / {E(ttl)}</p>
+  <p class="crumbs"><a href="/">Home</a> / <a href="/#episodes">Episodes</a> / {E(ttl)}</p>
   <div class="top{' wide' if is_long else ''}">
     <div class="player" style="aspect-ratio:{ratio}" id="player">
       <img src="/{E(e['thumb'])}" alt="{E(ttl)} thumbnail" width="{960 if is_long else 432}" height="{540 if is_long else 768}">
@@ -226,32 +226,32 @@ def episode_page(e, prev_e, next_e, others):
       <p class="meta">{"Full simulation" if is_long else "Episode " + str(e.get("n", ""))} &middot; <time datetime="{E(e['date'])}">{when:%B} {when.day}, {when.year}</time>{upd_html}</p>
       <p class="lede">{E(e['description'])}</p>
       {f'<p class="answer"><b>short answer</b>{E(ans)}</p>' if ans else ''}
-      <div class="row"><a class="btn red" href="{E(watch)}" target="_blank" rel="noopener">{YT_ICON}watch on youtube</a><button class="btn" type="button" id="sugBtn">suggest a what-if</button></div>
+      <div class="row"><a class="btn red" href="{E(watch)}" target="_blank" rel="noopener">{YT_ICON}watch on youtube</a><button class="btn" type="button" id="sugBtn">suggest a fact</button></div>
     </div>
   </div>
 </div>
 <section class="story"><div class="wrap">
-  <h2>the simulation, step by step</h2>
+  <h2>what happens, step by step</h2>
   {chap}
   <ol>{story}</ol>
 </div></section>
-{f'<section class="src"><div class="wrap"><h2>the real numbers</h2><p>Every figure in this simulation comes from these sources:</p><ul>{srcs}</ul></div></section>' if srcs else ''}
+{f'<section class="src"><div class="wrap"><h2>the real numbers</h2><p>Every figure in this episode comes from these sources:</p><ul>{srcs}</ul></div></section>' if srcs else ''}
 <section class="more"><div class="wrap">
-  <h2>more what-ifs</h2>
+  <h2>more episodes</h2>
   <div class="grid">{more}</div>
   {pager}
 </div></section>
 </main>
 <dialog class="sug" id="sug" aria-labelledby="sugT">
-  <h2 id="sugT">suggest a what-if</h2>
-  <p>Kevin reads every comment. If we simulate your idea, you get credited in the video.</p>
-  <label for="sugIn" class="vh">Your what-if</label>
-  <textarea id="sugIn" rows="3" maxlength="200">What if </textarea>
+  <h2 id="sugT">suggest a fact</h2>
+  <p>Kevin reads every comment. If we make your idea, you get credited in the video.</p>
+  <label for="sugIn" class="vh">Your fact or idea</label>
+  <textarea id="sugIn" rows="3" maxlength="200">Every </textarea>
   <p class="step"><b>1.</b> Hit the button: we copy your idea and open this video on YouTube.<br><b>2.</b> Paste it as a comment. Done.</p>
   <div class="row"><a class="btn red" id="sugGo" href="{E(watch)}" target="_blank" rel="noopener">copy it &amp; open YouTube</a><button class="btn" type="button" id="sugX">cancel</button></div>
   <p class="ok" id="sugOk" aria-live="polite"></p>
 </dialog>
-<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/about">About</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a>{"".join(f'<a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))}<span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
+<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/about">About</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a>{"".join(f'<a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a>' for k, n in (("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))}<span>&copy; {NOW.year} Squiggle Sim. Real facts. Wrong feelings.</span></div></footer>
 <script>
 {{const p=document.getElementById("player");p.querySelector("button").addEventListener("click",()=>{{p.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/{E(e['id'])}?autoplay=1&rel=0" title="{E(ttl)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>';}});}}
 {{const d=document.getElementById("sug"),t=document.getElementById("sugIn"),ok=document.getElementById("sugOk");
@@ -268,7 +268,7 @@ def about_page():
     url = SITE + "/about"
     eps_live = [e for e in EPS if live(e)]
     first = min(datetime.fromisoformat(e["date"]) for e in eps_live) if eps_live else NOW
-    desc = "What Squiggle Sim is, how each what-if simulation is made and fact-checked, who Kevin is, and how to reach us."
+    desc = "What Squiggle Sim is, how each unsettling true-fact episode is made and fact-checked, who Kevin is, and how to reach us."
     socials = "".join(f'<li><a href="{E(D[k])}" target="_blank" rel="noopener">{n}</a></li>'
                       for k, n in (("youtube", "YouTube (new Short every day)"), ("tiktok", "TikTok"), ("instagram", "Instagram")) if D.get(k))
     data = {"@context": "https://schema.org", "@graph": [
@@ -283,7 +283,7 @@ def about_page():
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About Squiggle Sim | How the What-If Simulations Are Made</title>
+<title>About Squiggle Sim | How the Unsettling True Facts Are Made</title>
 <meta name="description" content="{E(desc)}">
 <link rel="canonical" href="{E(url)}">
 <meta name="robots" content="index, follow, max-image-preview:large">
@@ -304,28 +304,28 @@ def about_page():
 <section class="story about"><div class="wrap">
   <p class="crumbs"><a href="/">Home</a> / About</p>
   <h1>About Squiggle Sim</h1>
-  <p class="lede">Squiggle Sim takes one ridiculous "what if" a day, finds the real numbers behind it, and simulates what would actually happen, in hand-drawn doodles.</p>
+  <p class="lede">Squiggle Sim makes one deeply unsettling true fact a day about your body, your life and the world, built on real numbers and drawn in doodles.</p>
 
   <h2>what we make</h2>
-  <p>Every day at 4:30 PM Eastern, a new YouTube Short asks one question, like what if everyone flushed at once, or what if gravity switched off for five seconds. The video runs the numbers step by step and ends on a twist. Some questions also get a full-length simulation. The channel started on {first:%B} {first.day}, {first.year}.</p>
+  <p>Every day at 4:30 PM Eastern, a new Short takes one true fact that shouldn't be true, like the two million hairs you'll lose in your life, and plays it out calmly until it gets weird. The channel started on {first:%B} {first.day}, {first.year}, and switched to unsettling true facts in December 2026.</p>
 
   <h2>how the numbers are checked</h2>
-  <p>The jokes are made up. The starting numbers are not. Before an episode goes out, every figure in the script (populations, weights, speeds, prices) is checked against a published source, and the arithmetic is redone. Those sources are listed under "the real numbers" on every episode page and in each YouTube description, so you can check them yourself.</p>
+  <p>The situations are made up. The numbers are not. Before an episode goes out, every figure in the script (populations, weights, speeds, prices) is checked against a published source, and the arithmetic is redone. Those sources are listed under "the real numbers" on every episode page and in each YouTube description, so you can check them yourself.</p>
   <p>When a number is an estimate, like how many ants are on Earth, we say so and use the best published figure we can find. If you spot a mistake, tell us in the comments and we'll fix the page.</p>
 
   <h2>how it's made</h2>
   <p>Squiggle Sim is made by one independent developer using a custom studio of AI tools. They help research, write, draw and narrate each episode. A person picks the ideas, reviews every episode and decides what gets published.</p>
 
   <h2>who is Kevin?</h2>
-  <p>Kevin is the stick figure who lives through every simulation. He gets launched, buried in nuggets and paid minimum wage for homework, but he's never really hurt. Kevin suffers so you don't have to.</p>
+  <p>Kevin is the stick figure who lives through every episode. He gets buried, followed and stared at by his own facts, but he's never really hurt. He's just far too calm about it.</p>
 
-  <h2>suggest a what-if or get in touch</h2>
-  <p>The best way to reach us is a comment on any Short. We read them all, and viewer ideas really do get simulated. Every episode page has a "suggest a what-if" button that copies your idea and opens the video so you can post it.</p>
+  <h2>suggest a fact or get in touch</h2>
+  <p>The best way to reach us is a comment on any Short. We read them all, and viewer ideas really do get made. Every episode page has a "suggest a fact" button that copies your idea and opens the video so you can post it.</p>
   <ul>{socials}</ul>
-  <div class="row"><a class="btn red" href="/#episodes">see every simulation</a></div>
+  <div class="row"><a class="btn red" href="/#episodes">see every episode</a></div>
 </div></section>
 </main>
-<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/about">About</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a><span>&copy; {NOW.year} Squiggle Sim. Real facts, ridiculous outcomes.</span></div></footer>
+<footer><div class="wrap"><a href="/">Squiggle Sim home</a><a href="/about">About</a><a href="/#faq">FAQ</a><a href="{E(YT)}" target="_blank" rel="noopener">YouTube</a><span>&copy; {NOW.year} Squiggle Sim. Real facts. Wrong feelings.</span></div></footer>
 </body>
 </html>
 '''
@@ -335,8 +335,8 @@ def not_found():
     return f'''<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found | Squiggle Sim</title><meta name="robots" content="noindex"><link rel="icon" href="/favicon.ico" sizes="any">
 <style>{PAGE_CSS}main{{min-height:70vh;display:grid;place-items:center;text-align:center;padding:40px 20px}}h1{{font-size:clamp(60px,10vw,120px)}}</style></head>
-<body><main><div><h1>404?!</h1><p class="lede">Kevin looked everywhere. This page got simulated out of existence.</p>
-<div class="row" style="justify-content:center"><a class="btn red" href="/">back to the simulations</a></div></div></main></body></html>
+<body><main><div><h1>404?!</h1><p class="lede">Kevin looked everywhere. This page is gone. Kevin is still staring at where it was.</p>
+<div class="row" style="justify-content:center"><a class="btn red" href="/">back to the episodes</a></div></div></main></body></html>
 '''
 
 
